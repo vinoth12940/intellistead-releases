@@ -56,7 +56,7 @@ a{color:var(--brand)}
 <body>
 <div class="topbar"><div class="in">
   <img src="assets/logo.png" alt=""><b>Local Studio</b>
-  <nav><a href="#what">What it does</a><a href="#install">Install</a><a href="#shortcuts">Shortcuts</a><a href="#privacy">Privacy</a></nav>
+  <nav><a href="#what">What it does</a><a href="#install">Install</a><a href="#shortcuts">Shortcuts</a><a href="#privacy">Privacy</a><a href="docs.html">Docs</a></nav>
   <a class="btn dl" href="https://github.com/vinoth12940/local-studio-releases/releases/latest">Download for Mac</a>
 </div></div>
 <main>
@@ -98,7 +98,8 @@ a{color:var(--brand)}
   <li><b>Chat</b> with thinking you can open, live tool steps, attachments (images, PDFs, Word, Excel, code), and speed shown under every reply.</li>
   <li><b>Your documents in chat.</b> Turn on <b>My files</b> and it answers from your own documents, naming the ones it used.</li>
   <li><b>Computer use</b> <i>(experimental)</i>. It drives an isolated Chrome or your Mac apps, with per-app permissions and an approval for every risky step.</li>
-  <li><b>Local API.</b> OpenAI- and Anthropic-compatible endpoints at <code>http://127.0.0.1:8080/v1</code> for your own scripts and apps.</li>
+  <li><b>Local API Hub.</b> Unified OpenAI, Anthropic (Claude Code), Embeddings, Whisper STT, TTS, and Ollama endpoints at <code>http://127.0.0.1:7860/v1</code>. See the <a href="docs.html#local-api">API docs</a>.</li>
+  <li><b>21 MCP Connectors &amp; Playbook Skills.</b> Connect Git, GitHub, Context7, Linear, Postgres, SQLite, Notion, Stripe, and more in <b>Settings &rarr; Connectors</b>, plus 18 engineering playbooks in <b>Settings &rarr; Skills</b>.</li>
 </ul>
 
 <h2 id="install">Install</h2>
@@ -130,12 +131,14 @@ a{color:var(--brand)}
 <h2 id="shortcuts">Handy shortcuts</h2>
 <table>
   <tr><th>Keys</th><th>Does</th></tr>
-  <tr><td><kbd>&#8679;</kbd> <kbd>&#8984;</kbd> <kbd>O</kbd></td><td>New chat</td></tr>
+  <tr><td><kbd>&#8984;</kbd> <kbd>K</kbd> &middot; <kbd>&#8984;</kbd> <kbd>/</kbd></td><td>Command Palette &middot; Keyboard Shortcuts sheet</td></tr>
+  <tr><td><kbd>&#8679;</kbd> <kbd>&#8984;</kbd> <kbd>O</kbd></td><td>New chat (or Go to Symbol in Code)</td></tr>
   <tr><td><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></td><td>Answer an approval: yes, yes for this chat, no and say what to do instead</td></tr>
   <tr><td><kbd>Esc</kbd></td><td>Stop a reply, or decline an approval</td></tr>
-  <tr><td><kbd>&#8679;</kbd> <kbd>Tab</kbd></td><td>Accept edits inside the workspace until you quit</td></tr>
-  <tr><td><kbd>@</kbd> and <kbd>/</kbd></td><td>Mention a file or folder; run a command such as <code>/review</code> or <code>/compact</code></td></tr>
+  <tr><td><kbd>&#8679;</kbd> <kbd>Tab</kbd></td><td>Cycle Ask before edits &rarr; Accept edits &rarr; Plan (read-only)</td></tr>
+  <tr><td><kbd>@</kbd> and <kbd>/</kbd></td><td>Mention a file, <code>@diff</code>, <code>@problems</code>, or run a command such as <code>/review</code>, <code>/tdd</code>, or <code>/compact</code></td></tr>
 </table>
+<p><a href="docs.html">Read the full Local Studio documentation &rarr;</a></p>
 
 <h2 id="privacy">Privacy</h2>
 <p><b>Stays on your Mac:</b> the models, your conversations, attached files, the file index and its previews, and voice audio (which is never saved). The interface is bundled with the app, fonts included.</p>
@@ -164,6 +167,7 @@ a{color:var(--brand)}
 </div>
 
 <footer>
+  <a href="docs.html">Documentation</a> &middot;
   <a href="https://github.com/vinoth12940/local-studio-releases/releases">All releases</a> &middot;
   <a href="https://github.com/vinoth12940/local-studio-releases/issues">Report a problem</a>
 </footer>

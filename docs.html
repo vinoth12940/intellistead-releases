@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Documentation — Local Studio for Mac</title>
+<meta name="description" content="Complete documentation for Local Studio on Apple Silicon Macs: Chat, Code Workbench, MCP Connectors, Skills, Voice, Meetings, Model Arena, Local API Hub, and Keyboard Shortcuts.">
+<link rel="icon" href="assets/logo.png">
+<style>
+:root{--bg:#faf8f5;--side:#f3efe9;--fg:#1c1917;--fg2:#3f3a35;--muted:#6b645c;--card:#fff;--soft:#f5f2ec;--line:#e7e2db;--brand:#c2410c;--brand-fg:#fff;--ok:#256d42;--warn:#9a5b0c;--code:#f3f0ea}
+@media (prefers-color-scheme:dark){:root{--bg:#161412;--side:#12100e;--fg:#f4f1ec;--fg2:#d8d2ca;--muted:#a39b91;--card:#201d1a;--soft:#1c1916;--line:#33302b;--brand:#ea6a2c;--brand-fg:#1a0d05;--ok:#5aae7a;--warn:#e5a94c;--code:#1b1917}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--fg);font:15.5px/1.65 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif}
+.topbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar .in{max-width:1180px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:14px}
+.topbar .brand{display:inline-flex;align-items:center;gap:10px;color:var(--fg);text-decoration:none;font-weight:700;font-size:1.02rem}
+.topbar img{width:28px;height:28px;border-radius:7px}
+.topbar nav{margin-left:auto;display:flex;align-items:center;gap:18px;font-size:.92rem}
+.topbar nav a{color:var(--muted);text-decoration:none}
+.topbar nav a:hover,.topbar nav a.on{color:var(--fg);font-weight:600}
+.btn{display:inline-block;background:var(--brand);color:var(--brand-fg);font-weight:600;text-decoration:none;padding:8px 16px;border-radius:9px;font-size:.9rem;white-space:nowrap}
+.btn:hover{filter:brightness(1.08)}
+.layout{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:248px minmax(0,1fr);gap:36px;padding:28px 18px 80px;align-items:start}
+.toc{position:sticky;top:72px;max-height:calc(100vh - 96px);overflow-y:auto;padding-right:8px}
+.toc-search{width:100%;height:34px;padding:0 11px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--fg);font:inherit;font-size:13.5px;outline:0;margin-bottom:14px}
+.toc-search:focus{border-color:var(--brand)}
+.toc-grp{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:14px 0 6px;padding-left:8px}
+.toc a{display:block;padding:5px 9px;border-radius:7px;color:var(--muted);text-decoration:none;font-size:13.5px;line-height:1.35;margin-bottom:2px}
+.toc a:hover{background:var(--soft);color:var(--fg)}
+.toc a.on{background:color-mix(in srgb,var(--brand) 12%,var(--soft));color:var(--brand);font-weight:600}
+.toc-meta{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);padding-left:8px}
+.doc{min-width:0;max-width:820px}
+.hero-doc{padding-bottom:24px;border-bottom:1px solid var(--line);margin-bottom:32px}
+.eyebrow{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;border:1px solid color-mix(in srgb,var(--brand) 35%,var(--line));background:color-mix(in srgb,var(--brand) 9%,var(--card));color:var(--brand);font-size:12px;font-weight:600;margin-bottom:10px}
+.doc h1{font-size:clamp(1.85rem,4vw,2.45rem);line-height:1.15;letter-spacing:-.025em;margin:0 0 10px}
+.doc .lead{font-size:1.05rem;color:var(--muted);margin:0}
+.doc section{margin:40px 0 0;padding-top:8px}
+.doc section[hidden]{display:none}
+.doc h2{font-size:1.45rem;letter-spacing:-.015em;margin:0 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.doc h3{font-size:1.06rem;margin:22px 0 8px}
+.doc p{margin:0 0 12px;color:var(--fg2)}
+.doc ul,.doc ol{margin:0 0 14px;padding-left:1.3rem;color:var(--fg2)}
+.doc li{margin:6px 0}
+.doc b,.doc strong{color:var(--fg)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.card h4{margin:0 0 5px;font-size:.96rem;color:var(--fg)}
+.card p{margin:0;font-size:.89rem;color:var(--muted);line-height:1.5}
+.callout{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--brand);border-radius:10px;padding:12px 15px;margin:14px 0 18px;font-size:.92rem;color:var(--fg2)}
+.callout b{color:var(--fg)}
+.callout.ok{border-left-color:var(--ok)}
+.callout.warn{border-left-color:var(--warn)}
+table{border-collapse:collapse;width:100%;margin:12px 0 18px;font-size:.9rem;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{background:var(--soft);color:var(--muted);font-weight:600;font-size:.8rem;text-transform:uppercase;letter-spacing:.04em}
+kbd{display:inline-block;font:.8em ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--card);border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 6px;color:var(--fg)}
+code{font:.86em ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--code);border:1px solid var(--line);border-radius:5px;padding:1px 5px;color:var(--fg)}
+.codebox{position:relative;margin:12px 0 16px;border:1px solid var(--line);border-radius:10px;background:var(--code);overflow:hidden}
+.codebox-hdr{display:flex;align-items:center;justify-content:space-between;padding:6px 12px;border-bottom:1px solid var(--line);background:var(--soft);font-size:12px;color:var(--muted)}
+.codebox button{border:1px solid var(--line);background:var(--card);color:var(--fg2);border-radius:6px;padding:2px 9px;font:inherit;font-size:11.5px;cursor:pointer}
+.codebox button:hover{border-color:var(--brand);color:var(--brand)}
+.codebox pre{margin:0;padding:12px 14px;overflow-x:auto;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--fg)}
+.codebox pre code{border:0;background:transparent;padding:0;font:inherit}
+.pill{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11.5px;font-weight:600;border:1px solid var(--line);background:var(--soft);color:var(--muted)}
+.pill.ok{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 35%,var(--line))}
+.pill.warn{color:var(--warn);border-color:color-mix(in srgb,var(--warn) 40%,var(--line))}
+a{color:var(--brand)}
+.no-hits{padding:28px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px}
+footer{margin-top:52px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:.88rem;display:flex;flex-wrap:wrap;gap:10px 18px;justify-content:space-between}
+@media (max-width:860px){.layout{grid-template-columns:1fr}.toc{position:static;max-height:none;border-bottom:1px solid var(--line);padding-bottom:14px}.cards{grid-template-columns:1fr}}
+@media (max-width:560px){.topbar nav a:not(.keep){display:none}}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="in">
+  <a class="brand" href="index.html"><img src="assets/logo.png" alt="">Local Studio</a>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="docs.html" class="on keep">Docs</a>
+    <a href="https://github.com/vinoth12940/local-studio-releases/releases">Releases</a>
+  </nav>
+  <a class="btn dl" href="https://github.com/vinoth12940/local-studio-releases/releases/latest">Download for Mac</a>
+</div></div>
+
+<div class="layout">
+  <aside class="toc" aria-label="Documentation sections">
+    <input class="toc-search" id="docSearch" type="search" placeholder="Search docs…" autocomplete="off">
+    <div class="toc-grp">Start</div>
+    <a href="#getting-started">Getting Started</a>
+    <a href="#models">Models &amp; Engines</a>
+    <div class="toc-grp">Workspaces</div>
+    <a href="#chat">Chat &amp; Agent Harness</a>
+    <a href="#code">Code Workbench</a>
+    <a href="#connectors">MCP Connectors &amp; Skills</a>
+    <a href="#voice-meetings">Voice, Meetings &amp; Images</a>
+    <a href="#arena-search">Model Arena &amp; File Search</a>
+    <div class="toc-grp">Developers &amp; Reference</div>
+    <a href="#local-api">Local API Hub</a>
+    <a href="#shortcuts">Keyboard Shortcuts</a>
+    <a href="#guardrails">Privacy, Guardrails &amp; Fixes</a>
+    <div class="toc-meta" id="docVer">Latest release · macOS 14+ Apple Silicon</div>
+  </aside>
+
+  <main class="doc" id="docMain">
+    <div class="hero-doc">
+      <span class="eyebrow" id="verPill">Local Studio Documentation</span>
+      <h1>Everything Local Studio can do on your Mac</h1>
+      <p class="lead">A complete guide to private on-device Chat, the VS Code-style Code Workbench, 21 verified MCP connectors, Engineering Playbook skills, Voice, Meetings, Model Arena, and the unified Local API Hub.</p>
+    </div>
+
+    <div class="no-hits" id="noHits" hidden>No documentation sections matched your search. Clear the filter to view all topics.</div>
+
+    <section id="getting-started">
+      <h2>Getting Started</h2>
+      <p>Local Studio runs natively on <b>Apple Silicon Macs (M1 or newer)</b> with <b>macOS 14 Sonoma or later</b>. Every release DMG is signed with an Apple Developer ID and notarized by Apple so macOS opens it cleanly with zero security warnings.</p>
+      <ol>
+        <li>Download <code>Local-Studio-&lt;version&gt;.dmg</code> from the <a class="dl" href="https://github.com/vinoth12940/local-studio-releases/releases/latest">latest release</a> and drag <b>Local Studio</b> to <b>Applications</b>.</li>
+        <li>Open Local Studio and click <b>Install</b> to set up the local inference engines (~3 GB, no Homebrew or Xcode required).</li>
+        <li>Open <b>Model library</b>, click the <b>Fits my Mac</b> filter pill, and download a chat model. Chat and Code unlock immediately when the download finishes.</li>
+      </ol>
+      <h3>Recommended Unified Memory</h3>
+      <table>
+        <tr><th>Mac RAM</th><th>Recommended local models</th><th>Notes</th></tr>
+        <tr><td><b>16 GB</b></td><td>7B–12B MLX / GGUF (Qwen3 8B, Gemma 4 12B, LFM2.5)</td><td>Use 4-bit KV cache in Settings &rarr; Chat for long coding sessions.</td></tr>
+        <tr><td><b>32–48 GB</b></td><td>Qwen4 35B-A3B (oMLX + DFlash 2), Qwen3.8 27B Vision, Nemotron 30B-A3B</td><td>Fast coding (~87 tok/s on M4 Pro) with 128K context window.</td></tr>
+        <tr><td><b>64 GB+</b></td><td>Any curated MLX / GGUF model + simultaneous Voice, Search &amp; Image tools</td><td>Generous headroom for multi-file coding and large KV caches.</td></tr>
+      </table>
+      <div class="callout"><b>Updating engines:</b> After upgrading Local Studio, open <b>Settings &rarr; About and updates</b> and click <b>Update engines</b> whenever prompted (for example, to pull the latest oMLX, mlx-dspark, or llama.cpp builds).</div>
+    </section>
+
+    <section id="models">
+      <h2>Models &amp; Engines</h2>
+      <p>Local Studio runs <b>one active LLM engine at a time</b> to keep Apple Silicon unified memory fast and swap-free, switching automatically based on the model you select:</p>
+      <div class="cards">
+        <div class="card"><h4>oMLX &amp; MLX-DSpark</h4><p>Apple Silicon MLX models accelerated with DFlash/DSpark speculative decoding and multi-token prediction (2–3&times; faster decode).</p></div>
+        <div class="card"><h4>llama.cpp (GGUF)</h4><p>Runs curated or Hugging Face GGUF models with optional draft models, MTP heads, and multimodal <code>mmproj</code> vision support.</p></div>
+        <div class="card"><h4>mlx-vlm (Vision)</h4><p>Native vision-language inference for inspecting screenshots, PDFs, charts, and web page renders.</p></div>
+        <div class="card"><h4>mflux (Images)</h4><p>On-device Flux, Z-Image Turbo, and Qwen-Image generation — automatically pauses and reloads your chat model when memory is tight.</p></div>
+      </div>
+      <p>Use the filter pills in <b>Model library</b> (<b>All</b>, <b>Fits my Mac</b>, <b>Downloaded</b>, <b>Vision</b>, <b>Accelerated</b>, <b>GGUF</b>) or search any MLX/GGUF repository on Hugging Face directly.</p>
+    </section>
+
+    <section id="chat">
+      <h2>Chat &amp; Agent Harness</h2>
+      <p>Every conversation is powered by a multi-round local Agent Harness with 24+ native tools and live step-by-step transparency:</p>
+      <ul>
+        <li><b>Connected Tool Timeline:</b> Collapsible thinking per round, live per-step durations, dedicated <b>Terminal</b> cards (with exit badge &amp; Copy), horizontal <b>Web Search</b> source cards, and clickable <b>Grep</b> file-jump rows.</li>
+        <li><b>Inline Artifacts Preview:</b> Fenced <code>html</code>, <code>svg</code>, <code>mermaid</code>, <code>csv</code>, and <code>json</code> blocks render as compact artifact cards with 1-click sandboxed Preview, sortable/filterable tables, and offline Mermaid diagrams.</li>
+        <li><b>Attachments &amp; Native OCR:</b> Drop images, PDFs (including scanned PDFs read via macOS PDFKit + Vision OCR), Word (<code>.docx</code>), Excel (<code>.xlsx</code>), and code files right into the composer.</li>
+        <li><b>Projects / Spaces:</b> Bundle custom system instructions, pinned knowledge files, and a preferred model per project in the sidebar.</li>
+        <li><b>Mid-run Follow-up Queue &amp; Context Breakdown:</b> Press <kbd>Enter</kbd> while a reply is streaming to queue your next follow-up; click the context ring under the composer to inspect token usage and run <code>/compact</code>.</li>
+        <li><b>Built-in Self-Awareness:</b> Ask the assistant what Local Studio offers, which models or connectors are live, or where a setting lives — it calls its read-only <code>get_app_status</code> tool and gives you clickable pills straight to the right Settings pane or view.</li>
+      </ul>
+    </section>
+
+    <section id="code">
+      <h2>Code Workbench</h2>
+      <p>Switch to <b>Code</b> in the sidebar for a full local IDE paired with an agentic coding assistant:</p>
+      <div class="cards">
+        <div class="card"><h4>Monaco Editor + Word Wrap</h4><p>Tabs, split editor (<kbd>&#8984;\</kbd>), side-by-side Git diff with hunk navigation, Markdown live preview, image preview, auto word-wrap on Markdown/prose, and <kbd>&#8997;Z</kbd> wrap toggle.</p></div>
+        <div class="card"><h4>Floating Selection Bar &amp; &#8984;K Edit</h4><p>Highlight code to reveal <b>&#8984;K Edit</b>, <b>&#8984;L Ask Agent</b>, and <b>Copy ref</b>. Toggle <b>FIM</b> in the top bar for Tab ghost-text autocomplete.</p></div>
+        <div class="card"><h4>Real Terminal, Problems &amp; Worktrees</h4><p>Built-in login <code>zsh</code> terminal with <b>Fix with Agent</b> error detection, live LSP Problems panel, and parallel Git worktree tasks.</p></div>
+        <div class="card"><h4>Language Servers (LSP)</h4><p>Install pinned language servers on demand in <b>Settings &rarr; Code</b> (Python <code>ty</code>/<code>Ruff</code>, TypeScript, Swift, C/C++, Rust, HTML, CSS, Go, Ruby, Java).</p></div>
+      </div>
+      <h3>Workflow Modes, Pro Mode &amp; Checkpoints</h3>
+      <ul>
+        <li><b>Plan / Act / Auto bar (above composer):</b> Switch between read-only <b>Plan</b> mode, interactive <b>Act</b> mode, or scoped <b>Auto</b> tasks without cluttering your message box.</li>
+        <li><b>Pro Coding Mode (<code>Pro</code> pill in top bar):</b> Enables durable restart recovery, workspace <code>AGENTS.md</code> / <code>CLAUDE.md</code> instructions (up to 32,000 chars per file), language servers, and auto-detected test/lint verifiers.</li>
+        <li><b>Session Checkpoints &amp; Rewind:</b> Every turn that edits files creates a restore point — review edits in the Changeset Review Bar or rewind any turn from the history checkpoint popover.</li>
+        <li><b>Cloud Lead + Local Builder:</b> Configure an optional cloud orchestrator in <b>Settings &rarr; Cloud APIs</b> to plan and review while your private Apple Silicon local model executes edits and checks via <code>delegate_build</code>.</li>
+      </ul>
+    </section>
+
+    <section id="connectors">
+      <h2>MCP Connectors &amp; Skills</h2>
+      <h3>21 Verified MCP Connectors</h3>
+      <p>Open <b>Settings &rarr; Connectors</b> to add official and pinned Model Context Protocol servers in one click — including <b>Git</b>, <b>GitHub</b>, <b>Context7</b>, <b>Linear</b>, <b>Stripe</b>, <b>SQLite</b>, <b>Postgres</b>, <b>Supabase</b>, <b>DeepWiki</b>, <b>Cloudflare Docs</b>, <b>Notion</b>, <b>Exa</b>, <b>Brave Search</b>, <b>Home Assistant</b>, and <b>SmartRent</b> — or paste standard Claude Desktop / Cursor <code>mcpServers</code> JSON.</p>
+      <div class="callout ok"><b>Git vs. GitHub MCP:</b> The local <b>Git</b> connector (<code>mcp-server-git</code>) runs local repo operations (<code>status</code>, <code>diff</code>, <code>add</code>, <code>commit</code>, <code>branch</code>, <code>remote</code>). To create GitHub repositories, open PRs, or manage issues via API, add the remote <b>GitHub</b> connector (<code>https://api.githubcopilot.com/mcp/</code>) with a fine-grained Personal Access Token. Every connected or failing connector is automatically surfaced to the agent.</div>
+      <h3>Engineering Playbook Skills</h3>
+      <p>Open <b>Settings &rarr; Skills</b> to enable bundled engineering playbooks (<code>architect</code>, <code>blast-radius</code>, <code>tdd</code>, <code>interrogate</code>, <code>unslop</code>, <code>engineering-principles</code>, <code>benchmark-checklist</code>, <code>figure-it-out</code>, <code>show-me-your-work</code>, and more) in one click via <b>Recommended</b>, or invoke any installed skill on demand in chat by typing <code>/&lt;skill-name&gt;</code>.</p>
+    </section>
+
+    <section id="voice-meetings">
+      <h2>Voice, Meetings &amp; Images</h2>
+      <ul>
+        <li><b>Voice (Settings &rarr; Voice):</b> Echo-cancelled hands-free local conversation using Parakeet STT, Phonon 31M TTS, 13+ voices &amp; custom personas, optional Silero Neural VAD, Push-to-Talk, and media auto-ducking.</li>
+        <li><b>Meetings &amp; Audio Notes (Tools &rarr; Meetings):</b> Record live audio or drop <code>.m4a</code>, <code>.mp3</code>, <code>.wav</code>, or <code>.mp4</code> files for offline timestamped transcription, structured summary, decisions, persistent action-item checkboxes, <b>Copy Brief</b>, and <b>Ask Chat</b>.</li>
+        <li><b>Images (Images view):</b> Text-to-Image, <b>Img2Img</b>, <b>Inpaint</b> mask brush, visual aspect-ratio presets, <b>Refine prompt</b> with Undo, and masonry Lightbox gallery.</li>
+      </ul>
+    </section>
+
+    <section id="arena-search">
+      <h2>Model Arena &amp; File Search</h2>
+      <ul>
+        <li><b>Side-by-Side Model Arena (Tools &rarr; Model arena):</b> Benchmark two downloaded local models sequentially on the same prompt (single-engine safe, zero memory swap). Toggle <b>Blind mode</b> to hide model names until you vote, compare live horizontal <b>tok/s &amp; TTFT speed race bars</b>, and track win rates on your Mac's local leaderboard.</li>
+        <li><b>Semantic File Search (Search view):</b> Enable in <b>Settings &rarr; File search</b> to index documents, scanned PDFs, images, audio, and videos locally with EmbeddingGemma 2. Click <b>Ask Chat about these files</b> on any search result to open Chat with <b>My files</b> pre-enabled.</li>
+      </ul>
+    </section>
+
+    <section id="local-api">
+      <h2>Local API Hub</h2>
+      <p>Local Studio runs a unified, localhost-only API gateway on <code>http://127.0.0.1:7860</code> (inspect live requests, endpoints, and logs in <b>Tools &rarr; Server</b>). It auto-routes to whichever MLX, oMLX, or GGUF model is active and auto-loads models on demand.</p>
+      <table>
+        <tr><th>Protocol</th><th>Base URL / Endpoint</th><th>Works with</th></tr>
+        <tr><td><b>OpenAI API</b></td><td><code>http://127.0.0.1:7860/v1</code> (<code>/chat/completions</code>, <code>/models</code>, <code>/embeddings</code>, <code>/audio/*</code>)</td><td>Cursor, Cline, Zed, Continue, OpenAI Python/JS SDKs</td></tr>
+        <tr><td><b>Anthropic Messages</b></td><td><code>http://127.0.0.1:7860/v1/messages</code></td><td>Claude Code, Anthropic SDKs</td></tr>
+        <tr><td><b>Ollama API Shim</b></td><td><code>http://127.0.0.1:7860/ollama</code> (<code>/api/tags</code>, <code>/api/chat</code>, <code>/api/generate</code>)</td><td>Raycast, Obsidian, Open WebUI</td></tr>
+      </table>
+      <div class="codebox">
+        <div class="codebox-hdr"><span>Claude Code (Anthropic Messages API)</span><button type="button" data-copy>Copy</button></div>
+        <pre><code>ANTHROPIC_BASE_URL=http://127.0.0.1:7860 ANTHROPIC_API_KEY=local claude</code></pre>
+      </div>
+      <div class="codebox">
+        <div class="codebox-hdr"><span>OpenAI-compatible cURL</span><button type="button" data-copy>Copy</button></div>
+        <pre><code>curl http://127.0.0.1:7860/v1/chat/completions \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "local",
+    "messages": [{"role": "user", "content": "Say hello"}],
+    "stream": false
+  }'</code></pre>
+      </div>
+    </section>
+
+    <section id="shortcuts">
+      <h2>Keyboard Shortcuts</h2>
+      <p>Press <kbd>&#8984;/</kbd> anywhere inside Local Studio to open the built-in shortcut reference sheet.</p>
+      <table>
+        <tr><th>Shortcut</th><th>Scope</th><th>Action</th></tr>
+        <tr><td><kbd>&#8984;K</kbd></td><td>Global (in app)</td><td>Open Command Palette (jumps to views, chats, projects, models, actions)</td></tr>
+        <tr><td><kbd>&#8984;/</kbd></td><td>Global (in app)</td><td>Open Keyboard Shortcuts overlay</td></tr>
+        <tr><td><kbd>&#8984;,</kbd></td><td>Global (in app)</td><td>Open Settings</td></tr>
+        <tr><td><kbd>&#8679;&#8984;O</kbd></td><td>Chat / Code</td><td>New Chat (in Chat) &middot; Go to Symbol (in Code)</td></tr>
+        <tr><td><kbd>&#8679;Tab</kbd></td><td>Composer</td><td>Cycle permission mode: Ask before edits &rarr; Accept edits &rarr; Plan (read-only)</td></tr>
+        <tr><td><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> / <kbd>Esc</kbd></td><td>Approval card</td><td>Allow once / Allow for this chat / Deny with feedback / Stop reply</td></tr>
+        <tr><td><kbd>&#8984;P</kbd> / <kbd>&#8984;G</kbd></td><td>Code Workbench</td><td>Quick Open file / Go to Line</td></tr>
+        <tr><td><kbd>&#8984;K</kbd> / <kbd>&#8984;L</kbd></td><td>Monaco Editor</td><td>Inline AI Edit / Ask Code Agent about selection</td></tr>
+        <tr><td><kbd>&#8984;\</kbd> / <kbd>&#8997;Z</kbd> / <kbd>&#8984;S</kbd></td><td>Monaco Editor</td><td>Split editor / Toggle word wrap / Save file with syntax check</td></tr>
+        <tr><td><kbd>&#8984;&#8679;Space</kbd></td><td>System-wide macOS</td><td>Quick Ask Spotlight launcher (toggleable in Settings &rarr; General)</td></tr>
+        <tr><td><kbd>&#8984;&#8679;S</kbd></td><td>System-wide macOS</td><td>Ask About Screen (captures screen into vision Quick Ask)</td></tr>
+        <tr><td><kbd>&#8997;Space</kbd></td><td>System-wide macOS</td><td>Dictate Everywhere (offline Parakeet dictation into any Mac app)</td></tr>
+      </table>
+    </section>
+
+    <section id="guardrails">
+      <h2>Privacy, Guardrails &amp; Troubleshooting</h2>
+      <h3>3-Tier Agent Safety Model</h3>
+      <ul>
+        <li><span class="pill ok">Auto-allowed</span> Read-only tools (<code>read_file</code>, <code>grep_files</code>, <code>git status</code>, <code>git remote -v</code>, <code>git diff</code>, <code>git log</code>, <code>test_webpage</code>) run with zero friction.</li>
+        <li><span class="pill warn">Approval Card</span> File edits, shell commands (<code>git init</code>, <code>git commit</code>, <code>git push</code>, <code>npm</code>), Python execution, and MCP tools ask for your approval (<kbd>1</kbd> once, <kbd>2</kbd> for this chat, <kbd>3</kbd> deny).</li>
+        <li><span class="pill">Hard Fences</span> Destructive shell commands (<code>sudo</code>, <code>rm -rf /</code>), credentials (<code>~/.ssh</code>, <code>~/.aws</code>, <code>.env</code>, Keychains), protected test files while <b>Test lock</b> is on, and unattended background runs remain strictly blocked.</li>
+      </ul>
+      <h3>Common Fixes</h3>
+      <table>
+        <tr><th>Symptom</th><th>Quick Fix</th></tr>
+        <tr><td>Amber <b>Test lock</b> pill shown above Code composer</td><td>Test protection is active. Approve shell/MCP commands directly on the Approval Card, or click <b>Test lock</b> to turn it off in 1 click.</td></tr>
+        <tr><td>MCP connector shows an error or isn't listed</td><td>Open <b>Settings &rarr; Connectors</b>, click <b>Edit</b> on the connector, verify the folder or token, and click <b>Save and test</b>.</td></tr>
+        <tr><td>Unified memory / RAM getting tight</td><td>Click <b>Eject</b> in <b>Tools &rarr; Server</b> (or <kbd>&#8984;K</kbd> &rarr; <i>Eject Loaded Model</i>), or switch KV cache to <b>4-bit</b> in <b>Settings &rarr; Chat</b>.</td></tr>
+        <tr><td>Global hotkeys clash with another Mac app</td><td>Toggle <b>Global macOS shortcuts</b> off in <b>Settings &rarr; General</b>.</td></tr>
+      </table>
+    </section>
+
+    <footer>
+      <div><a href="index.html">&larr; Back to Home</a> &middot; <a href="https://github.com/vinoth12940/local-studio-releases/releases">All Releases</a> &middot; <a href="https://github.com/vinoth12940/local-studio-releases/issues">Report an Issue</a></div>
+      <div>100% local on Apple Silicon &middot; <code>127.0.0.1</code> only</div>
+    </footer>
+  </main>
+</div>
+
+<script>
+(function(){
+  var repo="vinoth12940/local-studio-releases";
+  fetch("https://api.github.com/repos/"+repo+"/releases/latest",{headers:{Accept:"application/vnd.github+json"}})
+    .then(function(r){return r.ok?r.json():null})
+    .then(function(rel){
+      if(!rel||!rel.html_url)return;
+      document.querySelectorAll("a.dl").forEach(function(a){a.href=rel.html_url});
+      var pill=document.getElementById("verPill");
+      if(pill&&rel.tag_name)pill.textContent="Local Studio "+rel.tag_name+" Documentation";
+      var meta=document.getElementById("docVer");
+      if(meta&&rel.tag_name)meta.textContent="Release "+rel.tag_name+" · macOS 14+ Apple Silicon";
+    }).catch(function(){});
+
+  // Copy buttons on code snippets
+  document.addEventListener("click",function(e){
+    var b=e.target.closest&&e.target.closest("[data-copy]");
+    if(!b)return;
+    var code=b.closest(".codebox")&&b.closest(".codebox").querySelector("code");
+    if(!code||!navigator.clipboard)return;
+    navigator.clipboard.writeText(code.textContent||"").then(function(){
+      var old=b.textContent;b.textContent="Copied";setTimeout(function(){b.textContent=old},1400);
+    }).catch(function(){});
+  });
+
+  // Live section search filter
+  var inp=document.getElementById("docSearch"),secs=[].slice.call(document.querySelectorAll("#docMain section")),noHits=document.getElementById("noHits");
+  if(inp){
+    inp.addEventListener("input",function(){
+      var q=(inp.value||"").trim().toLowerCase(),shown=0;
+      secs.forEach(function(s){
+        var ok=!q||(s.textContent||"").toLowerCase().indexOf(q)!==-1;
+        s.hidden=!ok;
+        if(ok)shown++;
+        var link=document.querySelector('.toc a[href="#'+s.id+'"]');
+        if(link)link.style.display=ok?"":"none";
+      });
+      if(noHits)noHits.hidden=shown>0;
+    });
+  }
+
+  // Scrollspy for active TOC item
+  var links=[].slice.call(document.querySelectorAll(".toc a[href^='#']"));
+  function spy(){
+    var y=window.scrollY+110,cur=secs[0]&&secs[0].id;
+    secs.forEach(function(s){if(!s.hidden&&s.offsetTop<=y)cur=s.id});
+    links.forEach(function(a){a.classList.toggle("on",a.getAttribute("href")==="#"+cur)});
+  }
+  window.addEventListener("scroll",spy,{passive:true});
+  spy();
+})();
+</script>
+</body>
+</html>
