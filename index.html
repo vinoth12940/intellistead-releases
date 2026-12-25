@@ -3,27 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Intellistead AI: a private AI workspace for your Mac</title>
-<meta name="description" content="An AI workspace that runs open models on your own Mac. It reads your files, writes code, runs the tests and checks its work before it says it's done. Free for Apple Silicon.">
+<title>Intellistead AI: a team of agents on your own Mac</title>
+<meta name="description" content="Seven agents for research, code, slides, mail, meetings and your calendar, running on models on your own Mac. You decide what each one may do, and they check their work. Free for Apple Silicon.">
 <link rel="canonical" href="https://vinoth12940.github.io/intellistead-releases/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Intellistead AI: a private AI workspace for your Mac">
-<meta property="og:description" content="Runs open models on your own Mac. Reads your files, writes code, runs the tests and checks its work.">
+<meta property="og:title" content="Intellistead AI: a team of agents on your own Mac">
+<meta property="og:description" content="Agents for research, code, slides, mail and meetings that check their work. You decide what each one may do.">
 <meta property="og:url" content="https://vinoth12940.github.io/intellistead-releases/">
 <meta property="og:image" content="https://vinoth12940.github.io/intellistead-releases/assets/chat-light.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f6f1e9" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#181512" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="assets/logo.png">
+<script>document.documentElement.className="js"</script>
 <style>
-:root{--bg:#f6f1e9;--panel:#fffdf9;--sunk:#ece4d8;--ink:#221d18;--soft:#5f554a;--line:#dccfbe;--clay:#a84524;--clay-fill:#a84524;--on-clay:#fffaf3;--leaf:#2f6b46;--fail:#a02c22;color-scheme:light}
-@media (prefers-color-scheme:dark){:root{--bg:#181512;--panel:#211d19;--sunk:#12100d;--ink:#f3ece2;--soft:#b8ab9b;--line:#3a332b;--clay:#ec9672;--clay-fill:#b4532f;--on-clay:#fffaf3;--leaf:#7fc497;--fail:#ef8f84;color-scheme:dark}}
+:root{--bg:#f6f1e9;--panel:#fffdf9;--sunk:#ece4d8;--ink:#221d18;--soft:#5f554a;--line:#dccfbe;--clay:#a84524;--clay-fill:#a84524;--on-clay:#fffaf3;--leaf:#2f6b46;--amber:#a85f08;--shade:rgba(60,35,15,.5);--sel:#fffdf9;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#181512;--panel:#211d19;--sunk:#12100d;--ink:#f3ece2;--soft:#b8ab9b;--line:#3a332b;--clay:#ec9672;--clay-fill:#b4532f;--on-clay:#fffaf3;--leaf:#7fc497;--amber:#e0a04a;--shade:rgba(0,0,0,.7);--sel:#4d433a;color-scheme:dark}}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 h1,h2,h3{font-family:ui-serif,"New York",Georgia,serif;font-weight:600;letter-spacing:-.018em;line-height:1.12;margin:0;text-wrap:balance}
-h1{font-size:clamp(2.5rem,6vw,4.4rem)}
+h1{font-size:clamp(2.25rem,5vw,3.45rem)}
 h2{font-size:clamp(1.8rem,3.6vw,2.7rem)}
 h3{font-size:1.3rem;letter-spacing:-.01em}
 p{margin:0;text-wrap:pretty}
@@ -42,34 +43,18 @@ img{display:block;width:100%;height:auto}
 .btn{display:inline-block;background:var(--clay-fill);color:var(--on-clay);text-decoration:none;font-weight:600;border-radius:10px;padding:10px 18px;font-size:.95rem;white-space:nowrap}
 .btn:hover{filter:brightness(1.1)}
 .btn.big{font-size:1.1rem;padding:15px 28px;border-radius:12px}
-.wrap.hero{padding-top:76px}
-.hero .say{max-width:820px}
-.hero .lead{font-size:clamp(1.1rem,2vw,1.3rem);line-height:1.5;color:var(--soft);max-width:640px;margin:22px 0 30px}
+.wrap.hero{padding-top:52px}
+.hero .say{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,5fr);gap:22px 48px;align-items:end}
+h1 span{display:block;color:var(--clay)}
+.what{color:var(--soft);font-size:1rem;line-height:1.5;max-width:600px;margin-top:18px}
+.hero .lead{font-size:1.16rem;line-height:1.5;color:var(--soft);margin-bottom:20px}
 .go{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px}
 .facts{color:var(--soft);font-size:.93rem}
-.was{margin-top:16px;color:var(--soft);font-size:.93rem}
-.frame{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--panel);box-shadow:0 24px 60px -34px rgba(60,35,15,.5)}
-.hero .frame{margin-top:52px}
-section{padding:104px 0 0}
+.frame{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--panel);box-shadow:0 24px 60px -34px var(--shade)}
+section{padding:100px 0 0}
 .intro{max-width:660px;color:var(--soft);font-size:1.1rem;margin-top:16px}
-.proof{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:56px;align-items:center}
-.run{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px 24px;font-size:.97rem}
-.ask{background:var(--sunk);border-radius:10px;padding:12px 16px;margin-bottom:18px}
-.run ol{list-style:none;margin:0;padding:0}
-.run li{position:relative;padding:0 0 18px 28px}
-.run li::before{content:"";position:absolute;left:4px;top:.55em;width:9px;height:9px;border-radius:50%;background:var(--soft)}
-.run li::after{content:"";position:absolute;left:8px;top:1.4em;bottom:-.3em;width:1px;background:var(--line)}
-.run li:last-child{padding-bottom:0}.run li:last-child::after{display:none}
-.run li.bad::before{background:var(--fail)}.run li.good::before{background:var(--leaf)}
-.run b{font-weight:600}
-.run small{display:block;color:var(--soft);font-size:.9rem}
-.run .r{color:var(--fail)}.run .g{color:var(--leaf)}
 code{font:.88em ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--sunk);border-radius:5px;padding:2px 6px;overflow-wrap:anywhere}
-.show{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:48px;align-items:center;margin-top:64px}
-.show.flip{grid-template-columns:minmax(0,7fr) minmax(0,4fr)}
-.show.flip .txt{order:2}
-.txt p{color:var(--soft);margin-top:12px}
-.more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 44px;margin-top:72px;border-top:1px solid var(--line)}
+.more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 44px;margin-top:44px;border-top:1px solid var(--line)}
 .more div{padding:24px 0;border-bottom:1px solid var(--line)}
 .more p{color:var(--soft);font-size:.97rem;margin-top:6px}
 .fit{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:44px}
@@ -104,83 +89,503 @@ footer{margin-top:104px;border-top:1px solid var(--line);padding:36px 0 56px;col
 footer nav{display:flex;flex-wrap:wrap;gap:8px 24px;margin-bottom:16px}
 footer p+p{margin-top:10px}
 @media (max-width:900px){
-.proof,.show,.show.flip,.two{grid-template-columns:minmax(0,1fr);gap:28px}
-.show.flip .txt{order:0}
+.two,.hero .say{grid-template-columns:minmax(0,1fr);gap:28px}
 .more{grid-template-columns:repeat(2,minmax(0,1fr))}
 .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
-section{padding-top:76px}.wrap.hero{padding-top:44px}.fit{padding:28px 22px}}
-@media (max-width:640px){.bar nav a:not(.keep){display:none}.bar .wrap{gap:16px}.more,.steps{grid-template-columns:minmax(0,1fr)}.wrap{padding:0 18px}.answer{min-height:0}.answer td:nth-child(2),.answer th:nth-child(2){display:none}}
+section{padding-top:72px}.wrap.hero{padding-top:36px}.fit{padding:28px 22px}}
+/* ---- the live demo: the app's own colours, kept apart from the page's by the w- prefix */
+.demo{--h:600px;--side:196px;margin-top:44px;scroll-margin-top:76px;
+--w-bg:#faf9f5;--w-side:#f3f1ea;--w-raised:#fff;--w-hover:#ebe8df;--w-soft:#f0eee6;--w-line:#e6e3d9;--w-line2:#d6d2c5;--w-ink:#1a1915;--w-ink2:#3d3b35;--w-muted:#69665d;--w-on:#faf9f5;--w-brand:#c96442;--w-brandink:#a5482a;--w-ok:#276b43;--w-warn:#955606;--w-bad:#b23a27;--w-code:#f5f3ed;--w-kw:#9b3b20;--w-str:#256f46;--w-num:#8a4c06;--w-sel:#fff}
+:root{--clay-m:#9b3b20;--plum:#7a4696;--blue:#265999;--green:#256f46;--rose:#a8365f;--teal:#12706f;--slate:#4b5563;--gold:#8a6206;--tint:14%}
+@media (prefers-color-scheme:dark){
+:root{--clay-m:#e89578;--plum:#c59be6;--blue:#7cb3ec;--green:#7dc998;--rose:#ee92b2;--teal:#6fcfc8;--slate:#b9c2cf;--gold:#e2bd57;--tint:20%}
+.demo{--w-bg:#262624;--w-side:#1f1e1d;--w-raised:#30302e;--w-hover:#383734;--w-soft:#2f2e2b;--w-line:#3a3935;--w-line2:#4a4944;--w-ink:#f0eee6;--w-ink2:#cdcac0;--w-muted:#a5a298;--w-on:#1f1e1d;--w-brand:#d97757;--w-brandink:#e89578;--w-ok:#72c290;--w-warn:#e0a04a;--w-bad:#ee8074;--w-code:#1d1c1a;--w-kw:#e89578;--w-str:#7dc998;--w-num:#e5b567;--w-sel:#5a5850}}
+.c-clay{--mk:var(--clay-m)}.c-plum{--mk:var(--plum)}.c-blue{--mk:var(--blue)}.c-green{--mk:var(--green)}.c-rose{--mk:var(--rose)}.c-teal{--mk:var(--teal)}.c-slate{--mk:var(--slate)}.c-gold{--mk:var(--gold)}
+.mk{width:40px;height:40px;border-radius:12px;flex:none;display:inline-grid;place-items:center;background:color-mix(in srgb,var(--mk) var(--tint),var(--panel))}
+.mk svg{width:62%;height:62%;fill:var(--mk)}
+.mk.s{width:22px;height:22px;border-radius:7px}.mk.xs{width:19px;height:19px;border-radius:6px}.mk.s svg,.mk.xs svg{width:70%;height:70%}.mk.xl{width:64px;height:64px;border-radius:18px}
+.i{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.tabs{display:none}
+.js .tabs{display:flex;align-items:stretch;gap:4px;min-height:46px;margin-bottom:12px}
+.tabs button{font:inherit;font-size:.9rem;font-weight:550;line-height:1.2;color:var(--soft);background:none;border:0;border-radius:10px;padding:0 11px;min-height:46px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;position:relative;white-space:nowrap}
+.tabs button:hover{color:var(--ink);background:color-mix(in srgb,var(--ink) 5%,transparent)}
+.tabs button[aria-current]{color:var(--ink);background:var(--panel);box-shadow:0 0 0 1px var(--line)}
+.tabs .bar2{position:absolute;left:11px;right:11px;bottom:5px;height:2px;border-radius:2px;background:var(--line);overflow:hidden;display:none}
+.tabs [aria-current] .bar2{display:block}.bar2 i{display:block;height:100%;background:var(--clay);transform:scaleX(0);transform-origin:left}
+.tabs .play{margin-left:auto;border:1px solid var(--line);color:var(--ink)}
+.play svg{width:12px;height:12px;fill:currentColor}
+.stage{position:relative;font-size:14px;line-height:1.5}
+.stage .pane{color:var(--w-ink)}
+.win,.side{display:none}
+.scene+.scene{margin-top:40px}
+.scene .pane{height:var(--h);overflow:hidden;background:var(--w-bg);border:1px solid var(--w-line2);border-radius:14px}
+.js .win{display:block;position:absolute;left:0;right:0;top:0;height:var(--h);border:1px solid var(--w-line2);border-radius:14px;background:var(--w-bg);box-shadow:0 30px 70px -36px var(--shade);overflow:hidden}
+.js .side{display:flex}
+.js .stage{display:grid;grid-template-columns:minmax(0,1fr)}
+.js .scene{grid-area:1/1;visibility:hidden;margin:0;position:relative}
+.js .scene.now{visibility:visible}
+.js .scene .pane{border-color:transparent;border-left-width:0;border-radius:0 14px 14px 0;margin-left:var(--side);background-clip:padding-box}
+.cap{padding:20px 2px 0;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:6px 32px}
+.cap h3{font-size:1.25rem;line-height:1.25}
+.cap p{color:var(--soft);font-size:1rem;line-height:1.55}
+.sample{color:var(--soft);font-size:.86rem;margin-top:14px}
+.pane *,.side *{letter-spacing:0}
+.pane{display:flex;flex-direction:column;position:relative}
+.pane code{font:12.5px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;background:none;padding:0;white-space:pre-wrap;overflow-wrap:normal}
+.pane b,.side b{font-weight:600}
+.off{opacity:0;visibility:hidden;transform:translateY(5px)}
+.js .now [data-at],.js .now [data-until]{transition:opacity .3s,transform .3s}
+.js .now .off{transition:none}
+.full>.off{transform:none}
+.cell{display:grid}.cell>*{grid-area:1/1;min-width:0}
+.dim{color:var(--w-muted)}
+.side{position:absolute;left:1px;top:1px;height:calc(var(--h) - 2px);border-radius:13px 0 0 13px;overflow:hidden;width:calc(var(--side) - 1px);background:var(--w-side);border-right:1px solid var(--w-line);flex-direction:column;padding:12px 8px 0;gap:1px;color:var(--w-ink2);font-size:13px}
+.sb{display:flex;align-items:center;gap:8px;padding:0 8px 10px;font-size:14.5px;color:var(--w-ink)}
+.lg{width:24px;height:24px;color:var(--w-brand)}
+.nv{display:flex;align-items:center;gap:9px;height:27px;padding:0 9px;border-radius:8px;position:relative;flex:none}
+.nv.cur{background:color-mix(in srgb,var(--w-brand) 10%,var(--w-hover));color:var(--w-ink);font-weight:500}
+.nv.cur>.i{color:var(--w-brand)}
+.nv.nw span{width:20px;height:20px;border-radius:50%;background:var(--w-brand);color:#fff;display:grid;place-items:center;margin-left:-2px}.nv.nw .i{width:12px;height:12px;stroke-width:2.6}
+.sg{font-size:12px;color:var(--w-muted);padding:9px 9px 3px}
+.nv.tl{height:23px;font-size:12.5px}.nv.tl .i{width:14px;height:14px;color:var(--w-muted)}.sgap{flex:none;height:1px;background:var(--w-line);margin:6px 9px}
+.nv.cv{height:26px}.nv.cv>span:nth-child(2){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nv small{margin-left:auto;font-size:12px;color:var(--w-muted)}
+.lst{align-content:start}.agents,.demo[data-nav=team] .chats{visibility:hidden}.demo[data-nav=team] .agents{visibility:visible}
+.demo[data-nav=code] .side{display:none}.js .scene[data-nav=code] .pane{margin-left:0;border-left-width:1px;border-radius:14px}
+.ms{flex:none;margin:auto -8px 0;border-top:1px solid var(--w-line);padding:8px 17px;display:flex;align-items:center;gap:11px;line-height:1.35}.ms div span{display:block;font-size:12px;color:var(--w-muted)}.ms b{font-size:12.5px;color:var(--w-ink)}
+.live{width:8px;height:8px;border-radius:50%;background:var(--w-ok);box-shadow:0 0 0 3px color-mix(in srgb,var(--w-ok) 18%,transparent);flex:none}
+.ph{height:48px;flex:none;display:flex;align-items:center;gap:10px;padding:0 18px;border-bottom:1px solid var(--w-line);white-space:nowrap}
+.chip{display:inline-flex;align-items:center;gap:7px;height:28px;padding:0 11px 0 5px;border-radius:99px;background:var(--w-soft);border:1px solid var(--w-line);font-size:12.5px;font-weight:500}
+.ph .mk,.hh .mk,.ct .mk,.who .mk,.side .mk{background:color-mix(in srgb,var(--mk) var(--tint),var(--w-raised))}
+.thr{flex:1;min-height:0;overflow:hidden;width:100%;max-width:720px;margin:0 auto;padding:18px 24px 0}
+.bub{display:flex;justify-content:flex-end;margin-bottom:12px}
+.bub span{background:var(--w-soft);border:1px solid var(--w-line);border-radius:15px;padding:8px 14px;max-width:88%}
+.who{display:flex;align-items:center;gap:8px;margin-bottom:7px;font-size:13px}.who span:last-child{color:var(--w-muted)}
+.sy{font:16px/1.55 ui-serif,"New York",Georgia,serif;margin:0 0 12px;text-wrap:pretty}
+.in{margin-left:30px}
+.sts{position:relative;margin-bottom:10px}
+.st{display:flex;align-items:center;gap:7px;height:26px;font-size:13px;min-width:0;position:relative}
+.st+.st::before{content:"";position:absolute;left:3px;top:-9px;height:18px;width:1.5px;background:var(--w-line2)}
+.st .dot{width:7px;height:7px;border-radius:50%;background:var(--w-ok);flex:none;position:relative;margin-right:2px}
+.st.run .dot{background:var(--w-brand);animation:beat 1s ease-in-out infinite}
+@keyframes beat{50%{transform:scale(.6);opacity:.5}}
+.demo:not(.playing) *{animation-play-state:paused!important}
+.st .i{width:15px;height:15px;color:var(--w-muted)}.st b{flex:none}
+.pane .st code.arg{font-size:12px;line-height:1.5;white-space:nowrap}.undo{flex:none;border:1px solid var(--w-line2);border-radius:6px;padding:0 8px;margin-left:3px;font-size:12px;line-height:18px;color:var(--w-ink2);background:var(--w-raised)}.st.run .undo,.stp.run .undo{visibility:hidden}
+.why{margin:-3px 0 8px;font-size:13px;color:var(--w-ink2)}
+.st .arg{color:var(--w-ink2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.st .res{margin-left:auto;padding-left:8px;flex:none;font-size:12px;color:var(--w-muted);transition:opacity .2s}.st.run .res{opacity:0}
+.ok,.st .ok{color:var(--w-ok)}.bad,.st .bad{color:var(--w-bad)}
+.card{background:var(--w-raised);border:1px solid var(--w-line2);border-radius:13px;box-shadow:0 4px 18px rgba(40,30,15,.07);padding:13px 15px;margin-bottom:14px;align-self:start}
+.card.ask{padding:11px 15px 12px;border-color:color-mix(in srgb,var(--w-brand) 45%,var(--w-line));border-left:3px solid var(--w-brand)}
+.ct{display:flex;align-items:center;gap:9px;margin-bottom:8px}
+.cmd{background:var(--w-code);border:1px solid var(--w-line);border-radius:8px;padding:7px 11px;margin-bottom:11px}
+.abs{display:flex;flex-wrap:wrap;gap:7px}
+.ab{display:inline-flex;align-items:center;height:32px;padding:0 12px;border-radius:9px;border:1px solid var(--w-line2);background:var(--w-bg);font-size:13px;font-weight:500;white-space:nowrap;transition:transform .12s}
+.ab.pri{background:var(--w-ink);border-color:var(--w-ink);color:var(--w-on)}
+.ab.sm{height:27px;font-size:12px;margin-left:auto;border-radius:99px}
+.hit{transform:scale(.94)}
+.pin{margin-bottom:9px}.bd{margin-bottom:9px}.bd span{font-size:12px;font-weight:500;padding:3px 10px;border-radius:99px;background:color-mix(in srgb,var(--w-ink) 7%,var(--w-raised))}.made{align-self:center;color:var(--w-ink2)}.made u{color:var(--w-brandink)}
+.dc{display:flex;align-items:center;gap:11px;border:1px solid var(--w-line2);border-radius:12px;background:var(--w-raised);padding:9px 12px}.dci{width:32px;height:32px;border-radius:8px;display:grid;place-items:center;flex:none;color:var(--w-brandink);background:color-mix(in srgb,var(--w-brand) 14%,var(--w-soft))}.dct{flex:1;min-width:0;line-height:1.35}.dct b,.dct span{display:block;font-size:13.5px}.dct span{font-size:12px;color:var(--w-muted)}.dcs{font-size:12px;font-weight:500;padding:4px 10px;border-radius:99px;color:var(--w-brandink);background:color-mix(in srgb,var(--w-brand) 11%,var(--w-raised))}
+.co{flex:none;margin:8px auto 16px;width:calc(100% - 32px);max-width:688px;height:50px;border:1px solid var(--w-line2);border-radius:15px;background:var(--w-raised);display:flex;align-items:center;gap:10px;padding:0 9px 0 14px;box-shadow:0 4px 18px rgba(40,30,15,.06)}
+.co>.i{color:var(--w-muted)}
+.cf{flex:1;min-width:0;display:grid;align-items:center}.cf>*{grid-area:1/1}
+.plh{color:var(--w-muted)}.gone{visibility:hidden}
+.co .ty{display:flex;justify-content:flex-end;justify-self:start;max-width:100%;overflow:hidden;white-space:pre}
+.typing::after{content:"";display:inline-block;width:1.5px;height:1.15em;background:var(--w-brand);vertical-align:-.2em;margin-left:1px;flex:none}
+.send{width:32px;height:32px;border-radius:9px;background:var(--w-brand);color:#fff;display:grid;place-items:center}
+.split{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.split .chat{display:flex;flex-direction:column;min-width:0;min-height:0}.split .thr{padding:16px 18px 0}
+.split.code{grid-template-columns:44px 164px minmax(0,1fr) 392px}
+.ctop{display:flex;align-items:center;height:38px;flex:none;padding:0 14px;background:var(--w-side);border-bottom:1px solid var(--w-line);font-size:12.5px;color:var(--w-muted)}.ctop .i{width:14px;height:14px}
+.cbk,.cbr{display:flex;align-items:center;gap:6px;width:90px}.cbr{justify-content:flex-end}.cbx{display:flex;align-items:center;justify-content:center;gap:8px;width:360px;height:26px;margin:0 auto;border:1px solid var(--w-line2);border-radius:7px;background:var(--w-bg)}
+.act{background:var(--w-side);border-right:1px solid var(--w-line);padding-top:4px;color:var(--w-muted)}.act span{display:grid;place-items:center;height:42px}.act .i{width:20px;height:20px}.act .on{color:var(--w-ink);box-shadow:inset 2px 0 var(--w-brand)}
+.exp{background:var(--w-side);border-right:1px solid var(--w-line);font-size:13px;color:var(--w-ink2);min-width:0}.xh{padding:10px 14px 6px;font-size:12px;color:var(--w-muted)}.xr{padding:3px 14px;font-size:12px;font-weight:700;color:var(--w-ink)}
+.xi{display:flex;align-items:center;gap:7px;height:24px;padding:0 14px 0 20px}.xi .i{width:14px;height:14px;color:var(--w-muted)}.xi.on{background:color-mix(in srgb,var(--w-brand) 14%,transparent);color:var(--w-ink)}
+.etabs{display:flex;align-items:center;height:38px;flex:none;background:var(--w-side);border-bottom:1px solid var(--w-line)}.emode{display:flex;align-items:center;gap:12px;margin-left:auto;padding-right:14px;font-size:12px;color:var(--w-muted)}.emode b{color:var(--w-ink);background:var(--w-raised);border-radius:6px;padding:2px 8px}
+.cst{display:flex;align-items:center;justify-content:flex-end;gap:16px;height:26px;flex:none;padding:0 14px;border-top:1px solid var(--w-line);background:var(--w-side);font-size:12px;color:var(--w-ink2)}.cst span{display:flex;align-items:center;gap:7px}.cst span:first-child{margin-right:auto}.cst .i{width:13px;height:13px}
+.code .bub span{max-width:100%;font-size:13.5px;padding:7px 12px}.code .cell .cell .sy{margin-top:7px}.code .sy{font:14.5px/1.55 -apple-system,BlinkMacSystemFont,system-ui,sans-serif}.code .ct{font-size:13.5px}
+.code .ab{padding:0 7px;font-size:12.5px;height:30px}.code .ph{height:40px}.code .thr{padding-top:11px}.code .co{margin:2px 12px 10px;width:auto}.code .cmd{padding:5px 10px;margin-bottom:9px}
+.kw{color:var(--w-kw)}.caret{display:inline-block;width:7px;height:14px;background:var(--w-brand);vertical-align:-2px}
+.stp{position:relative;height:39px}.stp .st{height:20px}.stp+.stp::before{content:"";position:absolute;left:3px;top:-26px;height:34px;width:1.5px;background:var(--w-line2)}.stp .dot{z-index:1}.pane .stp code.arg{font-size:12px;white-space:nowrap}
+.un{font-size:12px;line-height:17px;color:var(--w-muted);padding-left:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.stp.run .un{opacity:0}.stp.run .dot{background:var(--w-brand);animation:beat 1s ease-in-out infinite}
+.src2{display:flex;align-items:center;gap:9px;font-size:12.5px;color:var(--w-muted);margin-top:4px}.fc{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border:1px solid var(--w-line2);border-radius:8px;background:var(--w-bg);color:var(--w-ink);font-weight:500}.fc .i{width:13px;height:13px}
+.nav2{display:flex;align-items:center;gap:9px;font-size:12.5px;color:var(--w-ink2);margin:-3px 4px}.nav2>span:not(.thm,.ths2){font-size:16px;line-height:1}.thm{margin-left:auto}.ths2{border:1px solid var(--w-line);border-radius:8px;padding:2px 11px}
+.show .ph .sm{margin-left:0}.show .ph b{margin-right:auto}.x{font-size:19px;line-height:1;color:var(--w-muted)}.slide{position:relative}.sn{position:absolute;right:16px;bottom:9px;font-size:12px}
+.ed{border-right:1px solid var(--w-line);display:flex;flex-direction:column;min-height:0;min-width:0;background:var(--w-code)}
+.tab{display:flex;align-items:center;gap:7px;height:38px;padding:0 16px;border-top:2px solid var(--w-brand);background:var(--w-code);font:12.5px ui-monospace,SFMono-Regular,Menlo,monospace}
+.src{padding:14px 0;flex:1}
+.ln{display:flex;gap:14px;padding:0 14px;min-height:23px;align-items:center}.ln>i{font:12px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--w-muted);width:18px;text-align:right;flex:none}
+.ln.add i{color:var(--w-ink2)}.ln.add{background:color-mix(in srgb,var(--w-ok) 15%,transparent);box-shadow:inset 3px 0 var(--w-ok)}
+.src s{color:var(--w-kw);text-decoration:none}.src u{color:var(--w-str);text-decoration:none}.src em{color:var(--w-num);font-style:normal}
+.term{border-top:1px solid var(--w-line);padding:11px 16px 0;height:112px;flex:none;background:var(--w-side)}
+.tt{display:flex;align-items:center;gap:16px;font-size:12px;font-weight:600;color:var(--w-muted);margin-bottom:9px}.tt b{display:flex;align-items:center;gap:6px;color:var(--w-ink)}.tt span{font-weight:500}
+.hand{padding:0}.hh{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--w-line);font-size:13.5px}.hh>span:nth-of-type(2){color:var(--w-muted)}
+.stt{margin-left:auto;font-size:12.5px;font-weight:500;text-align:right}.work{color:var(--w-brandink)}.done{color:var(--w-ok)}.stt span::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor;margin-right:7px;vertical-align:1px}.jb{padding:9px 14px 0;font-size:13.5px}
+.hand .sts{margin:8px 14px}.ot{border-top:1px solid var(--w-line);padding:10px 14px 12px;font-size:13.5px;color:var(--w-ink2);display:grid;gap:3px}.ot b{color:var(--w-ink)}
+.ev{border:1px solid var(--w-line);border-radius:10px;background:var(--w-bg);padding:9px 14px;margin-bottom:10px;font-size:13px;color:var(--w-ink2)}.ev b{font-size:14px;color:var(--w-ink)}
+.split.deck{grid-template-columns:minmax(0,1fr) 440px}
+.show{border-left:1px solid var(--w-line);background:var(--w-soft);display:flex;flex-direction:column;min-width:0}.show .ph{background:var(--w-side)}
+.sl{padding:18px;display:grid;gap:14px}
+.slide{background:#f6efe2;color:#33261a;border-radius:8px;height:236px;padding:24px 26px 0;box-shadow:0 1px 4px rgba(0,0,0,.2);overflow:hidden}
+.slide .t{font:500 23px/1.15 ui-serif,"New York",Georgia,serif;margin-bottom:15px}
+.pts{display:grid;gap:10px;font-size:15px;line-height:1.35;align-content:start}.pts div{padding-left:18px;position:relative}.pts div::before{content:"";position:absolute;left:0;top:.6em;width:9px;height:2px;background:#b4532f}
+.wordy{font-size:12.5px;gap:6px}
+.ths{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;font-size:12px;text-align:center;color:var(--w-muted)}
+.th{display:block}.th.cur{color:var(--w-ink);font-weight:600}
+.mini{display:block;background:#f6efe2;border-radius:4px;height:36px;padding:6px 7px;margin-bottom:3px;position:relative;overflow:hidden}.cur .mini{box-shadow:0 0 0 2px var(--w-soft),0 0 0 4px var(--w-brand)}
+.mini i,.mini u{display:block;height:3px;border-radius:2px;background:#33261a;width:60%;margin-bottom:5px}.mini u{height:2px;opacity:.4;width:85%;margin-bottom:3px}.m1 i{margin-top:15px;width:75%}.m4 i{width:35%}.mini em{position:absolute;right:0;top:0;bottom:0;width:45%;background:#b4532f}
+.nt{background:var(--w-raised);border:1px solid var(--w-line);border-radius:10px;padding:9px 13px;font-size:13px;color:var(--w-ink2)}.nt>span{font-size:12px;color:var(--w-muted)}
+.tasks{margin-bottom:7px;border-bottom:1px solid var(--w-line)}.tr.hd{border:0;min-height:24px;background:var(--w-soft);font-size:12px}.tr{display:grid;grid-template-columns:minmax(0,1fr) 112px 84px;gap:10px;align-items:center;min-height:25px;padding:0 10px;border-top:1px solid var(--w-line);font-size:13px}.tr b{font-weight:500}.tr span{color:var(--w-ink2)}.tr .miss{color:var(--w-warn)}
+.kvs{border-top:1px solid var(--w-line);margin-bottom:9px}.kv{display:grid;grid-template-columns:78px minmax(0,1fr);gap:10px;padding:8px 0;border-bottom:1px solid var(--w-line);font-size:13.5px}.kv span{color:var(--w-muted)}
+.hint{font-size:12.5px;color:var(--w-muted);margin-bottom:11px}
+.full{flex:1;min-height:0;overflow:hidden}
+.form{width:100%;max-width:660px;margin:0 auto;padding:15px 24px 0;display:grid;gap:8px;align-content:start}
+.ft{font-size:21px;font-weight:600;line-height:1.2}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:14px}.fl>span{display:block;font-size:12.5px;color:var(--w-ink2);margin-bottom:3px}
+.in1{height:36px;border:1px solid var(--w-line2);border-radius:9px;background:var(--w-raised);padding:7px 11px;line-height:20px}.in2{height:36px}
+.ars{border:1px solid var(--w-line);border-radius:12px;background:var(--w-raised)}
+.ar{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:7px 14px}.ar.add{grid-template-columns:minmax(0,1fr) auto}.ar+.ar{border-top:1px solid var(--w-line)}
+.an{display:flex;align-items:center;gap:11px;line-height:1.35;font-size:13.5px}.an .i{color:var(--w-muted)}.an .dim{display:block;font-size:12px}
+.ax{display:flex;align-items:center;gap:9px;font-size:12px}
+.seg{display:inline-grid;grid-template-columns:1.15fr 1fr 1fr;background:var(--w-side);border-radius:8px;padding:2px;width:162px}
+.seg span{text-align:center;height:25px;line-height:25px;border-radius:6px;color:var(--w-ink2)}.seg .sel{background:var(--w-sel);color:var(--w-ink);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.2)}.seg .sel::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--w-ok);margin-right:5px;vertical-align:1px}.seg .ask.sel::before{background:none;box-shadow:inset 0 0 0 1.6px var(--w-warn)}.seg .never.sel::before{height:2px;border-radius:1px;vertical-align:3px;background:var(--w-muted)}
+.fb{display:flex;align-items:center;justify-content:flex-end;gap:8px}.fb .dim{margin-right:auto;font-size:12.5px}
+.rd{border-radius:99px}
+.arh{font-size:12px;font-weight:600;color:var(--w-muted);background:var(--w-soft);border-radius:12px 12px 0 0}.ar.arh{padding:4px 14px}.arh span+span{width:162px;text-align:center}.cap2{display:none}
+.fo{min-height:34px;padding:0 14px;display:flex;align-items:center;gap:10px;font-size:13.5px}.fo+.fo{border-top:1px solid var(--w-line)}.fo.cell{display:grid}.fo .i{width:15px;height:15px;color:var(--w-muted)}.fo .dim{font-size:12px}.fo2{display:flex;align-items:center;gap:10px}.fo .ab{justify-self:start;align-self:center;gap:6px;height:25px;margin:4px 0}
+.tl2{padding:20px 22px;position:relative}.tcs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.tc{border:1px solid var(--w-line);border-radius:14px;background:var(--w-raised);padding:14px 15px;display:flex;flex-direction:column;gap:10px}.tc.fresh{border-color:color-mix(in srgb,var(--w-brand) 60%,var(--w-line))}
+.tci{display:flex;align-items:center;gap:11px;line-height:1.35}.tci b{display:block;font-size:15px}.tci span{font-size:12.5px;color:var(--w-muted)}.tc .mk{width:36px;height:36px;border-radius:11px}.tcp{flex:1;font-size:13px;color:var(--w-ink2)}.tc .tags{gap:5px}.tc .tag{font-size:12px;padding:2px 9px}.tc .ab{height:29px;font-size:12.5px}
+.tst{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);background:var(--w-ink);color:var(--w-on);border-radius:10px;padding:8px 16px;font-size:13px;white-space:nowrap}
+.cur2{position:absolute;left:0;top:0;width:22px;height:22px;z-index:3;pointer-events:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35));opacity:0}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;font-weight:500;line-height:1.3;padding:3px 10px;border-radius:99px;background:color-mix(in srgb,var(--ink) 7%,transparent)}
+.tag::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--leaf)}.tag.ring::before{background:none;box-shadow:inset 0 0 0 1.8px var(--amber)}
+.tag.no::before{height:2px;border-radius:1px;background:var(--soft)}
+/* ---- the sections under it */
+.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:36px;list-style:none;padding:0}
+.team li{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px 22px;display:grid;grid-template-columns:40px minmax(0,1fr);gap:4px 14px;align-content:start}
+.team h3{font-family:inherit;font-size:1.08rem;line-height:1.2;letter-spacing:-.01em}.team h3 span{display:block;font-weight:400;font-size:.88rem;color:var(--soft);letter-spacing:0;margin-top:3px}
+.team p{grid-column:1/-1;color:var(--soft);font-size:.96rem;line-height:1.5;margin-top:8px}
+.team .tags{grid-column:1/-1;margin-top:10px;align-self:end}
+.team .boss{grid-column:1/-1;grid-template-columns:56px minmax(0,1fr) auto;align-items:center;gap:0 18px}
+.boss .mk{width:56px;height:56px;border-radius:16px;grid-row:1/3}.team .boss h3 span{display:inline;margin-left:8px}.team .boss p{grid-column:2;margin-top:4px}.team .boss .tags{grid-column:3;grid-row:1/3;margin:0;align-self:center}
+.key{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:16px;color:var(--soft);font-size:.9rem}.key span{display:inline-flex;align-items:center;gap:8px}.key i{width:8px;height:8px;border-radius:50%;background:var(--leaf)}.key .ring i{background:none;box-shadow:inset 0 0 0 2px var(--amber)}
+.half{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;align-items:center}
+.half.flip{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}.half.flip>:first-child{order:2}
+.asks{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.asks li{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 20px;display:grid;grid-template-columns:40px minmax(0,1fr);gap:0 16px;align-items:start}
+.asks q{display:block;font:500 1.14rem/1.4 ui-serif,"New York",Georgia,serif}.asks .tags{margin-top:10px;align-items:center}.asks b{font-size:.93rem;margin-right:6px}
+.perm{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.perm .top{display:flex;align-items:center;gap:14px;padding:18px 22px;border-bottom:1px solid var(--line)}.perm .top span span{display:block;color:var(--soft);font-size:.88rem;line-height:1.3}.perm .top b{line-height:1.3}
+.perm fieldset{border:0;margin:0;padding:15px 22px;min-width:0;display:grid;grid-template-columns:minmax(0,1fr) 228px;gap:2px 20px;align-items:center;border-bottom:1px solid var(--line)}
+.perm legend{float:left;padding:0;font-weight:600;font-size:1rem;grid-column:1}
+.perm .opts{grid-column:2;grid-row:1/3;display:grid;grid-template-columns:repeat(3,1fr);background:var(--sunk);border-radius:11px;padding:3px}
+.perm label{position:relative;cursor:pointer}.perm input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.perm label span{display:block;text-align:center;font-size:.9rem;line-height:36px;border-radius:8px;color:var(--soft)}
+.perm input:checked+span{background:var(--sel);color:var(--ink);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.22)}
+.perm input:checked+span::before{content:"";display:inline-block;width:8px;height:8px;margin-right:7px;border-radius:50%;background:var(--leaf)}.perm input[value=ask]:checked+span::before{background:none;box-shadow:inset 0 0 0 2px var(--amber)}.perm input[value=never]:checked+span::before{height:2px;border-radius:1px;vertical-align:4px;background:var(--soft)}
+.perm input:focus-visible+span{outline:3px solid var(--clay);outline-offset:1px}
+.perm .says{grid-column:1;display:grid;font-size:.92rem;line-height:1.4;color:var(--soft)}.says>*{grid-area:1/1;visibility:hidden}
+.perm fieldset:has([value=always]:checked) .a,.perm fieldset:has([value=ask]:checked) .k,.perm fieldset:has([value=never]:checked) .n{visibility:visible}
+.perm .fix{padding:15px 22px;font-size:.92rem;color:var(--soft)}.perm .fix b{color:var(--ink)}
+.rules{list-style:none;margin:24px 0 0;padding:0}.rules li{padding:12px 0;border-top:1px solid var(--line);color:var(--soft);font-size:.98rem}.rules b{color:var(--ink);font-weight:600}
+.plan{list-style:none;margin:0;padding:0;background:var(--panel);border:1px solid var(--line);border-radius:18px}
+.plan li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:0 16px;padding:16px 22px;align-items:center}.plan li+li{border-top:1px solid var(--line)}
+.plan b{display:block;font-weight:600;line-height:1.35}.plan span span,.plan small{display:block;color:var(--soft);font-size:.93rem;line-height:1.45}
+.must{margin-top:20px;padding:14px 18px;border-radius:12px;background:var(--sunk);font-size:.98rem;line-height:1.5}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:40px}.pair h3{margin-top:18px}.pair p{color:var(--soft);margin-top:6px}
+@media (max-width:1100px){.tabs button{padding:0 9px}.tabs .mk{display:none}.play span{position:absolute;clip-path:inset(50%)}.tabs .play{min-width:46px}.split.code{grid-template-columns:44px minmax(0,1fr) 372px}.exp,.code .why{display:none}.code .co{margin:0 12px 8px}.code .thr{padding-top:6px}.code .bub{margin-bottom:8px}}
+@media (max-width:900px){
+.demo{--side:0px}.js .side{display:none}.js .scene .pane{border-left-width:1px;border-radius:14px}
+.split.code{grid-template-columns:minmax(0,1fr) 366px}.act{display:none}.split.deck{grid-template-columns:minmax(0,1fr) 360px}
+.team{grid-template-columns:repeat(2,minmax(0,1fr))}.half,.half.flip{grid-template-columns:minmax(0,1fr);gap:32px}.half.flip>:first-child{order:0}
+.tabs button{font-size:.86rem;padding:0 7px}.slide .hp,.show .ph .hp{display:none}}
+@media (max-width:719px){
+.demo{--h:612px;margin-top:24px}.hp{display:none!important}
+.js .tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}.tabs button{min-width:0;min-height:42px;padding:0 1px;font-size:12px;letter-spacing:-.01em}.tabs button:not([aria-current]){box-shadow:inset 0 0 0 1px var(--line)}.tabs .play{border:0;margin:0;font-weight:700}.play span{position:static;clip-path:none}.tabs .bar2{left:8px;right:8px;bottom:4px}
+.cap{grid-template-columns:minmax(0,1fr);padding-top:16px}
+.ph{padding:0 14px}.ph .chip{margin-left:auto}.thr,.split .thr{padding:14px 14px 0}.bub{margin-bottom:12px}.in{margin-left:0}.sy{font-size:15px;line-height:1.5;margin-bottom:10px}
+.co{margin:6px auto 12px;width:calc(100% - 24px)}
+.split.code,.split.deck{grid-template-columns:minmax(0,1fr)}
+.split.deck{grid-template-rows:auto minmax(0,1fr)}.deck .co,.show .ph{display:none}.deck .thr{flex:none}.show{border-left:0;border-top:1px solid var(--w-line)}.sl{padding:10px 14px 8px;gap:8px}.nt{padding:7px 12px}.slide{height:174px;padding:14px 18px 0}.deck .sts{margin-bottom:4px}.deck .thr{padding-top:10px}.slide .t{font-size:19px;margin-bottom:9px}.pts{font-size:14px}.wordy{font-size:12px;line-height:1.27;gap:5px}
+.tr{grid-template-columns:minmax(0,1fr) 88px 66px;gap:6px;min-height:25px;padding:0 4px;font-size:12.5px}.tasks{margin-bottom:10px}.card.ask{padding:10px 13px;margin-bottom:8px}.tl2{padding:14px}.tcs{grid-template-columns:minmax(0,1fr);gap:12px}.ct{margin-bottom:8px}.ev,.cmd{margin-bottom:9px}.sts{margin-bottom:8px}.pane .stp code.arg{letter-spacing:-.5px}
+.form{padding:14px 14px 0;gap:11px}.ar{padding:10px 12px;gap:8px}.in2{height:56px}.seg{width:172px}.cap2{display:inline;line-height:1.3}.ax{flex-direction:column;align-items:flex-end;gap:2px}.cap2{width:162px}.ar{padding-top:7px;padding-bottom:8px}.arh+.ar,.fo.hp+.fo{border-top:0}
+.team{grid-template-columns:minmax(0,1fr);gap:0;border:1px solid var(--line);border-radius:16px;background:var(--panel);margin-top:26px}
+.team li,.team .boss{border:0;border-radius:0;background:none;padding:14px 16px;grid-template-columns:40px minmax(0,1fr);gap:0 14px;align-items:start}.team li+li{border-top:1px solid var(--line)}
+.team .mk,.boss .mk{grid-row:1/4;width:40px;height:40px;border-radius:12px}.team h3 span,.team .boss h3 span{display:inline;margin-left:7px}.team p,.team .boss p{grid-column:2;margin-top:3px;font-size:.93rem}.team .tags,.team .boss .tags{grid-column:2;grid-row:auto;margin-top:8px}
+.perm fieldset{grid-template-columns:minmax(0,1fr);padding:14px 16px;gap:4px}.perm .opts{grid-column:1;grid-row:auto;margin-top:6px}.perm label span{line-height:40px}.perm .top,.perm .fix,.plan li{padding-left:16px;padding-right:16px}
+section{padding-top:54px}.what{font-size:.95rem;margin-top:14px}h2{font-size:1.65rem}.intro{font-size:1.02rem;line-height:1.55;margin-top:12px}.half,.half.flip{gap:24px}
+.half>.frame,.team .tags,.key,.asks li+li,.rules .xs,.half .xs,.perm .xs{display:none}.team li,.team .boss{padding:12px 16px}.asks li{padding:14px 16px}.asks q{font-size:1.05rem}.rules{margin-top:16px}.rules li{padding:9px 0}
+.pair{grid-template-columns:minmax(0,1fr);gap:18px;margin-top:24px}.pair .frame{display:none}.pair h3{margin:0;font-size:1.15rem}.pair p{margin-top:3px;font-size:.97rem}
+.more{margin-top:18px}.more div{padding:12px 0}.more h3{font-size:1.08rem}.more p{margin-top:2px;font-size:.93rem;line-height:1.45}
+.must{padding:10px 14px;margin-top:14px}.plan li{padding-top:12px;padding-bottom:12px}.steps{margin-top:24px}.steps li{display:grid;grid-template-columns:26px minmax(0,1fr);padding-top:12px}.steps li::before{grid-row:1/3}.steps h3{font-size:1.15rem}
+.two{margin-top:24px}.two li{padding:9px 0;font-size:.97rem}summary{padding:14px 0}.end{padding-top:72px}footer{margin-top:64px;padding:28px 0 36px}
+}
+@media (max-width:640px){.bar nav a:not(.keep){display:none}.bar .wrap{gap:16px}.more,.steps{grid-template-columns:minmax(0,1fr)}.steps{gap:14px}.wrap{padding:0 18px}.answer{min-height:0}.answer td:nth-child(2),.answer th:nth-child(2){display:none}}
+@media (prefers-reduced-motion:reduce){.pane *,.pane *::before{animation:none!important;transition:none!important}.tabs .play,.bar2{display:none!important}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+<symbol id="i-code" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></symbol>
+<symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="1.8"/><path d="M21 15l-4.5-4.5L6 21"/></symbol>
+<symbol id="i-team" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.4"/><path d="M2.8 19.500c.4-3.600 2.900-5.600 6.200-5.600s5.800 2 6.200 5.600"/><path d="M15.600 4.900a3.400 3.400 0 0 1 0 6.200M17.800 14.500c2 .8 3.200 2.500 3.500 5"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-clip" viewBox="0 0 24 24"><path d="M21 11.5l-8.6 8.6a5.5 5.5 0 0 1-7.8-7.8l8.6-8.6a3.7 3.7 0 0 1 5.2 5.2l-8.6 8.6a1.8 1.8 0 0 1-2.6-2.6l8-8"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol>
+<symbol id="i-deck" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8"/></symbol>
+<symbol id="i-folder" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></symbol>
+<symbol id="i-tasks" viewBox="0 0 24 24"><path d="M4 6l1.5 1.5L8 5M4 12l1.5 1.5L8 11M4 18l1.5 1.5L8 17M11 6h9M11 12h9M11 18h9"/></symbol>
+<symbol id="i-term" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M12 15h5"/></symbol>
+<symbol id="i-logo" viewBox="0 0 24 24"><g stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"><path d="M9 2.5v3M12 2.5v3M15 2.5v3M9 18.5v3M12 18.5v3M15 18.5v3M2.5 9h3M2.5 12h3M2.5 15h3M18.5 9h3M18.5 12h3M18.5 15h3"/></g><rect x="5.5" y="5.5" width="13" height="13" rx="3" fill="currentColor" stroke="none"/><path d="M12 7.6c.4 2.4 2 4 4.4 4.4-2.4.4-4 2-4.4 4.4-.4-2.4-2-4-4.4-4.4 2.4-.4 4-2 4.4-4.4z" fill="var(--w-side)" stroke="none"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></symbol>
+<symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></symbol>
+<symbol id="i-right" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+<symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-git" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.2"/><circle cx="6" cy="19" r="2.2"/><circle cx="18" cy="8" r="2.2"/><path d="M6 7.2v9.6M18 10.2c0 4-6 3.5-11 7"/></symbol>
+<symbol id="i-files" viewBox="0 0 24 24"><path d="M15 2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7z"/><path d="M15 2v5h5M3 7v13a2 2 0 0 0 2 2h10"/></symbol>
+<symbol id="i-outline" viewBox="0 0 24 24"><path d="M4 5h16M8 10h12M8 15h12M4 20h16M4 10v5"/></symbol>
+<symbol id="g-hub" viewBox="0 0 24 24"><path d="M11 8h2v9h-2zM10.300 8.500 5.900 15.300l1.500 1 4.500-6.800zM13.700 8.500l4.400 6.800-1.500 1-4.500-6.800z" opacity=".45"/><circle cx="12" cy="6" r="4"/><circle cx="4.800" cy="17.600" r="2.900"/><circle cx="12" cy="19" r="2.900"/><circle cx="19.200" cy="17.600" r="2.900"/></symbol>
+<symbol id="g-nib" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 1.500c3.500 3.700 5.700 7 5.700 10.300 0 2.500-1.500 4.700-3 6.200h-5.400c-1.500-1.500-3-3.700-3-6.200C6.300 8.500 8.500 5.200 12 1.500zm-.800 6.200v4.200a1.900 1.900 0 1 0 1.600 0V7.700z"/><rect x="7" y="19.800" width="10" height="2.700" rx="1.350" opacity=".45"/></symbol>
+<symbol id="g-pie" viewBox="0 0 24 24"><path d="M10.500 4.200A9 9 0 1 0 19.800 13.500H10.500z" opacity=".45"/><path d="M13 2a9 9 0 0 1 9 9h-9z"/></symbol>
+<symbol id="g-needle" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 1.800a10.200 10.200 0 1 1 0 20.400 10.200 10.200 0 0 1 0-20.400zm0 2.400a7.800 7.800 0 1 0 0 15.600 7.800 7.800 0 0 0 0-15.600z" opacity=".45"/><path d="M17.600 6.400 14 14l-7.600 3.600L10 10z"/></symbol>
+<symbol id="g-slabs" viewBox="0 0 24 24"><rect x="2" y="3.500" width="15" height="11" rx="2.200" opacity=".45"/><rect x="7" y="9.500" width="15" height="11" rx="2.200"/></symbol>
+<symbol id="g-fold" viewBox="0 0 24 24"><path d="M3.600 4.500h16.800L12 11.600z" opacity=".5"/><path d="M2 7l10 8 10-8v10.500a2.500 2.500 0 0 1-2.500 2.500h-15A2.500 2.500 0 0 1 2 17.500z"/></symbol>
+<symbol id="g-anvil" viewBox="0 0 24 24"><path d="M7.500 5.500H22c0 3.600-2.700 5.300-6.200 5.700v2.300l2.700 3H8.300l2.700-3v-2.300c-1.500-.200-2.700-.900-3.500-2z"/><path d="M1.800 6.500h4.200v3.300C3.600 9.500 2.200 8.300 1.800 6.500z" opacity=".5"/><rect x="6.500" y="18" width="13.800" height="3" rx="1.200"/></symbol>
+<symbol id="g-rows" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="4.400" rx="1.500"/><rect x="3" y="10" width="12.500" height="4.400" rx="1.500" opacity=".45"/><rect x="3" y="16" width="15.500" height="4.400" rx="1.500"/></symbol>
+<symbol id="g-star" viewBox="0 0 24 24"><path d="M12 1.500c.9 6.300 4.200 9.600 10.500 10.500C16.200 12.900 12.900 16.200 12 22.500 11.100 16.200 7.800 12.900 1.500 12 7.800 11.100 11.100 7.800 12 1.500z"/></symbol>
+<symbol id="g-leaf" viewBox="0 0 24 24"><path d="M20.500 3.500C9.500 3 4 8 4 14.500c0 1.700.4 3 1 4L15 9.500 6.700 20c1.200.7 2.600 1 4 1C18 21 21 13 20.500 3.500z"/></symbol>
+</defs></svg>
 <a class="skip" href="#main">Skip to content</a>
 <div class="bar"><div class="wrap">
   <a class="mark" href="#main"><img src="assets/logo.png" alt="" width="32" height="32">Intellistead</a>
-  <nav aria-label="Main"><a href="#features">Features</a><a href="#fit">Will it run?</a><a href="#privacy">Privacy</a><a class="keep" href="docs.html">Docs</a></nav>
-  <a class="btn dl" href="https://github.com/vinoth12940/intellistead-releases/releases/latest">Download</a>
+  <nav aria-label="Main"><a href="#team">The team</a><a href="#access">Permissions</a><a href="#fit">Will it run?</a><a href="#privacy">Privacy</a><a class="keep" href="docs.html">Docs</a></nav>
+  <a class="btn dl" href="https://github.com/vinoth12940/intellistead-releases/releases/download/v1.13.0/Intellistead-1.13.0.dmg">Download</a>
 </div></div>
 
 <main id="main">
-<div class="wrap hero">
+<div class="wrap hero" data-needs="harness.team">
   <div class="say">
-    <h1>AI that lives on your Mac, and checks its own work.</h1>
-    <p class="lead">Intellistead AI runs open models on your own machine. It reads your files, writes code, runs the tests, and looks at the result before it tells you it's done. No subscription.</p>
-    <div class="go">
-      <a class="btn big dl" href="https://github.com/vinoth12940/intellistead-releases/releases/latest">Download for Mac</a>
-      <span class="facts" id="meta">Free. Apple Silicon, macOS 14 or later, 16 GB of memory or more.</span>
+    <div>
+    <h1>A team of AI agents on your own Mac. <span>They check their work.</span></h1>
+    <p class="what">When an agent edits a file or runs a command and has not looked at the result, it is sent back to look. An event it adds is read back from your calendar.</p>
     </div>
-    <p class="was">Intellistead was called Local Studio until version 1.11.</p>
+    <div>
+      <p class="lead">Intellistead is a free app. The AI models run on your Mac, and the agents use them for research, mail, meetings, slides and code. You decide what each one may do.</p>
+      <div class="go"><a class="btn big dl" href="https://github.com/vinoth12940/intellistead-releases/releases/download/v1.13.0/Intellistead-1.13.0.dmg">Download for Mac</a><span class="facts">Version 1.13.0, 20 MB. Apple Silicon, macOS 14 or later, 16 GB of memory. 32 GB or more is better for agents.</span></div>
+    </div>
   </div>
-  <div class="frame"><picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/chat-dark.jpg">
-    <img src="assets/chat-light.jpg" width="2000" height="1250" alt="A question about a warranty and car insurance, answered from the user's own files with the dates in a table and the two files named.">
-  </picture></div>
+  <section class="demo" id="demo" aria-labelledby="demoT" style="padding:0">
+    <h2 class="sr" id="demoT">A demo of the team at work, one scene for each job</h2>
+    <div class="tabs"></div>
+    <div class="stage"><div class="win" aria-hidden="true"></div>
+<div class="side" aria-hidden="true"><div class="sb"><svg class="lg"><use href="#i-logo"/></svg><b>Intellistead</b></div>
+<div class="nv nw"><span><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></span>New chat</div><div class="nv cur" data-k="chat"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg><span>Chat</span></div><div class="nv" data-k="code"><svg class="i" aria-hidden="true"><use href="#i-code"/></svg><span>Code</span></div><div class="nv"><svg class="i" aria-hidden="true"><use href="#i-image"/></svg><span>Images</span></div><div class="nv" data-k="team"><svg class="i" aria-hidden="true"><use href="#i-team"/></svg><span>Team</span></div>
+<div class="sgap"></div><div class="nv tl"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><span>Search</span></div><div class="nv tl"><svg class="i" aria-hidden="true"><use href="#i-box"/></svg><span>Model library</span></div><div class="nv tl"><svg class="i" aria-hidden="true"><use href="#i-right"/></svg><span>Tools</span></div><div class="nv tl"><svg class="i" aria-hidden="true"><use href="#i-sliders"/></svg><span>Settings</span></div>
+<div class="cell lst"><div class="chats"><div class="sg">Today</div><div class="nv cv cur" data-k="sage"><span class="mk c-clay xs" aria-hidden="true"><svg><use href="#g-hub"/></svg></span><span>Brief on Halden Robotics</span></div><div class="nv cv" data-k="tempo"><span class="mk c-blue xs" aria-hidden="true"><svg><use href="#g-pie"/></svg></span><span>Lunch with Priya</span></div><div class="nv cv" data-k="frame"><span class="mk c-rose xs" aria-hidden="true"><svg><use href="#g-slabs"/></svg></span><span>Spring plan</span></div><div class="nv cv" data-k="quill"><span class="mk c-plum xs" aria-hidden="true"><svg><use href="#g-nib"/></svg></span><span>Kitchen meeting tasks</span></div><div class="nv cv" data-k="post"><span class="mk c-teal xs" aria-hidden="true"><svg><use href="#g-fold"/></svg></span><span>What needs an answer?</span></div></div><div class="agents"><div class="sg">Agents</div><div class="nv cv"><span class="mk c-clay xs" aria-hidden="true"><svg><use href="#g-hub"/></svg></span><span>Sage</span><small>Manager</small></div><div class="nv cv"><span class="mk c-plum xs" aria-hidden="true"><svg><use href="#g-nib"/></svg></span><span>Quill</span><small>Meetings</small></div><div class="nv cv"><span class="mk c-blue xs" aria-hidden="true"><svg><use href="#g-pie"/></svg></span><span>Tempo</span><small>Calendar</small></div><div class="nv cv"><span class="mk c-green xs" aria-hidden="true"><svg><use href="#g-needle"/></svg></span><span>Scout</span><small>Research</small></div><div class="nv cv"><span class="mk c-rose xs" aria-hidden="true"><svg><use href="#g-slabs"/></svg></span><span>Frame</span><small>Slides</small></div><div class="nv cv"><span class="mk c-teal xs" aria-hidden="true"><svg><use href="#g-fold"/></svg></span><span>Post</span><small>Email</small></div><div class="nv cv"><span class="mk c-slate xs" aria-hidden="true"><svg><use href="#g-anvil"/></svg></span><span>Forge</span><small>Engineer</small></div></div></div>
+<div class="ms"><span class="live"></span><div><b>Qwen4 35B-A3B</b><span>Ready · oMLX</span></div></div></div>
+<article class="scene now" data-scene="sage" data-name="Research" data-ms="12000" data-still="12000" data-nav="chat" data-talk="sage" data-needs="harness.team">
+<div class="pane" aria-hidden="true">
+<div class="ph"><span class="live"></span><b>Qwen4 35B-A3B</b><span class="chip"><span class="mk c-clay xs" aria-hidden="true"><svg><use href="#g-hub"/></svg></span>Sage</span></div><div class="thr"><div class="bub"><span>Brief me on Halden Robotics before my call at two.</span></div>
+<div class="who" data-at="400"><span class="mk c-clay s" aria-hidden="true"><svg><use href="#g-hub"/></svg></span><b>Sage</b> <span>Manager</span></div>
+<div class="card hand in" data-at="900"><div class="hh"><span class="mk c-green s" aria-hidden="true"><svg><use href="#g-needle"/></svg></span><b>Scout</b> <span>Research</span><span class="cell stt"><span class="work off" data-until="7000">Working</span><span class="done" data-at="7000">Done</span></span></div>
+<div class="jb hp">Write a short brief on Halden Robotics: results, and risks to know before a call.</div>
+<div class="sts"><div class="st" data-on="run:1300:2500" data-at="1300"><i class="dot"></i><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><b>Web search</b> <code class="arg">Halden Robotics results</code></div><div class="st" data-on="run:2700:3900" data-at="2700"><i class="dot"></i><svg class="i" aria-hidden="true"><use href="#i-eye"/></svg><b>Fetch</b> <code class="arg">northsearegister.example</code></div><div class="st" data-on="run:4100:5300" data-at="4100"><i class="dot"></i><svg class="i" aria-hidden="true"><use href="#i-eye"/></svg><b>Fetch</b> <code class="arg">haldenrobotics.example/news</code></div><div class="st" data-on="run:5500:6700" data-at="5500"><i class="dot"></i><svg class="i" aria-hidden="true"><use href="#i-file"/></svg><b>Write</b> <code class="arg">halden-brief.md</code><span class="undo">Undo</span></div></div>
+<div class="ot" data-at="7000"><div><b>Results:</b> sales up 18%. Still losing money.</div><div><b>Risk:</b> a recall in June. Spare parts are late.</div><div>Two pages read, both linked in the brief.</div><div class="src2"><span class="fc"><svg class="i" aria-hidden="true"><use href="#i-file"/></svg>halden-brief.md</span></div></div></div>
+<div class="sy in" data-at="8400">Scout’s brief is above. <b>If you plan to order, ask when the spare parts arrive.</b></div></div>
+<div class="co"><svg class="i" aria-hidden="true"><use href="#i-clip"/></svg><span class="cf"><span class="plh">Message Sage</span></span><span class="send"><svg class="i" aria-hidden="true"><use href="#i-up"/></svg></span></div>
+</div>
+<div class="cap"><h3>Sage hands the research to Scout</h3><p>Sage is the manager. It picks the right agent, passes on the job and tells you what came back. Scout links the pages it read.</p></div>
+</article>
+<article class="scene" data-scene="tempo" data-name="Ask first" data-ms="11000" data-still="4000" data-nav="chat" data-talk="tempo" data-needs="harness.team">
+<div class="pane" aria-hidden="true">
+<div class="ph"><span class="live"></span><b>Qwen4 35B-A3B</b><span class="chip"><span class="mk c-blue xs" aria-hidden="true"><svg><use href="#g-pie"/></svg></span>Tempo</span></div><div class="thr"><div class="bub"><span>Find an hour for lunch with Priya Nair on Thursday the 7th and put it in my calendar. Fern &amp; Salt if we can.</span></div>
+<div class="who" data-at="400"><span class="mk c-blue s" aria-hidden="true"><svg><use href="#g-pie"/></svg></span><b>Tempo</b> <span>Calendar</span></div>
+<div class="sts in"><div class="st" data-on="run:600:1400" data-at="600"><i class="dot"></i><b>Calendar</b> <code class="arg">Reading the calendar</code></div></div>
+<div class="sy in" data-at="1700">You are free from 12:30 to 14:00. I would put lunch at 12:30<span class="hp">, so you are back before the school call at two</span>.</div>
+<div class="cell in"><div class="card ask" data-at="2700" data-until="6400"><div class="ct"><span class="mk c-blue s" aria-hidden="true"><svg><use href="#g-pie"/></svg></span><span><b>Tempo</b> wants to add an event</span></div><div class="why hp">Tempo's access to Calendar (Act) asks first.</div><div class="ev"><b>Lunch with Priya Nair</b><div>Thursday, 7 January 2027, 12:30 to 13:30 (EST)</div><div>Calendar: Home (iCloud)</div><div>Location: Fern &amp; Salt, Mill Street</div></div><div class="abs"><span class="ab">Don’t allow</span><span class="ab pri" data-click="6100">Allow once</span><span class="ab hp">Allow for this chat</span><span class="ab hp">Always for Tempo</span></div></div>
+<div><div class="sts"><div class="st off" data-on="run:6500:7200" data-at="6500"><i class="dot"></i><b>Add event</b> <code class="arg">Lunch with Priya Nair</code></div></div><div class="sy off" data-at="7600">Lunch is in your calendar for <b>Thursday 7 January, 12:30 to 13:30</b>. I cannot invite Priya, so you will want to send a message.</div></div></div></div>
+<div class="co"><svg class="i" aria-hidden="true"><use href="#i-clip"/></svg><span class="cf"><span class="plh">Message Tempo</span></span><span class="send"><svg class="i" aria-hidden="true"><use href="#i-up"/></svg></span></div>
+</div>
+<div class="cap"><h3>Tempo asks before it adds lunch</h3><p>Reading your calendar and changing it are two separate permissions. Here Tempo may read, and must ask before it adds anything.</p></div>
+</article>
+<article class="scene" data-scene="forge" data-name="Fix a test" data-ms="12000" data-still="12000" data-nav="code" data-talk="forge" data-needs="harness.team">
+<div class="pane" aria-hidden="true">
+<div class="ctop hp"><span class="cbk"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg>Chat</span><span class="cbx"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg>Search bakery-site</span><span class="cbr"></span></div>
+<div class="split code">
+<div class="act hp"><span class="on"><svg class="i" aria-hidden="true"><use href="#i-files"/></svg></span><span><svg class="i" aria-hidden="true"><use href="#i-git"/></svg></span><span><svg class="i" aria-hidden="true"><use href="#i-outline"/></svg></span><span><svg class="i" aria-hidden="true"><use href="#i-search"/></svg></span></div>
+<div class="exp hp"><div class="xh">Explorer</div><div class="xr">bakery-site</div><div class="xi"><svg class="i" aria-hidden="true"><use href="#i-folder"/></svg><span>tests</span></div><div class="xi"><svg class="i" aria-hidden="true"><use href="#i-file"/></svg><span>AGENTS.md</span></div><div class="xi on"><svg class="i" aria-hidden="true"><use href="#i-file"/></svg><span>hours.py</span></div><div class="xi"><svg class="i" aria-hidden="true"><use href="#i-file"/></svg><span>README.md</span></div></div>
+<div class="ed hp"><div class="etabs"><span class="tab"><svg class="i" aria-hidden="true"><use href="#i-file"/></svg>hours.py</span><span class="emode"><b>Code</b><span>Diff</span></span></div>
+<div class="src"><div class="ln"><i>1</i><code>OPEN = {</code></div><div class="ln"><i>2</i><code>    <u>"sat"</u>: (<em>8</em>, <em>14</em>),</code></div><div class="ln"><i>3</i><code>    <u>"sun"</u>: (<em>9</em>, <em>13</em>),</code></div><div class="ln"><i>4</i><code>}</code></div><div class="ln"><i>5</i><code></code></div><div class="ln"><i>6</i><code><s>def</s> is_open(day, hour):</code></div><div class="ln"><i>7</i><code>    <s>if</s> day <s>not in</s> OPEN:</code></div><div class="ln"><i>8</i><code>        <s>return</s> False</code></div><div class="ln"><i>9</i><code>    start, end = OPEN[day]</code></div>
+<div class="cell"><div class="off" data-until="5000"><div class="ln"><i>10</i><code>    <s>return</s> start &lt; hour &lt; end</code></div></div><div data-at="5000"><div class="ln add"><i>10</i><code>    <s>return</s> start &lt;= hour &lt; end</code></div></div></div></div>
+<div class="term"><div class="tt"><b><svg class="i" aria-hidden="true"><use href="#i-term"/></svg>Terminal</b><span>Problems</span><span>Worktrees</span></div><code><span class="ok">➜</span>  bakery-site <span class="kw">git:(main)</span> <i class="caret"></i></code></div></div>
+<div class="chat"><div class="ph"><b>Fix the Sunday test</b></div>
+<div class="thr"><div class="bub"><span>The Sunday test fails. Find out why and fix it.</span></div>
+<div class="who" data-at="400"><span class="mk c-slate s" aria-hidden="true"><svg><use href="#g-anvil"/></svg></span><b>Forge</b> <span>Engineer</span></div>
+<div class="cell"><div class="card ask off" data-at="700" data-until="3100"><div class="ct"><span class="mk c-slate s" aria-hidden="true"><svg><use href="#g-anvil"/></svg></span><span><b>Forge</b> wants to run shell command in bakery-site</span></div><div class="why hp">Forge's access to Commands (Act) asks first.</div><div class="cmd"><code>$ python -m pytest -q</code></div><div class="abs"><span class="ab">Don’t allow</span><span class="ab pri" data-click="2800">Allow once</span><span class="ab hp">Allow for this chat</span></div></div>
+<div><div class="stp" data-on="run:3100:3600" data-at="3100"><div class="st"><i class="dot"></i><svg class="i" aria-hidden="true"><use href="#i-term"/></svg><b>Bash</b> <code class="arg">python -m pytest -q</code></div><div class="un"><span class="bad">exit 1</span> · 1 failed, 2 passed</div></div><div class="stp" data-on="run:3800:4300" data-at="3800"><div class="st"><i class="dot"></i><svg class="i" aria-hidden="true"><use href="#i-file"/></svg><b>Read</b> <code class="arg">hours.py</code></div><div class="un">10 lines shown</div></div><div class="stp" data-on="run:4500:5000" data-at="4500"><div class="st"><i class="dot"></i><svg class="i" aria-hidden="true"><use href="#i-file"/></svg><b>Update</b> <code class="arg">hours.py</code><span class="undo">Undo</span></div><div class="un"><span class="ok">+1</span> <span class="bad">−1</span> · syntax OK</div></div><div class="stp" data-on="run:5300:5900" data-at="5300"><div class="st"><i class="dot"></i><b>Check</b> <code class="arg">Checking the work before finishing</code></div><div class="un">It changed hours.py and had not looked at the result</div></div>
+<div class="cell"><div class="card ask off" data-at="6100" data-until="8000"><div class="ct"><span class="mk c-slate s" aria-hidden="true"><svg><use href="#g-anvil"/></svg></span><span><b>Forge</b> wants to run shell command in bakery-site</span></div><div class="why hp">Forge's access to Commands (Act) asks first.</div><div class="cmd"><code>$ python -m pytest -q</code></div><div class="abs"><span class="ab">Don’t allow</span><span class="ab pri" data-click="7700">Allow once</span><span class="ab hp">Allow for this chat</span></div></div>
+<div><div class="stp" data-on="run:8000:8500" data-at="8000"><div class="st"><i class="dot"></i><svg class="i" aria-hidden="true"><use href="#i-term"/></svg><b>Bash</b> <code class="arg">python -m pytest -q</code></div><div class="un">3 passed</div></div>
+<div class="sy" data-at="8800">Fixed. At nine on Sunday the shop counted as closed, because the opening hour was left out. All 3 tests pass.</div></div></div></div></div></div>
+<div class="co"><svg class="i" aria-hidden="true"><use href="#i-clip"/></svg><span class="cf"><span class="plh">Message Forge</span></span><span class="send"><svg class="i" aria-hidden="true"><use href="#i-up"/></svg></span></div></div></div>
+<div class="cst hp"><span><svg class="i" aria-hidden="true"><use href="#i-git"/></svg>main</span><span>Python</span><span><i class="live"></i>Ready · oMLX</span></div>
+</div>
+<div class="cap"><h3>Forge fixes a test, and has to look again</h3><p>Forge asks before each command. It finds the bug and changes one line. Then it is sent back to look at the result, and runs the tests again.</p></div>
+</article>
+<article class="scene" data-scene="frame" data-name="Edit a slide" data-ms="11000" data-still="11000" data-nav="chat" data-talk="frame" data-needs="harness.team">
+<div class="pane" aria-hidden="true">
+<div class="split deck"><div class="chat"><div class="ph"><span class="live"></span><b>Qwen4 35B-A3B</b><span class="chip"><span class="mk c-rose xs" aria-hidden="true"><svg><use href="#g-slabs"/></svg></span>Frame</span></div>
+<div class="thr"><div class="hp"><div class="who"><span class="mk c-rose s" aria-hidden="true"><svg><use href="#g-slabs"/></svg></span><b>Frame</b> <span>Slides</span></div><div class="sts in"><div class="st" data-on="run:0:0"><i class="dot"></i><b>Create deck</b> <code class="arg">Spring plan</code><span class="undo">Undo</span></div></div><div class="sy in">Six slides for Friday’s staff meeting, from your notes.</div></div>
+<div class="bub"><span>Slide 3 is too wordy. Three points, and move the rest to my notes.</span></div>
+<div class="who" data-at="600"><span class="mk c-rose s" aria-hidden="true"><svg><use href="#g-slabs"/></svg></span><b>Frame</b> <span>Slides</span></div>
+<div class="sts in"><div class="st" data-on="run:900:2200" data-at="900"><i class="dot"></i><b>Open deck</b> <code class="arg">spring-plan</code></div><div class="st" data-on="run:2500:4200" data-at="2500"><i class="dot"></i><b>Edit deck</b> <code class="arg">spring-plan</code><span class="undo">Undo</span></div></div>
+<div class="sy in" data-at="5400">Slide 3 now has three points. The rest is in your speaker notes. The other slides are as they were.</div>
+<div class="dc in hp" data-at="5400"><span class="dci"><svg class="i" aria-hidden="true"><use href="#i-deck"/></svg></span><span class="dct"><b>Spring plan</b><span>Slide deck, 6 slides</span></span><span class="dcs">Showing</span></div></div>
+<div class="co"><svg class="i" aria-hidden="true"><use href="#i-clip"/></svg><span class="cf"><span class="plh">Message Frame</span></span><span class="send"><svg class="i" aria-hidden="true"><use href="#i-up"/></svg></span></div></div>
+<div class="show"><div class="ph"><span class="mk c-rose xs" aria-hidden="true"><svg><use href="#g-slabs"/></svg></span><b>Spring plan</b><span class="ab sm">Undo</span><span class="ab sm">Export<span class="hp">&nbsp;to PowerPoint</span></span><span class="x">×</span></div>
+<div class="sl"><div class="slide"><div class="t">What we will change</div><div class="cell"><div class="pts wordy off" data-until="4200"><div>A second batch on Saturdays, in the oven at 9:30</div><div>Coffee and a roll at one price, for people walking to the station</div><div>Service the old oven in March, the quietest month</div><div>Later: open on Sundays</div></div><div class="pts" data-at="4200"><div>A second batch on Saturdays</div><div>Coffee and a roll at one price</div><div>Service the old oven in March</div></div></div><span class="sn">3</span></div>
+<div class="nav2 hp"><span>‹</span> 3 of 6 <span>›</span><span class="thm">Theme</span> <span class="ths2">Flour</span></div>
+<div class="ths hp"><span class="th"><span class="mini m1"><i></i></span>1</span><span class="th"><span class="mini"><i></i><u></u><u></u><u></u></span>2</span><span class="th cur"><span class="mini"><i></i><u></u><u></u><u></u></span>3</span><span class="th"><span class="mini m4"><i></i><em></em></span>4</span><span class="th"><span class="mini"><i></i><u></u><u></u><u></u></span>5</span><span class="th"><span class="mini"><i></i><u></u><u></u><u></u></span>6</span></div>
+<div class="nt" data-at="4200"><span>Speaker notes</span><div>The batch goes in the oven at 9:30. The offer is for people walking to the station. March is the quietest month. Later: open on Sundays.</div></div></div></div></div>
+</div>
+<div class="cap"><h3>Frame changes one slide, and only that one</h3><p>Ask for a change in your own words. Frame edits that slide, moves the detail to your speaker notes and says what is different. You can undo it.</p></div>
+</article>
+<article class="scene" data-scene="quill" data-name="Meetings" data-ms="12000" data-still="6000" data-nav="chat" data-talk="quill" data-needs="harness.team">
+<div class="pane" aria-hidden="true">
+<div class="ph"><span class="live"></span><b>Qwen4 35B-A3B</b><span class="chip"><span class="mk c-plum xs" aria-hidden="true"><svg><use href="#g-nib"/></svg></span>Quill</span></div><div class="thr"><div class="bub"><span>List the tasks from Monday’s kitchen meeting, and remind me about the oven door.</span></div>
+<div class="who" data-at="400"><span class="mk c-plum s" aria-hidden="true"><svg><use href="#g-nib"/></svg></span><b>Quill</b> <span>Meetings</span></div>
+<div class="sts in"><div class="st" data-on="run:600:1400" data-at="600"><i class="dot"></i><b>Meeting note</b> <code class="arg">Reading a meeting note</code></div></div>
+<div class="sy in" data-at="1700">Three tasks. Nobody took the storeroom<span class="hp">, so I left that open</span>.</div>
+<div class="tasks in" data-at="2000"><div class="tr hd hp"><b>What</b><span>Who</span><span>By when</span></div><div class="tr" data-at="2200"><b>Order the oven door</b><span>Owen</span><span>Fri 8 Jan</span></div><div class="tr" data-at="2600"><b>Ask about parking</b><span>Marta</span><span>Tue 12 Jan</span></div><div class="tr" data-at="3000"><b>Clear the storeroom</b><span class="miss">nobody named</span><span class="miss">no date</span></div></div>
+<div class="cell in"><div class="card ask" data-at="4000" data-until="7400"><div class="ct"><span class="mk c-plum s" aria-hidden="true"><svg><use href="#g-nib"/></svg></span><span><b>Quill</b> wants to add a reminder</span></div><div class="why hp">Quill's access to Reminders (Act) asks first.</div><div class="ev"><b>Order the oven door by Friday 8 January</b><div>List: Reminders (iCloud)</div></div><div class="abs"><span class="ab">Don’t allow</span><span class="ab pri" data-click="7100">Allow once</span><span class="ab hp">Allow for this chat</span><span class="ab hp">Always for Quill</span></div></div>
+<div><div class="sts"><div class="st off" data-on="run:7500:8200" data-at="7500"><i class="dot"></i><b>Add reminder</b> <code class="arg">Order the oven door by Friday 8 January</code></div></div><div class="sy off" data-at="8600">The reminder is in your list. I cannot set a due date, so the date is in its title.</div></div></div></div>
+<div class="co"><svg class="i" aria-hidden="true"><use href="#i-clip"/></svg><span class="cf"><span class="plh">Message Quill</span></span><span class="send"><svg class="i" aria-hidden="true"><use href="#i-up"/></svg></span></div>
+</div>
+<div class="cap"><h3>Quill turns a meeting note into tasks</h3><p>Each task gets a name and a date, if the note gives one. If nobody was named, Quill says so. It asks before it adds a reminder.</p></div>
+</article>
+<article class="scene" data-scene="schedule" data-name="Schedule" data-ms="9000" data-still="4000" data-nav="chat" data-talk="post" data-needs="harness.team harness.team_schedules">
+<div class="pane" aria-hidden="true">
+<div class="ph"><span class="live"></span><b>Qwen4 35B-A3B</b><span class="chip"><span class="mk c-teal xs" aria-hidden="true"><svg><use href="#g-fold"/></svg></span>Post</span></div><div class="thr"><div class="bub"><span>Every weekday at 8, tell me what needs an answer.</span></div>
+<div class="who" data-at="400"><span class="mk c-teal s" aria-hidden="true"><svg><use href="#g-fold"/></svg></span><b>Post</b> <span>Email</span></div>
+<div class="sts in"><div class="st" data-on="run:600:1300" data-at="600"><i class="dot"></i><b>Propose schedule</b> <code class="arg">Proposing a schedule</code></div></div>
+<div class="card ask in" data-at="1500"><div class="ct"><span class="mk c-teal s" aria-hidden="true"><svg><use href="#g-fold"/></svg></span><span><b>Post</b> · Proposed schedule</span></div><div class="pin">Look through my newest mail and list what needs an answer today.</div><div class="tags bd"><span>Every weekday at 08:00</span><span>Your private things, no web</span></div><div class="hint">Schedules run while Intellistead is open and a model is loaded. Keeps your model loaded so it can start on time. This uses memory while Intellistead is open.</div><div class="cell"><div class="abs" data-until="6000"><span class="ab">Skip</span><span class="ab">Change</span><span class="ab pri" data-click="5700">Create</span></div><div class="made off" data-at="6000">Schedule created. <u>View in Schedules</u></div></div></div>
+<div class="sy in" data-at="2500">Check the card, then click Create.</div></div>
+<div class="co"><svg class="i" aria-hidden="true"><use href="#i-clip"/></svg><span class="cf"><span class="plh">Message Post</span></span><span class="send"><svg class="i" aria-hidden="true"><use href="#i-up"/></svg></span></div>
+</div>
+<div class="cap"><h3>“Every weekday at 8” becomes a schedule</h3><p>The card shows what Post will do, when, and what it may use. Nothing is scheduled until you click Create.</p></div>
+</article>
+<article class="scene" data-scene="new" data-name="New agent" data-ms="12000" data-still="7600" data-nav="team" data-talk="" data-needs="harness.team">
+<div class="pane" aria-hidden="true">
+<div class="ph"><b>Team</b></div><div class="cell full"><div class="form" data-until="8900"><div class="ft">New agent</div>
+<div class="fr"><div class="fl"><span>Name</span><div class="in1"><span class="ty" data-type="100:500" data-text="Ledger">Ledger</span></div></div><div class="fl"><span>Role</span><div class="in1"><span class="ty" data-type="600:1100" data-text="Bookkeeping">Bookkeeping</span></div></div></div>
+<div class="fl"><span>One line about it</span><div class="in1"><span class="ty" data-type="1200:2200" data-text="Lists what is due this week.">Lists what is due this week.</span></div></div>
+<div class="fl"><span>What should it do?</span><div class="in1 in2"><span class="ty" data-type="2300:4100" data-text="Read the invoices in my folder and tell me what is due this week.">Read the invoices in my folder and tell me what is due this week.</span></div></div>
+<div class="fl"><span>What may it use?</span><div class="ars"><div class="ar arh hp"><span></span><span>Read</span><span>Act</span></div><div class="ar"><span class="an"><svg class="i" aria-hidden="true"><use href="#i-folder"/></svg><span><b>Folder</b><span class="dim hp">Its own folder and the ones you add</span></span></span><span class="ax hp"><span class="seg"><span class="always sel">Always</span><span class="ask">Ask</span><span class="never">Never</span></span></span><span class="ax"><span class="dim cap2">Act</span><span class="seg"><span class="always sel">Always</span><span class="ask">Ask</span><span class="never">Never</span></span></span></div><div class="ar"><span class="an"><svg class="i" aria-hidden="true"><use href="#i-tasks"/></svg><span><b>Reminders</b><span class="dim hp">See your lists, add a reminder</span></span></span><span class="ax hp"><span class="seg"><span class="always sel" data-on="sel:5000" data-click="5000">Always</span><span class="ask">Ask</span><span class="never" data-on="sel:0:5000">Never</span></span></span><span class="ax"><span class="dim cap2">Act</span><span class="seg"><span class="always">Always</span><span class="ask sel" data-on="sel:5900" data-click="5900">Ask</span><span class="never" data-on="sel:0:5900">Never</span></span></span></div></div></div>
+<div class="fl"><span>Folders</span><div class="ars"><div class="fo hp"><svg class="i" aria-hidden="true"><use href="#i-folder"/></svg>Its own folder<span class="dim">Made for it when you create it</span></div><div class="fo cell"><span class="off" data-click="6700" data-until="6900"><span class="ab sm"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg>Add a folder</span></span><span class="fo2" data-at="6900"><svg class="i" aria-hidden="true"><use href="#i-folder"/></svg>~/Documents/Invoices<span class="dim">You added this one</span></span></div></div></div>
+<div class="fb"><span class="dim hp">Try it runs in a chat that is not kept.</span><span class="ab rd hp">Cancel</span><span class="ab rd">Try it</span><span class="ab pri rd" data-click="8600">Create</span></div></div>
+<div class="tl2 off" data-at="8900"><div class="tcs"><div class="tc hp"><div class="tci"><span class="mk c-rose" aria-hidden="true"><svg><use href="#g-slabs"/></svg></span><div><b>Frame</b><span>Slides</span></div></div><div class="tcp">Makes a slide deck from your notes, then changes it slide by slide.</div><div class="tags"><span class="tag">Folder</span><span class="tag">Decks</span><span class="tag ring">Images</span></div><div class="abs"><span class="ab rd">Chat</span><span class="ab rd">Edit</span></div></div><div class="tc hp"><div class="tci"><span class="mk c-teal" aria-hidden="true"><svg><use href="#g-fold"/></svg></span><div><b>Post</b><span>Email</span></div></div><div class="tcp">Sorts your inbox by what needs you, and drafts replies. Sending is always up to you.</div><div class="tags"><span class="tag ring">Mail</span></div><div class="abs"><span class="ab rd">Chat</span><span class="ab rd">Edit</span></div></div><div class="tc"><div class="tci"><span class="mk c-slate" aria-hidden="true"><svg><use href="#g-anvil"/></svg></span><div><b>Forge</b><span>Engineer</span></div></div><div class="tcp">Edits and runs code in a folder you choose, and checks the result before it says done.</div><div class="tags"><span class="tag">Web</span><span class="tag">Folder</span><span class="tag ring">Commands</span></div><div class="abs"><span class="ab rd">Open in Code</span><span class="ab rd">Edit</span></div></div><div class="tc fresh"><div class="tci"><span class="mk c-gold" aria-hidden="true"><svg><use href="#g-rows"/></svg></span><div><b>Ledger</b><span>Bookkeeping</span></div></div><div class="tcp">Lists what is due this week.</div><div class="tags"><span class="tag">Folder</span><span class="tag ring">Reminders</span><span class="tag">Memory</span></div><div class="abs"><span class="ab rd">Chat</span><span class="ab rd">Edit</span></div></div></div><div class="tst">Ledger is on the team</div></div></div>
+</div>
+<div class="cap"><h3>Make your own agent</h3><p>Give it a name, say what the job is, and choose what it may use. You can change any of it later.</p></div>
+</article>
+    </div>
+    <p class="sample">A demo with example content. The people and companies are made up, and waiting times are shortened.</p>
+  </section>
 </div>
 
-<section><div class="wrap proof">
+<section id="team" data-needs="harness.team"><div class="wrap">
+  <h2>Seven agents to start with</h2>
+  <p class="intro">Talk to one directly, type @ to bring one into a chat, or tell Sage what you need and let it pick. They work one after another, on the model you have loaded.</p>
+  <ul class="team">
+    <li class="boss"><span class="mk c-clay" aria-hidden="true"><svg><use href="#g-hub"/></svg></span><h3>Sage <span>Manager</span></h3><p>Tell Sage what you need. It picks the right agent, hands over the job and reports back.</p><div class="tags"><span class="tag">Hands off jobs</span><span class="tag">Memory</span></div></li>
+    <li><span class="mk c-plum" aria-hidden="true"><svg><use href="#g-nib"/></svg></span><h3>Quill <span>Meetings</span></h3><p>Turns a saved meeting note into a summary, decisions, tasks and a follow-up you can send.</p><div class="tags"><span class="tag">Meetings</span><span class="tag ring">Reminders</span></div></li>
+    <li><span class="mk c-blue" aria-hidden="true"><svg><use href="#g-pie"/></svg></span><h3>Tempo <span>Calendar</span></h3><p>Reads your week, finds a time that works and adds the event when you say yes.</p><div class="tags"><span class="tag ring">Calendar</span><span class="tag ring">Reminders</span></div></li>
+    <li><span class="mk c-green" aria-hidden="true"><svg><use href="#g-needle"/></svg></span><h3>Scout <span>Research</span></h3><p>Reads the web and writes a short brief, with a link for everything it says.</p><div class="tags"><span class="tag">Web</span><span class="tag">Its folder</span></div></li>
+    <li><span class="mk c-rose" aria-hidden="true"><svg><use href="#g-slabs"/></svg></span><h3>Frame <span>Slides</span></h3><p>Makes a slide deck from your notes, then changes it slide by slide.</p><div class="tags"><span class="tag">Decks</span><span class="tag">Its folder</span><span class="tag ring">Images</span></div></li>
+    <li><span class="mk c-teal" aria-hidden="true"><svg><use href="#g-fold"/></svg></span><h3>Post <span>Email</span></h3><p>Sorts your newest mail by what needs you, and drafts replies for you to send.</p><div class="tags"><span class="tag ring">Mail</span></div></li>
+    <li><span class="mk c-slate" aria-hidden="true"><svg><use href="#g-anvil"/></svg></span><h3>Forge <span>Engineer</span></h3><p>Edits and runs code in a folder you choose, and checks the result.</p><div class="tags"><span class="tag">Folder</span><span class="tag">Web</span><span class="tag ring">Commands</span></div></li>
+  </ul>
+  <p class="key"><span><i></i>Uses it without asking</span><span class="ring"><i></i>Asks you first for some or all of it</span></p>
+</div></section>
+
+<section id="make" data-needs="harness.team"><div class="wrap half">
   <div>
-    <h2>It goes back and looks before it says &ldquo;done&rdquo;.</h2>
-    <p class="intro">Models like to announce success. When Intellistead has changed something and is about to finish without looking at the result, it is sent back to check: run the tests, read the file, look at the chart.</p>
-    <p class="intro">Edits show you the difference first and wait for your OK. Any of them can be undone with one click.</p>
+    <h2>Make your own agent</h2>
+    <p class="intro">Describe the job in a sentence and the app fills in the form for you to check. Or change one of the seven until it fits.</p>
+    <p class="intro">A new agent starts with a folder of its own and what the app remembers about you. Everything else is off until you allow it.</p>
   </div>
-  <div class="run" role="group" aria-label="An example of the agent fixing a test">
-    <div class="ask">The debounce test fails. Find the bug, fix it, and run the tests.</div>
-    <ol>
-      <li class="bad"><b>Runs the tests</b><small><span class="r">1 failed</span>, 2 passed</small></li>
-      <li><b>Reads</b> <code>src/debounce.py</code><small>The function never records when a call ran, so every call goes through.</small></li>
-      <li><b>Edits the file</b><small>Two lines added, one removed. You approve it.</small></li>
-      <li><b>Checks before finishing</b><small>It changed the file but hasn't looked at the result yet.</small></li>
-      <li class="good"><b>Runs the tests again</b><small><span class="g">3 passed</span></small></li>
-    </ol>
+  <ul class="asks">
+    <li><span class="mk c-gold" aria-hidden="true"><svg><use href="#g-rows"/></svg></span><div><q>Read the invoices in my folder and tell me what is due this week.</q><div class="tags"><b>Ledger</b><span class="tag">Folder</span><span class="tag ring">Reminders</span><span class="tag">Memory</span></div></div></li>
+    <li><span class="mk c-plum" aria-hidden="true"><svg><use href="#g-star"/></svg></span><div><q>Check my letters for mistakes, but leave my tone alone.</q><div class="tags"><b>Proof</b><span class="tag ring">Folder</span><span class="tag">Memory</span></div></div></li>
+    <li><span class="mk c-green" aria-hidden="true"><svg><use href="#g-leaf"/></svg></span><div><q>Keep my recipes, and write a shopping list for the week.</q><div class="tags"><b>Larder</b><span class="tag">Folder</span><span class="tag ring">Notes</span><span class="tag">Memory</span></div></div></li>
+  </ul>
+</div></section>
+
+<section id="access" data-needs="harness.team"><div class="wrap half flip">
+  <div>
+    <h2>You decide what each one may do</h2>
+    <p class="intro">Reading and acting are separate, and each is Always, Ask or Never. Try it on Tempo, the calendar agent.</p>
+    <ul class="rules">
+      <li><b>File tools stay in its folders.</b> That is its own folder and the ones you add, or in Code the folder you open. Commands can reach further, so they ask first unless you change that.</li>
+      <li class="xs"><b>Each agent keeps its own permissions.</b> That is also true when Sage hands it a job.</li>
+      <li><b>Private text needs your yes.</b> After an agent has read your mail or calendar, it asks before it uses the web in that chat, and shows you the exact words.</li>
+    </ul>
+  </div>
+  <div class="perm" role="group" aria-label="Try the permissions of Tempo, the calendar agent">
+    <div class="top"><span class="mk c-blue" aria-hidden="true"><svg><use href="#g-pie"/></svg></span><span><b>What Tempo may do</b><span>An example. Nothing here is saved.</span></span></div>
+    <fieldset><legend>See your events</legend><div class="opts"><label><input type="radio" name="p-see" value="always" checked><span>Always</span></label><label><input type="radio" name="p-see" value="ask"><span>Ask</span></label><label><input type="radio" name="p-see" value="never"><span>Never</span></label></div><div class="says"><span class="a">Looks when a job needs it.</span><span class="k">Shows you a card before it looks.</span><span class="n">Cannot see them, and says so.</span></div></fieldset>
+    <fieldset><legend>Add an event</legend><div class="opts"><label><input type="radio" name="p-add" value="always"><span>Always</span></label><label><input type="radio" name="p-add" value="ask" checked><span>Ask</span></label><label><input type="radio" name="p-add" value="never"><span>Never</span></label></div><div class="says"><span class="a">Adds it, then tells you what it added.</span><span class="k">Shows you the event. You click Allow.</span><span class="n">Cannot add one, and says so.</span></div></fieldset>
+    <fieldset class="xs"><legend>Add a reminder</legend><div class="opts"><label><input type="radio" name="p-rem" value="always"><span>Always</span></label><label><input type="radio" name="p-rem" value="ask" checked><span>Ask</span></label><label><input type="radio" name="p-rem" value="never"><span>Never</span></label></div><div class="says"><span class="a">Adds it to your list.</span><span class="k">Shows you the reminder first.</span><span class="n">Cannot add one, and says so.</span></div></fieldset>
+    <fieldset><legend>Search the web</legend><div class="opts"><label><input type="radio" name="p-web" value="always"><span>Always</span></label><label><input type="radio" name="p-web" value="ask"><span>Ask</span></label><label><input type="radio" name="p-web" value="never" checked><span>Never</span></label></div><div class="says"><span class="a">Searches, and asks after private text.</span><span class="k">Shows you the search first.</span><span class="n">Cannot search or open pages.</span></div></fieldset>
+    <p class="fix"><b>Sending mail, inviting people, deleting events:</b> the built-in mail and calendar tools cannot. A connector or command you allow can do more.</p>
   </div>
 </div></section>
 
+<section id="schedules" data-needs="harness.team harness.team_schedules"><div class="wrap half">
+  <div>
+    <h2>Give an agent a regular job</h2>
+    <p class="intro">Say it to an agent: &ldquo;Every weekday at 8, tell me what needs an answer.&rdquo; You check a card, then click Create.</p>
+    <p class="intro">Each job gets one kind of access: its folder only, the web with nothing private, or your private things with no web. Commands, and anything set to Ask, wait for you in Team &rarr; Inbox.</p>
+    <p class="must"><b>Intellistead must be open with a model loaded.</b> A timed job keeps it loaded, which uses memory, unless you switch that off. A missed job can run up to 12 hours late.</p>
+  </div>
+  <ul class="plan">
+    <li><span class="mk c-teal" aria-hidden="true"><svg><use href="#g-fold"/></svg></span><span><b>Every weekday at 08:00</b><span>Lists the mail that needs an answer</span><small>Post: your private things, no web</small></span></li>
+    <li><span class="mk c-green" aria-hidden="true"><svg><use href="#g-needle"/></svg></span><span><b>Every Monday at 07:30</b><span>Looks for news about two competitors</span><small>Scout: the web, nothing private</small></span></li>
+    <li><span class="mk c-plum" aria-hidden="true"><svg><use href="#g-nib"/></svg></span><span><b>When a meeting note is saved</b><span>Pulls out the decisions and tasks</span><small>Quill: your private things, no web</small></span></li>
+    <li><span class="mk c-gold" aria-hidden="true"><svg><use href="#g-rows"/></svg></span><span><b>When a file lands in Invoices</b><span>Adds it to the list of what is due</span><small>Ledger: its folder only, and the new file</small></span></li>
+  </ul>
+</div></section>
+
 <section id="features"><div class="wrap">
-  <h2>One app for the whole job</h2>
-  <p class="intro">Chat, code, voice, files and pictures share the same models and the same agent, so nothing has to be copied between tools.</p>
-
-  <div class="show"><div class="txt"><h3>Code with an agent beside you</h3><p>An editor, a real terminal and the agent in one window. It edits with previews, runs your tests, and has shortcuts such as <code>/review</code> and <code>/commit</code>.</p></div>
-    <div class="frame"><img src="assets/code.jpg" width="2000" height="1250" loading="lazy" alt="The Code view: files on the left, the editor and terminal in the middle, and the agent fixing a failing test on the right."></div></div>
-
-  <div class="show flip"><div class="txt"><h3>Find a file by describing it</h3><p>&ldquo;The invoice from the plumber.&rdquo; &ldquo;The voice memo about the dentist.&rdquo; It searches documents, scans, photos, recordings and video by meaning, and opens the page where it matched. You switch it on in Settings.</p></div>
-    <div class="frame"><img src="assets/files.jpg" width="2000" height="1250" loading="lazy" alt="Search showing a warranty PDF with the matching passage highlighted."></div></div>
-
-  <div class="show"><div class="txt"><h3>Talk, and interrupt</h3><p>A hands-free conversation with the same agent and tools. Speech is recognized and spoken on your Mac, and audio is never saved. In preview, English only.</p></div>
-    <div class="frame"><img src="assets/voice.jpg" width="2000" height="1250" loading="lazy" alt="The Voice view: a spoken conversation shown as text, with the current word lit."></div></div>
-
+  <div class="half">
+    <div>
+      <h2>It goes back and looks before it says &ldquo;done&rdquo;</h2>
+      <p class="intro">Models like to announce success. When one has changed something and is about to finish without looking, Intellistead sends it back once to run the test, read the file or look at the chart.</p>
+      <p class="intro">In one test it drew a chart, saw the legend covering the September bars, and moved it. Small models still get things wrong, so look yourself when it matters.</p>
+    </div>
+    <div class="frame"><img src="assets/pictures.jpg" width="2000" height="1250" loading="lazy" alt="A chat in which the model draws a spending chart, sees that the legend covers the September bars, and draws it again with the legend above the plot."></div>
+  </div>
+  <div class="pair">
+    <div><div class="frame"><img src="assets/code.jpg" width="2000" height="1250" loading="lazy" alt="The Code view: files on the left, the editor and terminal in the middle, and the agent fixing a failing test on the right."></div><h3>A place to write code</h3><p>An editor, a terminal and the agent in one window. It shows its edits, and one click undoes them.</p></div>
+    <div><div class="frame"><img src="assets/files.jpg" width="2000" height="1250" loading="lazy" alt="Search showing a warranty PDF with the matching passage highlighted."></div><h3>Find a file by describing it</h3><p>&ldquo;The invoice from the plumber.&rdquo; It searches documents, scans, photos and recordings by meaning. You switch it on in Settings.</p></div>
+  </div>
   <div class="more">
-    <div><h3>Meeting notes</h3><p>Record or drop in a file. Get a transcript with speakers, a summary, and tasks with owners and dates.</p></div>
-    <div><h3>Pictures</h3><p>Text to image with Qwen-Image 2.1, Z-Image Turbo or FLUX.2 Klein, kept in a library.</p></div>
-    <div><h3>Your own tools</h3><p>Connect GitHub, Notion, Postgres and more through MCP. Actions ask first unless you allow them.</p></div>
-    <div><h3>Works with other apps</h3><p>OpenAI and Anthropic compatible addresses on your Mac, for Claude Code, Cursor and scripts.</p></div>
-    <div><h3>Model arena</h3><p>Give two models the same prompt and compare the answers and the speed.</p></div>
-    <div><h3>Computer use</h3><p>It can work in Chrome and Mac apps with per-app limits. Experimental, and off until you turn it on.</p></div>
+    <div><h3>Talk, and interrupt</h3><p>A spoken conversation with the same tools. Audio is never saved. In preview, English only.</p></div>
+    <div><h3>Meeting notes</h3><p>Record or drop in a file. Get a transcript with speakers, a summary, and tasks.</p></div>
+    <div><h3>Pictures</h3><p>Text to image with Qwen-Image 2.1, Z-Image Turbo or FLUX.2 Klein.</p></div>
+    <div><h3>Your own tools</h3><p>Connect GitHub, Notion, Postgres and more through MCP.</p></div>
+    <div><h3>Works with other apps</h3><p>OpenAI and Anthropic compatible addresses on your Mac, for editors and scripts.</p></div>
+    <div><h3>Computer use</h3><p>It can work in Chrome and Mac apps. Experimental, and off until you turn it on.</p></div>
   </div>
 </div></section>
 
 <section id="fit"><div class="wrap"><div class="fit">
   <h2>Will it run on my Mac?</h2>
   <p class="intro">Memory decides which models fit. Open the Apple menu and choose About This Mac to see yours.</p>
+  <p class="intro" data-needs="harness.team">You can start with 16 GB. Agents work best with 32 GB or more, because smaller models make more mistakes.</p>
   <fieldset class="pick"><legend>How much memory does your Mac have?</legend>
     <label><input type="radio" name="mem" value="8"><span>8 GB</span></label>
     <label><input type="radio" name="mem" value="16"><span>16 GB</span></label>
@@ -202,8 +607,8 @@ section{padding-top:76px}.wrap.hero{padding-top:44px}.fit{padding:28px 22px}}
   <h2>What stays, and what leaves</h2>
   <p class="intro">Private is easy to claim, so here is the full list. There is no account, and Intellistead collects no usage data.</p>
   <div class="two">
-    <div><h3>Stays on your Mac</h3><ul><li>The models and everything you type to them</li><li>Your chats, attachments and pictures</li><li>The file search index and its previews</li><li>Voice audio, which is never saved to disk</li></ul></div>
-    <div class="out"><h3>Goes out, when you use it</h3><ul><li>Downloads of engines and models, from GitHub, PyPI and Hugging Face</li><li>Web searches, to DuckDuckGo, and the pages it opens</li><li>A check for a newer version, to GitHub</li><li>Chats with a cloud model or connector, only if you set one up</li></ul></div>
+    <div><h3>Stays on your Mac</h3><ul><li>The models and everything you type to them</li><li>Your chats, attachments, pictures and agents</li><li data-needs="harness.team">Calendar, reminders, notes and mail that an agent reads, through Apple’s own apps</li><li>The file search index and its previews</li><li>Voice audio, which is never saved to disk</li></ul></div>
+    <div class="out"><h3>Goes out, when you use it</h3><ul><li>Downloads of engines and models, from GitHub, PyPI and Hugging Face</li><li>Web searches, to DuckDuckGo, and the pages it opens. For some it asks Stack Exchange, Apple’s documentation or npm directly</li><li>A check for a newer version, to GitHub</li><li>Chats with a cloud model or connector, only if you set one up</li><li data-needs="harness.team">Mail, calendar and other private text to that cloud model, only after you say yes, asked in each conversation</li></ul></div>
   </div>
   <p class="intro">Computer use relies on CuaDriver, a separate program whose own telemetry is on by default. Settings &rarr; Computer access turns it off.</p>
 </div></section>
@@ -218,44 +623,121 @@ section{padding-top:76px}.wrap.hero{padding-top:44px}.fit{padding:28px 22px}}
   </ol>
 </div></section>
 
-<section><div class="wrap">
+<section id="questions"><div class="wrap">
   <h2>Questions</h2>
   <div class="qa">
     <details><summary>What does it cost?</summary><p>Nothing. The app is free and there is no subscription. If you connect a cloud model, that company bills you under its own prices.</p></details>
-    <details><summary>Is it as good as ChatGPT or Claude?</summary><p>Not for the hardest work. The largest cloud models are still stronger. Open models that fit on a Mac are good at everyday questions, working with your documents and many coding tasks, and they keep going when you are offline.</p></details>
+    <details><summary>How does it compare with the big cloud models?</summary><p>For the hardest work, the largest cloud models are still stronger. Open models that fit on a Mac are good at everyday questions, working with your documents and many coding tasks, and they keep going when you are offline.</p></details>
+    <details data-needs="harness.team"><summary>Can an agent send email?</summary><p>Not with the built-in mail tools. If you allow it, an agent reads your mail and saves drafts in Apple Mail, and you send them yourself. A connector or a command can do more, so think before you allow one.</p></details>
+    <details data-needs="harness.team harness.team_schedules"><summary>Do schedules run when the app is closed?</summary><p>No. Intellistead must be open with a model loaded. A timed job that was missed can run once when the app is ready again, up to 12 hours late, or be skipped. You choose for each schedule. Scheduled jobs use a model on your Mac, never a cloud model.</p></details>
+    <details data-needs="harness.team"><summary>Can agents work at the same time?</summary><p>No, one after another. They share one model, because two would not fit in most Macs.</p></details>
+    <details><summary>Can it change or delete my files?</summary><p>Only where you allow it. In an ordinary chat, edits and commands that change something wait for your approval. An agent’s file tools stay in its own folder and the ones you add, or in Code the folder you open. Commands can reach further, so they ask first unless you change that. File edits can be undone, and the file tools do not open password and key files.</p></details>
     <details><summary>I have Local Studio. What happens to my chats?</summary><p>They move over by themselves. Install Intellistead, open it, and your chats, pictures and settings are there. Your models and engines are not downloaded again.</p></details>
     <details><summary>Is this the Local Studio from localstudio.ai?</summary><p>No. That is a different product by another company. Sharing a name confused people, which is why this app has a new one.</p></details>
-    <details><summary>Can it change or delete my files?</summary><p>Not without asking. Edits and commands wait for your approval unless you allow them, file edits can be undone, and passwords, keys and system folders are blocked.</p></details>
     <details><summary>Can I use the models commercially?</summary><p>It depends on the model. Each has its own license on Hugging Face, and some, such as Qwen-Image 2.1, are described as research or non-commercial.</p></details>
   </div>
 </div></section>
 
 <div class="wrap end">
   <h2>Give your Mac a job.</h2>
-  <div class="go"><a class="btn big dl" href="https://github.com/vinoth12940/intellistead-releases/releases/latest">Download for Mac</a><a href="docs.html">Read the docs</a></div>
+  <div class="go"><a class="btn big dl" href="https://github.com/vinoth12940/intellistead-releases/releases/download/v1.13.0/Intellistead-1.13.0.dmg">Download for Mac</a><a href="docs.html">Read the docs</a></div>
+  <p class="facts" style="margin-top:18px">Version 1.13.0, 20 MB. Apple Silicon, macOS 14 or later, 16 GB of memory. 32 GB or more is better for agents.</p>
 </div>
 </main>
 
 <footer><div class="wrap">
   <nav aria-label="Footer"><a href="docs.html">Documentation</a><a href="https://github.com/vinoth12940/intellistead-releases/releases">All releases</a><a href="https://github.com/vinoth12940/intellistead-releases/issues">Report a problem</a><a href="https://github.com/vinoth12940/intellistead-releases/security/advisories/new">Report a security issue</a></nav>
   <p>Built on <a href="https://github.com/ARahim3/mlx-dspark">mlx-dspark</a>, <a href="https://github.com/ml-explore/mlx">MLX</a>, <a href="https://github.com/Blaizzy/mlx-vlm">mlx-vlm</a>, <a href="https://github.com/filipstrand/mflux">mflux</a>, <a href="https://github.com/ggml-org/llama.cpp">llama.cpp</a>, <a href="https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3">Parakeet</a> and Phonon, each under its own license.</p>
-  <p>Screens show demo content.</p>
+  <p>Screens show demo content. This page has no cookies and no tracking.</p>
 </div></footer>
 
 <script>
 (function(){
-  var repo="vinoth12940/intellistead-releases";
-  fetch("https://api.github.com/repos/"+repo+"/releases/latest",{headers:{Accept:"application/vnd.github+json"}})
-    .then(function(r){return r.ok?r.json():null})
-    .then(function(rel){
-      var dmg=rel&&(rel.assets||[]).filter(function(x){return /\.dmg$/.test(x.name)})[0];
-      if(!dmg)return;
-      document.querySelectorAll("a.dl").forEach(function(a){a.href=dmg.browser_download_url});
-      document.getElementById("meta").textContent="Free. Version "+rel.tag_name.replace(/^v/,"")+", "+Math.round(dmg.size/1048576)+" MB. Apple Silicon, macOS 14 or later, 16 GB of memory or more.";
-    }).catch(function(){});
+  // The demo. The table is the page itself: each .scene says how long it lasts (data-ms), which moment is its still picture
+  // (data-still), and its parts say when they come and go (data-at, data-until), change class (data-on), are typed (data-type)
+  // or clicked (data-click). Delete a .scene and it is gone everywhere. Without this script every scene is listed as its still.
+  var demo=document.getElementById("demo"),scenes=[].slice.call(demo.querySelectorAll(".scene"));
+  if(!scenes.length)return;
+  var tabs=demo.querySelector(".tabs"),stage=demo.querySelector(".stage"),side=[].slice.call(demo.querySelectorAll(".side [data-k]"));
+  var calm=matchMedia("(prefers-reduced-motion: reduce)"),NS="http://www.w3.org/2000/svg";
+  var at=0,t=0,paused=false,seen=false,started=false,last=0,frame=0;
+  var nums=function(s){return s.split(":").map(Number)};
+  var parts=scenes.map(function(s){
+    var all=function(k){return [].slice.call(s.querySelectorAll("["+k+"]"))};
+    return {
+      show:s.querySelectorAll("[data-at],[data-until]").length?all("data-at").concat(all("data-until").filter(function(e){return !e.dataset.at})).map(function(e){return [e,+(e.dataset.at||0),+(e.dataset.until||Infinity)]}):[],
+      on:all("data-on").map(function(e){var p=e.dataset.on.split(":");return [e,p[0],+p[1],p[2]?+p[2]:Infinity]}),
+      type:all("data-type").map(function(e){return [e,e.dataset.text].concat(nums(e.dataset.type))}),
+      click:all("data-click").map(function(e){return [e,+e.dataset.click]})
+    };
+  });
+  var hand=document.createElementNS(NS,"svg");hand.setAttribute("viewBox","0 0 24 24");hand.setAttribute("class","cur2");hand.setAttribute("aria-hidden","true");
+  hand.innerHTML='<path d="M5 2.5v16.2l4.3-3.9 2.7 6.3 2.9-1.3-2.7-6.1h5.8z" fill="#1a1915" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/>';
+  stage.appendChild(hand);
+
+  // Everything on screen follows from the scene and the time, so any moment can be drawn at once.
+  function draw(t,still){
+    var p=parts[at];
+    p.show.forEach(function(x){x[0].classList.toggle("off",!(t>=x[1]&&t<x[2]))});
+    p.on.forEach(function(x){x[0].classList.toggle(x[1],t>=x[2]&&t<x[3])});
+    p.type.forEach(function(x){
+      var end=x[4]||Infinity,n=t<x[2]||t>=end?0:Math.min(x[1].length,Math.ceil(x[1].length*(t-x[2])/(x[3]-x[2]))),s=x[1].slice(0,n);
+      if(x[0].textContent!==s)x[0].textContent=s;
+      x[0].classList.toggle("typing",!still&&t>=x[2]&&t<Math.min(x[3]+200,end));
+    });
+    var c=still?null:p.click.filter(function(x){return t>x[1]-900&&t<x[1]+(x[1]<7000?100:350)&&x[0].offsetWidth})[0];
+    p.click.forEach(function(x){x[0].classList.toggle("hit",!still&&t>=x[1]&&t<x[1]+160)});
+    hand.style.opacity=c?1:0;
+    if(c){
+      var b=c[0].getBoundingClientRect(),o=stage.getBoundingClientRect(),k=Math.min(1,Math.max(0,(t-c[1]+900)/750));k=1-Math.pow(1-k,3);
+      hand.style.transform="translate("+Math.min(o.width-26,b.left-o.left+b.width*.6+(1-k)*90)+"px,"+(b.top-o.top+b.height*.5+(1-k)*70)+"px)";
+    }
+    fills[at].style.transform="scaleX("+(still?1:Math.min(1,t/+scenes[at].dataset.ms))+")";
+  }
+  function open(i){
+    at=i;t=0;
+    scenes.forEach(function(s,n){s.classList.toggle("now",n===i)});
+    buttons.forEach(function(b,n){n===i?b.setAttribute("aria-current","true"):b.removeAttribute("aria-current")});
+    side.forEach(function(e){e.classList.toggle("cur",e.dataset.k===scenes[i].dataset.nav||e.dataset.k===scenes[i].dataset.talk)});
+    demo.dataset.scene=scenes[i].dataset.scene;demo.dataset.nav=scenes[i].dataset.nav;
+    if(calm.matches||paused||!started)draw(+scenes[i].dataset.still,true);else draw(0);
+  }
+  function running(){return !paused&&seen&&!document.hidden&&!calm.matches}
+  function tick(now){
+    frame=0;if(!running())return;
+    t+=Math.min(100,Math.max(0,now-last));last=now;
+    if(t>=+scenes[at].dataset.ms)open((at+1)%scenes.length);else draw(t);
+    frame=requestAnimationFrame(tick);
+  }
+  // Paused by the person, off screen and a hidden tab are three separate reasons: scrolling back never overrides Pause.
+  function sync(){
+    demo.classList.toggle("playing",running());
+    play.innerHTML=paused?'<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 1v10l8-5z"/></svg><span>Play</span>':'<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1h3v10H2zM7 1h3v10H7z"/></svg><span>Pause</span>';
+    if(running()&&!started){started=true;draw(0)}                      // until it first plays, the still is on show
+    if(running()&&!frame){last=performance.now();frame=requestAnimationFrame(tick)}
+  }
+  var buttons=scenes.map(function(s,i){
+    var b=document.createElement("button"),m=s.querySelector(".fresh .mk")||s.querySelector(".mk"),n=document.createElement("span"),f=document.createElement("span");
+    b.type="button";if(m){m=m.cloneNode(true);m.setAttribute("class",m.getAttribute("class").replace(/ x?[sl]$/,"")+" s");b.appendChild(m)}
+    n.className="nm";n.textContent=s.dataset.name;f.className="bar2";f.innerHTML="<i></i>";b.appendChild(n);b.appendChild(f);
+    b.addEventListener("click",function(){open(i);sync()});
+    tabs.appendChild(b);return b;
+  });
+  var fills=buttons.map(function(b){return b.querySelector("i")});
+  var play=document.createElement("button");play.type="button";play.className="play";
+  play.addEventListener("click",function(){paused=!paused;if(!paused&&t===0)draw(0);sync()});
+  tabs.appendChild(play);
+  document.addEventListener("visibilitychange",sync);
+  calm.addEventListener("change",function(){open(at);sync()});
+  // On a phone the window is taller than the space under the headline: it plays once a fair part of it can be seen.
+  var box=stage.getBoundingClientRect();seen=Math.min(innerHeight,box.bottom)-Math.max(0,box.top)>=box.height*.25;
+  new IntersectionObserver(function(es){var e=es[es.length-1];seen=e.isIntersecting&&e.intersectionRatio>=.25;sync()},{threshold:[0,.25,.5]}).observe(stage);
+  open(0);sync();
+})();
+(function(){
   var fits={
     8:["Not recommended. Only the smallest models would load, and the rest of your Mac would feel it.",[]],
-    16:["Works with the smaller models. Close heavy apps while you use it.",[["Gemma 4 12B (GGUF)","Writing, reads images","7.3 GB","9 GB"],["Qwen3.5 9B (GGUF)","Everyday, reads images","6.6 GB","8 GB"],["LFM3-VL 2B","Very light, reads images","2.2 GB","5 GB"]]],
+    16:["Works with the smaller models. They are fine for chat and short jobs, but make more mistakes as agents. Close heavy apps while you use it.",[["Gemma 4 12B (GGUF)","Writing, reads images","7.3 GB","9 GB"],["Qwen3.5 9B (GGUF)","Everyday, reads images","6.6 GB","8 GB"],["LFM3-VL 2B","Very light, reads images","2.2 GB","5 GB"]]],
     24:["Comfortable with mid-size models.",[["LFM2.5 24B-A2B","Agents and tools, fast","13.6 GB","15 GB"],["Gemma 4 12B","Writing, reads images","14.2 GB","15 GB"],["Qwen3 8B","Light everyday model","10.8 GB","11 GB"]]],
     32:["A good fit. You can run the all-round default model and strong coding models.",[["Qwen3.8 27B","All-round, reads images","18.7 GB","18 GB"],["Qwen3 Coder 30B-A3B","Coding","18.6 GB","20 GB"],["Nemotron 3.5 Lightning 30B-A3B","Long documents, tools","19.7 GB","20 GB"]]],
     48:["The best experience, with every model in the library.",[["Qwen4 35B-A3B","Strongest here for coding, reads images","35.2 GB","26 GB"],["Muse Glimmer 1.5 30B","Coding and tools, reads images","19.3 GB","22 GB"],["Qwen3.6 35B-A3B","Fast all-rounder, reads images","23.5 GB","23 GB"]]]};

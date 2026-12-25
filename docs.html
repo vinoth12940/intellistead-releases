@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Documentation — Intellistead for Mac</title>
+<title>Intellistead for Mac: documentation</title>
 <meta name="description" content="Complete documentation for Intellistead on Apple Silicon Macs: Chat, Code Workbench, MCP Connectors, Skills, Voice, Meetings, Model Arena, Local API Hub, and Keyboard Shortcuts.">
 <link rel="icon" href="assets/logo.png">
 <style>
@@ -94,6 +94,8 @@ footer{margin-top:52px;padding-top:20px;border-top:1px solid var(--line);color:v
     <a href="#models">Models &amp; Engines</a>
     <div class="toc-grp">Workspaces</div>
     <a href="#chat">Chat &amp; Agent Harness</a>
+    <a href="#team" data-needs="harness.team">Team</a>
+    <a href="#schedules" data-needs="harness.team harness.team_schedules">Schedules</a>
     <a href="#code">Code Workbench</a>
     <a href="#connectors">MCP Connectors &amp; Skills</a>
     <a href="#voice-meetings">Voice, Meetings &amp; Images</a>
@@ -102,12 +104,12 @@ footer{margin-top:52px;padding-top:20px;border-top:1px solid var(--line);color:v
     <a href="#local-api">Local API Hub</a>
     <a href="#shortcuts">Keyboard Shortcuts</a>
     <a href="#guardrails">Privacy, Guardrails &amp; Fixes</a>
-    <div class="toc-meta" id="docVer">Latest release · macOS 14+ Apple Silicon</div>
+    <div class="toc-meta">macOS 14 or later, Apple Silicon</div>
   </aside>
 
   <main class="doc" id="docMain">
     <div class="hero-doc">
-      <span class="eyebrow" id="verPill">Intellistead Documentation</span>
+      <span class="eyebrow">Documentation</span>
       <h1>Everything Intellistead can do on your Mac</h1>
       <p class="lead">A complete guide to private on-device Chat, the VS Code-style Code Workbench, 21 verified MCP connectors, Engineering Playbook skills, Voice, Meetings, Model Arena, and the unified Local API Hub.</p>
     </div>
@@ -139,7 +141,7 @@ footer{margin-top:52px;padding-top:20px;border-top:1px solid var(--line);color:v
         <div class="card"><h4>oMLX &amp; MLX-DSpark</h4><p>Apple Silicon MLX models accelerated with DFlash/DSpark speculative decoding and multi-token prediction (2–3&times; faster decode).</p></div>
         <div class="card"><h4>llama.cpp (GGUF)</h4><p>Runs curated or Hugging Face GGUF models with optional draft models, MTP heads, and multimodal <code>mmproj</code> vision support.</p></div>
         <div class="card"><h4>mlx-vlm (Vision)</h4><p>Native vision-language inference for inspecting screenshots, PDFs, charts, and web page renders.</p></div>
-        <div class="card"><h4>mflux (Images)</h4><p>On-device Flux, Z-Image Turbo, and Qwen-Image generation — automatically pauses and reloads your chat model when memory is tight.</p></div>
+        <div class="card"><h4>mflux (Images)</h4><p>On-device Flux, Z-Image Turbo, and Qwen-Image generation. It pauses and reloads your chat model when memory is tight.</p></div>
       </div>
       <p>Use the filter pills in <b>Model library</b> (<b>All</b>, <b>Fits my Mac</b>, <b>Downloaded</b>, <b>Vision</b>, <b>Accelerated</b>, <b>GGUF</b>) or search any MLX/GGUF repository on Hugging Face directly.</p>
     </section>
@@ -153,7 +155,37 @@ footer{margin-top:52px;padding-top:20px;border-top:1px solid var(--line);color:v
         <li><b>Attachments &amp; Native OCR:</b> Drop images, PDFs (including scanned PDFs read via macOS PDFKit + Vision OCR), Word (<code>.docx</code>), Excel (<code>.xlsx</code>), and code files right into the composer.</li>
         <li><b>Projects / Spaces:</b> Bundle custom system instructions, pinned knowledge files, and a preferred model per project in the sidebar.</li>
         <li><b>Mid-run Follow-up Queue &amp; Context Breakdown:</b> Press <kbd>Enter</kbd> while a reply is streaming to queue your next follow-up; click the context ring under the composer to inspect token usage and run <code>/compact</code>.</li>
-        <li><b>Built-in Self-Awareness:</b> Ask the assistant what Intellistead offers, which models or connectors are live, or where a setting lives — it calls its read-only <code>get_app_status</code> tool and gives you clickable pills straight to the right Settings pane or view.</li>
+        <li><b>Built-in Self-Awareness:</b> Ask the assistant what Intellistead offers, which models or connectors are live, or where a setting lives. It calls its read-only <code>get_app_status</code> tool and gives you clickable pills straight to the right Settings pane or view.</li>
+      </ul>
+    </section>
+
+    <section id="team" data-needs="harness.team">
+      <h2>Team</h2>
+      <p>Team holds agents that each do one kind of work: Sage (manager), Quill (meetings), Tempo (calendar), Scout (research), Frame (slides), Post (email) and Forge (code). Open one and chat, type <kbd>@</kbd> in Chat to bring one in, or ask Sage, which hands the job to the right one. They work one after another on the model you have loaded. 32 GB of memory or more is better for agents, because smaller models make more mistakes.</p>
+      <ul>
+        <li><b>Make your own:</b> click <b>New agent</b>, give it a name and say what it should do. It starts with its own folder and what the app remembers about you. Everything else is off until you allow it.</li>
+        <li><b>Permissions:</b> reading and acting are set separately for each kind of thing, to <b>Always</b>, <b>Ask</b> or <b>Never</b>. With <b>Ask</b> a card shows what would happen, and you decide.</li>
+        <li><b>Folders:</b> file tools stay in the agent's own folder and the ones you add, or in Code the folder you open. Commands can open files outside them and use the internet, so they ask first unless you change that.</li>
+        <li><b>Mail and calendar:</b> the built-in tools read, add events and save drafts. They cannot send mail, invite people, or change or delete an event. A connector or command you allow can do more.</li>
+        <li><b>Private text:</b> after an agent has read something private, it asks before it uses the web in that chat. Before private text goes to a cloud model, a card names the provider and asks you.</li>
+        <li><b>Checking:</b> when an agent edits a file or runs a command and has not looked at the result, it is sent back once to look. An event is read back from your calendar after it is saved; reminders, notes and mail drafts are not. Look yourself when it matters.</li>
+      </ul>
+    </section>
+
+    <section id="schedules" data-needs="harness.team harness.team_schedules">
+      <h2>Schedules</h2>
+      <p>Say it to an agent, such as "Every weekday at 8, tell me what needs an answer." A card shows what, who, when and what it may use. Nothing is scheduled until you click <b>Create</b>. A schedule can also start when a file lands in a folder or a meeting note is saved.</p>
+      <ul>
+        <li><b>Intellistead must be open with a model loaded.</b> A timed job that was missed can run once when the app is ready again, up to 12 hours late, or be skipped.</li>
+        <li><b>A schedule by the clock keeps your model loaded</b> so it can start on time. This uses memory while Intellistead is open. Switch it off in the form or in Team &rarr; Schedules, and the model is unloaded after 30 unused minutes, as usual. A schedule never loads a model by itself.</li>
+        <li><b>What it may use while you are away</b> is chosen for each schedule and holds for the jobs it hands over. Schedules use a model on your Mac, never a cloud model.
+          <ul>
+            <li><b>Its folder only:</b> no web, no private things, no memory and no connectors.</li>
+            <li><b>The web, nothing private:</b> it works in a new, empty folder. No private things, memory or connectors.</li>
+            <li><b>Your private things, no web:</b> files, mail, calendar, reminders, notes and meetings, as far as the agent's own permissions go. It can read memory but not add to it.</li>
+          </ul></li>
+        <li><b>A schedule for new files</b> starts the agent with up to 20 of them. With <b>Its folder only</b> it can read those files and nothing else in the folder you watch. It never gets the web.</li>
+        <li><b>What waits for you in Team &rarr; Inbox:</b> commands, pictures it wants to make, connector actions in a private run, and anything set to <b>Ask</b>. What is set to <b>Always</b> runs without you, such as adding a reminder or saving a draft in a private run.</li>
       </ul>
     </section>
 
@@ -170,7 +202,7 @@ footer{margin-top:52px;padding-top:20px;border-top:1px solid var(--line);color:v
       <ul>
         <li><b>Plan / Act / Auto bar (above composer):</b> Switch between read-only <b>Plan</b> mode, interactive <b>Act</b> mode, or scoped <b>Auto</b> tasks without cluttering your message box.</li>
         <li><b>Pro Coding Mode (<code>Pro</code> pill in top bar):</b> Enables durable restart recovery, workspace <code>AGENTS.md</code> / <code>CLAUDE.md</code> instructions (up to 32,000 chars per file), language servers, and auto-detected test/lint verifiers.</li>
-        <li><b>Session Checkpoints &amp; Rewind:</b> Every turn that edits files creates a restore point — review edits in the Changeset Review Bar or rewind any turn from the history checkpoint popover.</li>
+        <li><b>Session Checkpoints &amp; Rewind:</b> Every turn that edits files creates a restore point. Review edits in the Changeset Review Bar or rewind any turn from the history checkpoint popover.</li>
         <li><b>Cloud Lead + Local Builder:</b> Configure an optional cloud orchestrator in <b>Settings &rarr; Cloud APIs</b> to plan and review while your private Apple Silicon local model executes edits and checks via <code>delegate_build</code>.</li>
       </ul>
     </section>
@@ -178,7 +210,7 @@ footer{margin-top:52px;padding-top:20px;border-top:1px solid var(--line);color:v
     <section id="connectors">
       <h2>MCP Connectors &amp; Skills</h2>
       <h3>21 Verified MCP Connectors</h3>
-      <p>Open <b>Settings &rarr; Connectors</b> to add official and pinned Model Context Protocol servers in one click — including <b>Git</b>, <b>GitHub</b>, <b>Context7</b>, <b>Linear</b>, <b>Stripe</b>, <b>SQLite</b>, <b>Postgres</b>, <b>Supabase</b>, <b>DeepWiki</b>, <b>Cloudflare Docs</b>, <b>Notion</b>, <b>Exa</b>, <b>Brave Search</b>, <b>Home Assistant</b>, and <b>SmartRent</b> — or paste standard Claude Desktop / Cursor <code>mcpServers</code> JSON.</p>
+      <p>Open <b>Settings &rarr; Connectors</b> to add official and pinned Model Context Protocol servers in one click, including <b>Git</b>, <b>GitHub</b>, <b>Context7</b>, <b>Linear</b>, <b>Stripe</b>, <b>SQLite</b>, <b>Postgres</b>, <b>Supabase</b>, <b>DeepWiki</b>, <b>Cloudflare Docs</b>, <b>Notion</b>, <b>Exa</b>, <b>Brave Search</b>, <b>Home Assistant</b>, and <b>SmartRent</b>, or paste standard Claude Desktop / Cursor <code>mcpServers</code> JSON.</p>
       <div class="callout ok"><b>Git vs. GitHub MCP:</b> The local <b>Git</b> connector (<code>mcp-server-git</code>) runs local repo operations (<code>status</code>, <code>diff</code>, <code>add</code>, <code>commit</code>, <code>branch</code>, <code>remote</code>). To create GitHub repositories, open PRs, or manage issues via API, add the remote <b>GitHub</b> connector (<code>https://api.githubcopilot.com/mcp/</code>) with a fine-grained Personal Access Token. Every connected or failing connector is automatically surfaced to the agent.</div>
       <h3>Engineering Playbook Skills</h3>
       <p>Open <b>Settings &rarr; Skills</b> to enable bundled engineering playbooks (<code>architect</code>, <code>blast-radius</code>, <code>tdd</code>, <code>interrogate</code>, <code>unslop</code>, <code>engineering-principles</code>, <code>benchmark-checklist</code>, <code>figure-it-out</code>, <code>show-me-your-work</code>, and more) in one click via <b>Recommended</b>, or invoke any installed skill on demand in chat by typing <code>/&lt;skill-name&gt;</code>.</p>
@@ -252,7 +284,8 @@ footer{margin-top:52px;padding-top:20px;border-top:1px solid var(--line);color:v
       <ul>
         <li><span class="pill ok">Auto-allowed</span> Read-only tools (<code>read_file</code>, <code>grep_files</code>, <code>git status</code>, <code>git remote -v</code>, <code>git diff</code>, <code>git log</code>, <code>test_webpage</code>) run with zero friction.</li>
         <li><span class="pill warn">Approval Card</span> File edits, shell commands (<code>git init</code>, <code>git commit</code>, <code>git push</code>, <code>npm</code>), Python execution, and MCP tools ask for your approval (<kbd>1</kbd> once, <kbd>2</kbd> for this chat, <kbd>3</kbd> deny).</li>
-        <li><span class="pill">Hard Fences</span> Destructive shell commands (<code>sudo</code>, <code>rm -rf /</code>), credentials (<code>~/.ssh</code>, <code>~/.aws</code>, <code>.env</code>, Keychains), protected test files while <b>Test lock</b> is on, and unattended background runs remain strictly blocked.</li>
+        <li><span class="pill">Hard Fences</span> Destructive shell commands (<code>sudo</code>, <code>rm -rf /</code>), credentials (<code>~/.ssh</code>, <code>~/.aws</code>, <code>.env</code>, Keychains), protected test files while <b>Test lock</b> is on, and system folders are blocked for the file tools.</li>
+        <li><span class="pill warn">While you are away</span> Background tasks can run while the app is open. Shell commands, Python, web tools, computer use and connector actions then wait for your approval.</li>
       </ul>
       <h3>Common Fixes</h3>
       <table>
@@ -266,25 +299,13 @@ footer{margin-top:52px;padding-top:20px;border-top:1px solid var(--line);color:v
 
     <footer>
       <div><a href="index.html">&larr; Back to Home</a> &middot; <a href="https://github.com/vinoth12940/intellistead-releases/releases">All Releases</a> &middot; <a href="https://github.com/vinoth12940/intellistead-releases/issues">Report an Issue</a></div>
-      <div>100% local on Apple Silicon &middot; <code>127.0.0.1</code> only</div>
+      <div>Models run on your Mac. <a href="index.html#privacy">What stays, and what leaves</a></div>
     </footer>
   </main>
 </div>
 
 <script>
 (function(){
-  var repo="vinoth12940/intellistead-releases";
-  fetch("https://api.github.com/repos/"+repo+"/releases/latest",{headers:{Accept:"application/vnd.github+json"}})
-    .then(function(r){return r.ok?r.json():null})
-    .then(function(rel){
-      if(!rel||!rel.html_url)return;
-      document.querySelectorAll("a.dl").forEach(function(a){a.href=rel.html_url});
-      var pill=document.getElementById("verPill");
-      if(pill&&rel.tag_name)pill.textContent="Intellistead "+rel.tag_name+" Documentation";
-      var meta=document.getElementById("docVer");
-      if(meta&&rel.tag_name)meta.textContent="Release "+rel.tag_name+" · macOS 14+ Apple Silicon";
-    }).catch(function(){});
-
   // Copy buttons on code snippets
   document.addEventListener("click",function(e){
     var b=e.target.closest&&e.target.closest("[data-copy]");

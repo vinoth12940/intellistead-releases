@@ -13,6 +13,8 @@ Chat, code, talk, search your files and make images with open models. Your chats
 ## What it does
 
 - **Chat** with an agent that searches the web, reads your documents and answers from your own files.
+<!-- data-needs="harness.team" -->
+- **Team** *(new)*: seven agents for research, meetings, mail, calendar, slides and code, and the ones you make. You decide what each may read and do.
 - **Code:** an explorer, editor and terminal beside the agent, which edits with diff previews and one-click Undo and runs your tests. New: a workbench (Markdown preview, search and replace, git actions, split editor) and real language servers.
 - **It looks at its work** *(new)*: a vision model sees the charts and pages it makes, and can be sent back to check before it says it's done.
 - **Voice** *(new look)*: the conversation as a thread, words lit as they are spoken, a warm light that follows the voice.
@@ -31,6 +33,6 @@ More on the [website](https://vinoth12940.github.io/intellistead-releases/).
 
 The DMG is signed with a Developer ID and notarized by Apple. Each release lists its SHA-256.
 
-**You need:** Apple Silicon (M1 or newer), macOS 14 Sonoma or later, 16 GB of memory or more.
+**You need:** Apple Silicon (M1 or newer), macOS 14 Sonoma or later, 16 GB of memory or more (32 GB or more is better for agents).
 
 This repository holds downloads only. Questions and bug reports: open an [issue](https://github.com/vinoth12940/intellistead-releases/issues).
