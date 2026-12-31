@@ -4,17 +4,36 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Intellistead AI: a team of agents on your own Mac</title>
-<meta name="description" content="Seven agents for research, code, slides, mail, meetings and your calendar, running on models on your own Mac. You decide what each one may do, and they check their work. Free for Apple Silicon.">
+<meta name="description" content="A private AI studio for Apple Silicon: chat, seven agents, Code, Voice, Meetings, Images and file search. Models run on your Mac. Free. Version 1.15.0.">
 <link rel="canonical" href="https://vinoth12940.github.io/intellistead-releases/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Intellistead AI: a team of agents on your own Mac">
-<meta property="og:description" content="Agents for research, code, slides, mail and meetings that check their work. You decide what each one may do.">
+<meta property="og:description" content="Chat, agents, Code, Voice, Meetings, Images and file search on your own Mac. You decide what each agent may do.">
 <meta property="og:url" content="https://vinoth12940.github.io/intellistead-releases/">
 <meta property="og:image" content="https://vinoth12940.github.io/intellistead-releases/assets/chat-light.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f6f1e9" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#181512" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="assets/logo.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Intellistead AI",
+  "operatingSystem": "macOS 14+",
+  "applicationCategory": "BusinessApplication",
+  "url": "https://vinoth12940.github.io/intellistead-releases/",
+  "downloadUrl": "https://github.com/vinoth12940/intellistead-releases/releases/download/v1.15.0/Intellistead-1.15.0.dmg",
+  "softwareVersion": "1.15.0",
+  "image": "https://vinoth12940.github.io/intellistead-releases/assets/chat-light.jpg",
+  "description": "A private AI studio for Apple Silicon: chat, seven agents, Code, Voice, Meetings, Images and file search. Models run on your Mac.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
 <script>document.documentElement.className="js"</script>
 <style>
 :root{--bg:#f6f1e9;--panel:#fffdf9;--sunk:#ece4d8;--ink:#221d18;--soft:#5f554a;--line:#dccfbe;--clay:#a84524;--clay-fill:#a84524;--on-clay:#fffaf3;--leaf:#2f6b46;--amber:#a85f08;--shade:rgba(60,35,15,.5);--sel:#fffdf9;color-scheme:light}
@@ -295,11 +314,17 @@ section{padding-top:72px}.wrap.hero{padding-top:36px}.fit{padding:28px 22px}}
 .plan b{display:block;font-weight:600;line-height:1.35}.plan span span,.plan small{display:block;color:var(--soft);font-size:.93rem;line-height:1.45}
 .must{margin-top:20px;padding:14px 18px;border-radius:12px;background:var(--sunk);font-size:.98rem;line-height:1.5}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:40px}.pair h3{margin-top:18px}.pair p{color:var(--soft);margin-top:6px}
+.catalog{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:36px}
+.catalog article{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.catalog h3{font-family:inherit;font-size:1.05rem;letter-spacing:-.01em}
+.catalog p{color:var(--soft);font-size:.95rem;line-height:1.5;margin-top:6px}
+.note{margin-top:18px;padding:14px 18px;border-radius:12px;background:var(--sunk);font-size:.98rem;line-height:1.5}
+.note a{font-weight:600}
 @media (max-width:1100px){.tabs button{padding:0 9px}.tabs .mk{display:none}.play span{position:absolute;clip-path:inset(50%)}.tabs .play{min-width:46px}.split.code{grid-template-columns:44px minmax(0,1fr) 372px}.exp,.code .why{display:none}.code .co{margin:0 12px 8px}.code .thr{padding-top:6px}.code .bub{margin-bottom:8px}}
 @media (max-width:900px){
 .demo{--side:0px}.js .side{display:none}.js .scene .pane{border-left-width:1px;border-radius:14px}
 .split.code{grid-template-columns:minmax(0,1fr) 366px}.act{display:none}.split.deck{grid-template-columns:minmax(0,1fr) 360px}
-.team{grid-template-columns:repeat(2,minmax(0,1fr))}.half,.half.flip{grid-template-columns:minmax(0,1fr);gap:32px}.half.flip>:first-child{order:0}
+.team{grid-template-columns:repeat(2,minmax(0,1fr))}.half,.half.flip{grid-template-columns:minmax(0,1fr);gap:32px}.half.flip>:first-child{order:0}.catalog{grid-template-columns:repeat(2,minmax(0,1fr))}
 .tabs button{font-size:.86rem;padding:0 7px}.slide .hp,.show .ph .hp{display:none}}
 @media (max-width:719px){
 .demo{--h:612px;margin-top:24px}.hp{display:none!important}
@@ -319,6 +344,7 @@ section{padding-top:54px}.what{font-size:.95rem;margin-top:14px}h2{font-size:1.6
 .half>.frame,.team .tags,.key,.asks li+li,.rules .xs,.half .xs,.perm .xs{display:none}.team li,.team .boss{padding:12px 16px}.asks li{padding:14px 16px}.asks q{font-size:1.05rem}.rules{margin-top:16px}.rules li{padding:9px 0}
 .pair{grid-template-columns:minmax(0,1fr);gap:18px;margin-top:24px}.pair .frame{display:none}.pair h3{margin:0;font-size:1.15rem}.pair p{margin-top:3px;font-size:.97rem}
 .more{margin-top:18px}.more div{padding:12px 0}.more h3{font-size:1.08rem}.more p{margin-top:2px;font-size:.93rem;line-height:1.45}
+.catalog{grid-template-columns:minmax(0,1fr);gap:10px;margin-top:22px}.catalog article{padding:14px 16px}
 .must{padding:10px 14px;margin-top:14px}.plan li{padding-top:12px;padding-bottom:12px}.steps{margin-top:24px}.steps li{display:grid;grid-template-columns:26px minmax(0,1fr);padding-top:12px}.steps li::before{grid-row:1/3}.steps h3{font-size:1.15rem}
 .two{margin-top:24px}.two li{padding:9px 0;font-size:.97rem}summary{padding:14px 0}.end{padding-top:72px}footer{margin-top:64px;padding:28px 0 36px}
 }
@@ -363,7 +389,7 @@ section{padding-top:54px}.what{font-size:.95rem;margin-top:14px}h2{font-size:1.6
 <a class="skip" href="#main">Skip to content</a>
 <div class="bar"><div class="wrap">
   <a class="mark" href="#main"><img src="assets/logo.png" alt="" width="32" height="32">Intellistead</a>
-  <nav aria-label="Main"><a href="#team">The team</a><a href="#access">Permissions</a><a href="#fit">Will it run?</a><a href="#privacy">Privacy</a><a class="keep" href="docs.html">Docs</a></nav>
+  <nav aria-label="Main"><a href="#studio">What it does</a><a href="#team">The team</a><a href="#fit">Will it run?</a><a href="#privacy">Privacy</a><a class="keep" href="docs.html">Docs</a></nav>
   <a class="btn dl" href="https://github.com/vinoth12940/intellistead-releases/releases/download/v1.15.0/Intellistead-1.15.0.dmg">Download</a>
 </div></div>
 
@@ -375,7 +401,8 @@ section{padding-top:54px}.what{font-size:.95rem;margin-top:14px}h2{font-size:1.6
     <p class="what">When an agent edits a file or runs a command and has not looked at the result, it is sent back to look. An event it adds is read back from your calendar.</p>
     </div>
     <div>
-      <p class="lead">Intellistead is a free app. The AI models run on your Mac, and the agents use them for research, mail, meetings, slides and code. You decide what each one may do.</p>
+      <p class="lead">Intellistead is a free app. Chat, Code, Voice, Meetings, Images and file search run on models on your Mac. Seven agents do research, mail, meetings, slides and code. You decide what each one may do.</p>
+      <p class="facts" style="margin-bottom:16px"><a href="#minicpm">New in 1.15.0: MiniCPM-o 5.5 voice, Beta, on Macs with 48 GB or more</a></p>
       <div class="go"><a class="btn big dl" href="https://github.com/vinoth12940/intellistead-releases/releases/download/v1.15.0/Intellistead-1.15.0.dmg">Download for Mac</a><span class="facts">Version 1.15.0, 25 MB. Apple Silicon, macOS 14 or later, 16 GB of memory. 32 GB or more is better for agents.</span></div>
     </div>
   </div>
@@ -559,6 +586,25 @@ section{padding-top:54px}.what{font-size:.95rem;margin-top:14px}h2{font-size:1.6
   </ul>
 </div></section>
 
+<section id="studio"><div class="wrap">
+  <h2>The rest of the studio</h2>
+  <p class="intro">Team is one part. The same app is also a chat, a code window, a voice call, meeting notes, pictures and a search of your own files. All of it uses a model on this Mac.</p>
+  <div class="catalog">
+    <article><h3>Chat</h3><p>Ask in ordinary words. It can search the web, read your documents, edit files and run commands. Edits and commands that change something wait for your yes. Turn on My files and it answers from your own papers.</p></article>
+    <article><h3>Code</h3><p>An explorer, editor and real terminal beside the agent. It shows each edit, and one click undoes it. Workbench tools are on. Language servers install only when you ask.</p></article>
+    <article><h3>Voice</h3><p>A spoken conversation you can interrupt. English only. Audio is never saved. Off until you turn it on in Settings. The usual engine is your chat model, with speech on this Mac.</p></article>
+    <article><h3>Meetings</h3><p>Record, or drop in an audio or video file. You get a transcript with speakers, a summary, decisions and tasks. Needs Voice turned on.</p></article>
+    <article><h3>Images</h3><p>Text to image with Qwen-Image 2.1, Z-Image Turbo or FLUX.2 Klein. Img2Img and an inpaint brush are in the Images view. Jobs run one at a time.</p></article>
+    <article><h3>File search</h3><p>&ldquo;The invoice from the plumber.&rdquo; It finds documents, scans, photos and recordings by meaning. Off until you turn it on. The first setup downloads about 2.3 GB.</p></article>
+    <article><h3>Memory</h3><p>It can remember facts about you across chats, and shows a pill you can undo. Browse or delete memories in Settings.</p></article>
+    <article><h3>Connectors and skills</h3><p>23 pinned MCP servers, including GitHub, Notion and Postgres, plus any server you add. 36 skills ship with the app, off until you switch them on.</p></article>
+    <article><h3>Local API</h3><p>OpenAI, Anthropic and Ollama-style addresses on this Mac, at 127.0.0.1:7860, for editors and scripts.</p></article>
+    <article><h3>Computer use</h3><p>It can work in a browser pane and in Mac apps. Experimental, and off until you turn it on. Risky steps ask first.</p></article>
+    <article><h3>Model arena</h3><p>The same prompt on two downloaded models, one after another. You vote. Cloud models are not compared.</p></article>
+    <article><h3>On the Mac</h3><p>Quick Ask, Ask About Screen, and offline dictation into other apps. A menu bar item shows the loaded model.</p></article>
+  </div>
+</div></section>
+
 <section id="features"><div class="wrap">
   <div class="half">
     <div>
@@ -572,14 +618,27 @@ section{padding-top:54px}.what{font-size:.95rem;margin-top:14px}h2{font-size:1.6
     <div><div class="frame"><img src="assets/code.jpg" width="2000" height="1250" loading="lazy" alt="The Code view: files on the left, the editor and terminal in the middle, and the agent fixing a failing test on the right."></div><h3>A place to write code</h3><p>An editor, a terminal and the agent in one window. It shows its edits, and one click undoes them.</p></div>
     <div><div class="frame"><img src="assets/files.jpg" width="2000" height="1250" loading="lazy" alt="Search showing a warranty PDF with the matching passage highlighted."></div><h3>Find a file by describing it</h3><p>&ldquo;The invoice from the plumber.&rdquo; It searches documents, scans, photos and recordings by meaning. You switch it on in Settings.</p></div>
   </div>
-  <div class="more">
-    <div><h3>Talk, and interrupt</h3><p>A spoken conversation with the same tools. Audio is never saved. In preview, English only.</p></div>
-    <div><h3>Meeting notes</h3><p>Record or drop in a file. Get a transcript with speakers, a summary, and tasks.</p></div>
-    <div><h3>Pictures</h3><p>Text to image with Qwen-Image 2.1, Z-Image Turbo or FLUX.2 Klein.</p></div>
-    <div><h3>Your own tools</h3><p>Connect GitHub, Notion, Postgres and more through MCP.</p></div>
-    <div><h3>Works with other apps</h3><p>OpenAI and Anthropic compatible addresses on your Mac, for editors and scripts.</p></div>
-    <div><h3>Computer use</h3><p>It can work in Chrome and Mac apps. Experimental, and off until you turn it on.</p></div>
+</div></section>
+
+<section id="minicpm"><div class="wrap">
+  <h2>Talk to MiniCPM-o 5.5 on your Mac</h2>
+  <p class="intro">MiniCPM-o 5.5 is an optional voice engine in 1.15.0. It is Beta, and off until you turn it on. One model hears you, answers out loud, and uses the tools. You can interrupt it. Today&rsquo;s engine stays the default. Chat and Code do not change.</p>
+  <div class="two">
+    <div><h3>How to turn it on</h3><p>Open Settings, then Voice. Turn the Beta engine on. Download the model, then choose MiniCPM-o 5.5 under Engine for Voice. Open Voice and start a call. Nothing downloads until you press the button. Delete on the same pane removes the model.</p></div>
+    <div><h3>What it needs</h3><p>A Mac with 48 GB of memory or more, and about 34 GB free for a call. The model is a separate 24.7 GB download. A Mac with less than 48 GB is told it is not offered. The chat model unloads for the call and comes back after it.</p></div>
   </div>
+  <p class="note">A recorded comparison against the previous Live Voice, with computer-made voices, passed the bar on every line. A real microphone trial was not done before this release. <a href="https://x.com/Vinolingam/status/2138685093816271246">Watch the voice demo</a>. <a href="docs.html#minicpm">Setup notes</a>.</p>
+</div></section>
+
+<section id="models"><div class="wrap">
+  <h2>Models that fit a Mac</h2>
+  <p class="intro">The library ships with curated MLX and GGUF models. Qwen3.8 27B is the default all-rounder. Qwen4 35B-A3B is the strongest here for coding, and needs about 26 GB. You can also add any MLX or GGUF model from Hugging Face. One chat engine runs at a time.</p>
+  <div class="more">
+    <div><h3>oMLX</h3><p>Qwen4, Inkling 2 Mini and Muse Glimmer. Qwen4 writes code at about 87 tok/s on an M4 Pro.</p></div>
+    <div><h3>MLX</h3><p>Most other curated chat models, with DFlash or DSpark when a drafter is known. Qwen3.8 27B measured 41.7 tok/s with DFlash 2 on an M4 Pro, against 15.0 plain.</p></div>
+    <div><h3>llama.cpp</h3><p>GGUF models, including smaller downloads that fit a 16 GB Mac. Vision models also fetch an image projector.</p></div>
+  </div>
+  <p class="facts" style="margin-top:22px"><a href="docs.html#models">Full model list, sizes and memory</a></p>
 </div></section>
 
 <section id="fit"><div class="wrap"><div class="fit">
@@ -600,17 +659,17 @@ section{padding-top:54px}.what{font-size:.95rem;margin-top:14px}h2{font-size:1.6
     <tr><td>Qwen3 Coder 30B-A3B</td><td>Coding</td><td>18.6 GB</td><td>20 GB</td></tr>
     <tr><td>Nemotron 3.5 Lightning 30B-A3B</td><td>Long documents, tools</td><td>19.7 GB</td><td>20 GB</td></tr></table>
   </div>
-  <p class="facts" style="margin-top:22px">Allow about 3 GB of disk for the engines as well. Intel Macs are not supported.</p>
+  <p class="facts" style="margin-top:22px">Allow about 3 GB of disk for the engines as well. Intel Macs are not supported. The optional MiniCPM-o 5.5 voice engine needs 48 GB or more, and about 34 GB free for a call.</p>
 </div></div></section>
 
 <section id="privacy"><div class="wrap">
   <h2>What stays, and what leaves</h2>
   <p class="intro">Private is easy to claim, so here is the full list. There is no account, and Intellistead collects no usage data.</p>
   <div class="two">
-    <div><h3>Stays on your Mac</h3><ul><li>The models and everything you type to them</li><li>Your chats, attachments, pictures and agents</li><li data-needs="harness.team">Calendar, reminders, notes and mail that an agent reads, through Apple’s own apps</li><li>The file search index and its previews</li><li>Voice audio, which is never saved to disk</li></ul></div>
+    <div><h3>Stays on your Mac</h3><ul><li>The models and everything you type to them</li><li>Your chats, attachments, pictures and agents</li><li data-needs="harness.team">Calendar, reminders, notes and mail that an agent reads, through Apple’s own apps</li><li>The file search index and its previews</li><li>Voice audio, which is never saved to disk</li><li>If you use MiniCPM-o 5.5, the voice it learns during a call, kept in memory for that call only</li></ul></div>
     <div class="out"><h3>Goes out, when you use it</h3><ul><li>Downloads of engines and models, from GitHub, PyPI and Hugging Face</li><li>Web searches, to DuckDuckGo, and the pages it opens. For some it asks Stack Exchange, Apple’s documentation or npm directly</li><li>A check for a newer version, to GitHub</li><li>Chats with a cloud model or connector, only if you set one up</li><li data-needs="harness.team">Mail, calendar and other private text to that cloud model, only after you say yes, asked in each conversation</li></ul></div>
   </div>
-  <p class="intro">Computer use relies on CuaDriver, a separate program whose own telemetry is on by default. Settings &rarr; Computer access turns it off.</p>
+  <p class="intro">Commands run in a sandbox by default. They can change files only in the project, reach only allowed sites, and cannot read your keys. You can switch that off in Settings. Computer use relies on CuaDriver, a separate program whose own telemetry is on by default. Settings → Computer access turns it off.</p>
 </div></section>
 
 <section id="install"><div class="wrap">
@@ -635,6 +694,9 @@ section{padding-top:54px}.what{font-size:.95rem;margin-top:14px}h2{font-size:1.6
     <details><summary>I have Local Studio. What happens to my chats?</summary><p>They move over by themselves. Install Intellistead, open it, and your chats, pictures and settings are there. Your models and engines are not downloaded again.</p></details>
     <details><summary>Is this the Local Studio from localstudio.ai?</summary><p>No. That is a different product by another company. Sharing a name confused people, which is why this app has a new one.</p></details>
     <details><summary>Can I use the models commercially?</summary><p>It depends on the model. Each has its own license on Hugging Face, and some, such as Qwen-Image 2.1, are described as research or non-commercial.</p></details>
+    <details><summary>What is MiniCPM-o 5.5?</summary><p>An optional Beta voice engine in 1.15.0. It is off by default, and only offered on a Mac with 48 GB or more. Settings → Voice turns it on and downloads the 24.7 GB model when you press the button. Today’s engine stays the default. A real microphone trial was not done before this release.</p></details>
+    <details><summary>Do commands run in a sandbox?</summary><p>Yes, unless you switch it off in Settings → Computer access. A command can then change files only in its project, reach only allowed sites, and not read your keys. The sandbox was tested on macOS 27. If it cannot start, commands do not run until you switch it off.</p></details>
+    <details><summary>Does Voice work out of the box?</summary><p>Voice is off until you turn it on in Settings → Voice. The first start downloads the speech models and asks for the microphone. It speaks English. Meetings need Voice on, because they use the same speech recognition.</p></details>
   </div>
 </div></section>
 
@@ -647,7 +709,7 @@ section{padding-top:54px}.what{font-size:.95rem;margin-top:14px}h2{font-size:1.6
 
 <footer><div class="wrap">
   <nav aria-label="Footer"><a href="docs.html">Documentation</a><a href="https://github.com/vinoth12940/intellistead-releases/releases">All releases</a><a href="https://github.com/vinoth12940/intellistead-releases/issues">Report a problem</a><a href="https://github.com/vinoth12940/intellistead-releases/security/advisories/new">Report a security issue</a></nav>
-  <p>Built on <a href="https://github.com/ARahim3/mlx-dspark">mlx-dspark</a>, <a href="https://github.com/ml-explore/mlx">MLX</a>, <a href="https://github.com/Blaizzy/mlx-vlm">mlx-vlm</a>, <a href="https://github.com/filipstrand/mflux">mflux</a>, <a href="https://github.com/ggml-org/llama.cpp">llama.cpp</a>, <a href="https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3">Parakeet</a> and Phonon, each under its own license.</p>
+  <p>Built on <a href="https://github.com/ARahim3/mlx-dspark">mlx-dspark</a>, <a href="https://github.com/ml-explore/mlx">MLX</a>, <a href="https://github.com/Blaizzy/mlx-vlm">mlx-vlm</a>, <a href="https://github.com/filipstrand/mflux">mflux</a>, <a href="https://github.com/ggml-org/llama.cpp">llama.cpp</a>, <a href="https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3">Parakeet</a> and Phonon, each under its own license. The optional Live Voice engine is llama.cpp-omni, with MiniCPM-o 5.5 and the WeSpeaker voice check.</p>
   <p>Screens show demo content. This page has no cookies and no tracking.</p>
 </div></footer>
 
