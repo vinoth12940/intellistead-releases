@@ -5,27 +5,29 @@
 <p align="center"><b>A private AI studio that runs on your Mac.</b><br>
 Chat, code, talk, search your files and make images with open models. Your chats and files stay on this Mac.</p>
 
-<p align="center"><a href="https://github.com/vinoth12940/intellistead-releases/releases/download/v1.15.0/Intellistead-1.15.0.dmg"><b>Download for Mac</b></a>
-&nbsp;·&nbsp; <a href="https://vinoth12940.github.io/intellistead-releases/">Website</a>
-&nbsp;·&nbsp; <a href="https://vinoth12940.github.io/intellistead-releases/docs.html">Docs</a></p>
+<p align="center"><a href="https://github.com/vinoth12940/intellistead-releases/releases/latest"><b>⬇️ Download for Mac</b></a>
+&nbsp;·&nbsp; <a href="https://vinoth12940.github.io/intellistead-releases/">Website</a></p>
 
 ![Intellistead](assets/chat-light.jpg)
 
 ## What it does
 
 - **Chat** with an agent that searches the web, reads your documents and answers from your own files.
-- **Team:** seven agents for research, meetings, mail, calendar, slides and code, and the ones you make. You decide what each may read and do. Schedules can run while the app is open.
-- **Code:** an explorer, editor and terminal beside the agent, which edits with diff previews and one-click Undo and runs your tests. Workbench tools are on. Language servers install when you ask.
-- **It looks at its work:** a vision model sees the charts and pages it makes, and can be sent back to check before it says it is done.
-- **Voice:** off until you turn it on. English, interruptible, audio never saved. 1.15.0 adds optional MiniCPM-o 5.5 (Beta) on Macs with 48 GB or more.
-- **Meetings, file search, computer use** (experimental) and **image generation**, all on this Mac.
-- **Models:** Qwen3.8 27B by default, Qwen4 35B-A3B, Inkling 2 Mini, Gemma 4, LFM, and any MLX or GGUF model from Hugging Face.
+<!-- data-needs="harness.team" -->
+- **Team** *(new)*: seven agents for research, meetings, mail, calendar, slides and code, and the ones you make. You decide what each may read and do.
+- **Code:** an explorer, editor and terminal beside the agent, which edits with diff previews and one-click Undo and runs your tests. New: a workbench (Markdown preview, search and replace, git actions, split editor) and real language servers.
+- **It looks at its work** *(new)*: a vision model sees the charts and pages it makes, and can be sent back to check before it says it's done.
+- **Voice** *(new look)*: the conversation as a thread, words lit as they are spoken, a warm light that follows the voice.
+- **MiniCPM-o 5.5 in Voice** *(new, Beta, 48 GB Macs)*: one model that hears you, answers in its own voice, and can look at your screen or camera when you share it.
+- **A sidebar that follows you** *(new)*: Chat, Code, Images and Voice each keep their own list.
+- **File search**, **computer use** *(experimental)* and **image generation**, all on this Mac.
+- **Models:** Qwen4 35B-A3B *(new)*, Qwen3.8, Inkling 2 Mini, Gemma 4, LFM and any MLX or GGUF model from Hugging Face.
 
-More on the [website](https://vinoth12940.github.io/intellistead-releases/) and in the [docs](https://vinoth12940.github.io/intellistead-releases/docs.html).
+More on the [website](https://vinoth12940.github.io/intellistead-releases/).
 
 ## Install
 
-1. Download `Intellistead-1.15.0.dmg` from [Releases](https://github.com/vinoth12940/intellistead-releases/releases/latest).
+1. Download the latest `Intellistead-<version>.dmg` from [Releases](https://github.com/vinoth12940/intellistead-releases/releases/latest).
 2. Open it and drag **Intellistead** to **Applications**.
 3. Open Intellistead and click **Install** (about 3 GB, a few minutes).
 4. Pick a model.

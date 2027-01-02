@@ -4,17 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Intellistead for Mac: documentation</title>
-<meta name="description" content="Documentation for Intellistead AI 1.15.0 on Apple Silicon: Chat, Team, Code, Voice including MiniCPM-o 5.5, Meetings, Images, file search, models, privacy and the local API.">
-<link rel="canonical" href="https://vinoth12940.github.io/intellistead-releases/docs.html">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Intellistead for Mac: documentation">
-<meta property="og:description" content="How to install Intellistead 1.15.0 and use Chat, Team, Code, Voice, Meetings, Images, file search and the local API on your Mac.">
-<meta property="og:url" content="https://vinoth12940.github.io/intellistead-releases/docs.html">
-<meta property="og:image" content="https://vinoth12940.github.io/intellistead-releases/assets/chat-light.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Intellistead for Mac: documentation">
-<meta name="twitter:description" content="How to install Intellistead 1.15.0 and use Chat, Team, Code, Voice, Meetings, Images, file search and the local API on your Mac.">
-<meta name="twitter:image" content="https://vinoth12940.github.io/intellistead-releases/assets/chat-light.jpg">
+<meta name="description" content="Complete documentation for Intellistead on Apple Silicon Macs: Chat, Code Workbench, MCP Connectors, Skills, Voice, Meetings, Model Arena, Local API Hub, and Keyboard Shortcuts.">
 <link rel="icon" href="assets/logo.png">
 <style>
 :root{--bg:#f6f1e9;--side:#ece4d8;--fg:#221d18;--fg2:#423a32;--muted:#5f554a;--card:#fffdf9;--soft:#ece4d8;--line:#dccfbe;--brand:#a84524;--brand-fg:#fffaf3;--ok:#256d42;--warn:#85500a;--code:#f3f0ea}
@@ -80,7 +70,7 @@ code{font:.86em ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--cod
 a{color:var(--brand)}
 .no-hits{padding:28px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px}
 footer{margin-top:52px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:.88rem;display:flex;flex-wrap:wrap;gap:10px 18px;justify-content:space-between}
-@media (max-width:860px){.layout{grid-template-columns:1fr}.toc{position:static;max-height:38vh;overflow:auto;border-bottom:1px solid var(--line);padding-bottom:14px}.cards{grid-template-columns:1fr}}
+@media (max-width:860px){.layout{grid-template-columns:1fr}.toc{position:static;max-height:none;border-bottom:1px solid var(--line);padding-bottom:14px}.cards{grid-template-columns:1fr}}
 @media (max-width:640px){.doc table{display:block;overflow-x:auto}.doc{overflow-wrap:anywhere}}
 @media (max-width:560px){.topbar nav a:not(.keep){display:none}}
 </style>
@@ -93,289 +83,172 @@ footer{margin-top:52px;padding-top:20px;border-top:1px solid var(--line);color:v
     <a href="docs.html" class="on keep">Docs</a>
     <a href="https://github.com/vinoth12940/intellistead-releases/releases">Releases</a>
   </nav>
-  <a class="btn dl" href="https://github.com/vinoth12940/intellistead-releases/releases/download/v1.15.0/Intellistead-1.15.0.dmg">Download for Mac</a>
+  <a class="btn dl" href="https://github.com/vinoth12940/intellistead-releases/releases/latest">Download for Mac</a>
 </div></div>
 
 <div class="layout">
   <aside class="toc" aria-label="Documentation sections">
     <input class="toc-search" id="docSearch" type="search" placeholder="Search docs…" autocomplete="off">
     <div class="toc-grp">Start</div>
-    <a href="#getting-started">Getting started</a>
-    <a href="#models">Models and engines</a>
-    <div class="toc-grp">Work</div>
-    <a href="#chat">Chat</a>
-    <a href="#team">Team</a>
-    <a href="#schedules">Schedules</a>
-    <a href="#code">Code</a>
-    <a href="#connectors">Connectors and skills</a>
-    <a href="#voice">Voice</a>
-    <a href="#minicpm">MiniCPM-o 5.5</a>
-    <a href="#meetings">Meetings</a>
-    <a href="#images">Images</a>
-    <a href="#search">File search</a>
-    <a href="#computer">Computer use</a>
-    <a href="#more">Arena, memory, Mac tools</a>
-    <div class="toc-grp">Reference</div>
-    <a href="#local-api">Local API</a>
-    <a href="#shortcuts">Keyboard shortcuts</a>
-    <a href="#guardrails">Privacy and fixes</a>
-    <div class="toc-meta">Version 1.15.0. macOS 14 or later, Apple Silicon.</div>
+    <a href="#getting-started">Getting Started</a>
+    <a href="#models">Models &amp; Engines</a>
+    <div class="toc-grp">Workspaces</div>
+    <a href="#chat">Chat &amp; Agent Harness</a>
+    <a href="#team" data-needs="harness.team">Team</a>
+    <a href="#schedules" data-needs="harness.team harness.team_schedules">Schedules</a>
+    <a href="#code">Code Workbench</a>
+    <a href="#connectors">MCP Connectors &amp; Skills</a>
+    <a href="#voice-meetings">Voice, Meetings &amp; Images</a>
+    <a href="#arena-search">Model Arena &amp; File Search</a>
+    <div class="toc-grp">Developers &amp; Reference</div>
+    <a href="#local-api">Local API Hub</a>
+    <a href="#shortcuts">Keyboard Shortcuts</a>
+    <a href="#guardrails">Privacy, Guardrails &amp; Fixes</a>
+    <div class="toc-meta">macOS 14 or later, Apple Silicon</div>
   </aside>
 
   <main class="doc" id="docMain">
     <div class="hero-doc">
-      <span class="eyebrow">Documentation · 1.15.0</span>
-      <h1>How Intellistead works on your Mac</h1>
-      <p class="lead">Chat, a team of agents, Code, Voice, Meetings, Images and file search. The models run here. You decide what each agent may read and do.</p>
+      <span class="eyebrow">Documentation</span>
+      <h1>Everything Intellistead can do on your Mac</h1>
+      <p class="lead">A complete guide to private on-device Chat, the VS Code-style Code Workbench, 21 verified MCP connectors, Engineering Playbook skills, Voice, Meetings, Model Arena, and the unified Local API Hub.</p>
     </div>
 
     <div class="no-hits" id="noHits" hidden>No documentation sections matched your search. Clear the filter to view all topics.</div>
 
     <section id="getting-started">
-      <h2>Getting started</h2>
-      <p>Intellistead runs on <b>Apple Silicon Macs (M1 or newer)</b> with <b>macOS 14 Sonoma or later</b>. Intel Macs are not supported. The DMG is signed with a Developer ID and notarized by Apple.</p>
+      <h2>Getting Started</h2>
+      <p>Intellistead runs natively on <b>Apple Silicon Macs (M1 or newer)</b> with <b>macOS 14 Sonoma or later</b>. Every release DMG is signed with an Apple Developer ID and notarized by Apple so macOS opens it cleanly with zero security warnings.</p>
       <ol>
-        <li>Download <a class="dl" href="https://github.com/vinoth12940/intellistead-releases/releases/download/v1.15.0/Intellistead-1.15.0.dmg"><code>Intellistead-1.15.0.dmg</code></a> (25 MB). Open it and drag <b>Intellistead</b> to <b>Applications</b>.</li>
-        <li>Open Intellistead and click <b>Install</b>. This sets up the engines, about 3 GB and a few minutes. No Terminal, Homebrew or Xcode.</li>
-        <li>Open <b>Model library</b>, click <b>Fits my Mac</b>, and download a chat model. Chat unlocks when the download finishes.</li>
+        <li>Download <code>Intellistead-&lt;version&gt;.dmg</code> from the <a class="dl" href="https://github.com/vinoth12940/intellistead-releases/releases/latest">latest release</a> and drag <b>Intellistead</b> to <b>Applications</b>.</li>
+        <li>Open Intellistead and click <b>Install</b> to set up the local inference engines (~3 GB, no Homebrew or Xcode required).</li>
+        <li>Open <b>Model library</b>, click the <b>Fits my Mac</b> filter pill, and download a chat model. Chat and Code unlock immediately when the download finishes.</li>
       </ol>
-      <h3>Memory</h3>
+      <h3>Recommended Unified Memory</h3>
       <table>
-        <tr><th>Mac memory</th><th>What fits</th><th>Notes</th></tr>
-        <tr><td><b>16 GB</b></td><td>Smaller models such as Gemma 4 12B GGUF, Qwen3.5 9B GGUF, LFM3-VL 2B</td><td>Fine for chat and short jobs. Agents make more mistakes on small models. Close heavy apps.</td></tr>
-        <tr><td><b>24 GB</b></td><td>Mid-size models such as LFM2.5 24B-A2B, Gemma 4 12B, Qwen3 8B</td><td>Comfortable for everyday chat and tools.</td></tr>
-        <tr><td><b>32 GB</b></td><td>Qwen3.8 27B, Qwen3 Coder 30B-A3B, Nemotron 3.5 Lightning 30B-A3B</td><td>A good fit for the default all-round model and coding. Agents work better here.</td></tr>
-        <tr><td><b>48 GB or more</b></td><td>Qwen4 35B-A3B, Muse Glimmer 1.5 30B, Qwen3.6 35B-A3B, and the rest of the library</td><td>Qwen4 needs about 26 GB. The optional MiniCPM-o 5.5 voice engine is offered only from 48 GB.</td></tr>
+        <tr><th>Mac RAM</th><th>Recommended local models</th><th>Notes</th></tr>
+        <tr><td><b>16 GB</b></td><td>7B–12B MLX / GGUF (Qwen3 8B, Gemma 4 12B, LFM2.5)</td><td>Use 4-bit KV cache in Settings &rarr; Chat for long coding sessions.</td></tr>
+        <tr><td><b>32–48 GB</b></td><td>Qwen4 35B-A3B (oMLX + DFlash 2), Qwen3.8 27B Vision, Nemotron 30B-A3B</td><td>Fast coding (~87 tok/s on M4 Pro) with 128K context window.</td></tr>
+        <tr><td><b>64 GB+</b></td><td>Any curated MLX / GGUF model + simultaneous Voice, Search &amp; Image tools</td><td>Generous headroom for multi-file coding and large KV caches.</td></tr>
       </table>
-      <div class="callout"><b>Updating.</b> Download the new DMG and replace the app in Applications. Your chats, pictures and settings stay. After an update, open <b>Settings → About and updates</b> and click <b>Update engines</b> when the app asks. Qwen4 needs a current oMLX or llama.cpp build.</div>
-      <p>Coming from Local Studio: install Intellistead and open it. Chats, pictures, settings, memory and the search index move over. Models and engines are not downloaded again.</p>
+      <div class="callout"><b>Updating engines:</b> After upgrading Intellistead, open <b>Settings &rarr; About and updates</b> and click <b>Update engines</b> whenever prompted (for example, to pull the latest oMLX, mlx-dspark, or llama.cpp builds).</div>
     </section>
 
     <section id="models">
-      <h2>Models and engines</h2>
-      <p>One chat engine runs at a time, so memory stays with the model you loaded. Switching takes about 5 to 30 seconds. The library can show only models that fit this Mac. You can also search Hugging Face for any MLX or GGUF repository.</p>
+      <h2>Models &amp; Engines</h2>
+      <p>Intellistead runs <b>one active LLM engine at a time</b> to keep Apple Silicon unified memory fast and swap-free, switching automatically based on the model you select:</p>
       <div class="cards">
-        <div class="card"><h4>MLX with DFlash or DSpark</h4><p>Most curated MLX chat models. Speculative decoding is on when a drafter is known. Measured on an M4 Pro: Qwen3.8 27B goes from 15.0 tok/s plain to 41.7 tok/s with DFlash 2.</p></div>
-        <div class="card"><h4>oMLX</h4><p>Qwen4 35B-A3B, Inkling 2 Mini and Muse Glimmer 1.5. Qwen4 with multi-token prediction writes code at about 87 tok/s on an M4 Pro. Its n-gram table stays on the SSD, so about 22 GB is in memory.</p></div>
-        <div class="card"><h4>llama.cpp</h4><p>GGUF models, including Unsloth builds. Vision models also download an mmproj file. Qwen4 GGUF is about 70 tok/s for code on an M4 Pro.</p></div>
-        <div class="card"><h4>mlx-vlm and mflux</h4><p>mlx-vlm runs when a chat contains a picture, and for LFM3. mflux makes images. An image job can pause the chat model when memory is tight, then reload it.</p></div>
+        <div class="card"><h4>oMLX &amp; MLX-DSpark</h4><p>Apple Silicon MLX models accelerated with DFlash/DSpark speculative decoding and multi-token prediction (2–3&times; faster decode).</p></div>
+        <div class="card"><h4>llama.cpp (GGUF)</h4><p>Runs curated or Hugging Face GGUF models with optional draft models, MTP heads, and multimodal <code>mmproj</code> vision support.</p></div>
+        <div class="card"><h4>mlx-vlm (Vision)</h4><p>Native vision-language inference for inspecting screenshots, PDFs, charts, and web page renders.</p></div>
+        <div class="card"><h4>mflux (Images)</h4><p>On-device Flux, Z-Image Turbo, and Qwen-Image generation. It pauses and reloads your chat model when memory is tight.</p></div>
       </div>
-      <h3>Chat models in the library</h3>
-      <p>Sizes are downloads. Memory is what the catalog lists as needed to run.</p>
-      <table>
-        <tr><th>Model</th><th>Engine</th><th>Download</th><th>Memory</th><th>Good for</th></tr>
-        <tr><td>Qwen3.8 27B (default)</td><td>MLX + DFlash 2</td><td>18.7 GB</td><td>18 GB</td><td>All-round, reads images</td></tr>
-        <tr><td>Qwen4 35B-A3B</td><td>oMLX + MTP</td><td>35.2 GB</td><td>26 GB</td><td>Strongest here for coding, reads images</td></tr>
-        <tr><td>Qwen4 35B-A3B (GGUF)</td><td>llama.cpp + MTP</td><td>37.1 GB</td><td>26 GB</td><td>Same model on llama.cpp</td></tr>
-        <tr><td>Qwen3.6 35B-A3B</td><td>MLX + DSpark</td><td>23.5 GB</td><td>23 GB</td><td>Fast all-rounder, reads images</td></tr>
-        <tr><td>Qwen3.6 35B-A3B (GGUF)</td><td>llama.cpp</td><td>23.0 GB</td><td>24 GB</td><td>Reads images</td></tr>
-        <tr><td>Nemotron 3.5 Lightning 30B-A3B</td><td>MLX + DSpark</td><td>19.7 GB</td><td>20 GB</td><td>Long documents, tools</td></tr>
-        <tr><td>Muse Glimmer 1.5 30B</td><td>oMLX + DFlash 2</td><td>19.3 GB</td><td>22 GB</td><td>Coding and tools, reads images</td></tr>
-        <tr><td>Inkling 2 Mini</td><td>oMLX + MTP</td><td>16.9 GB</td><td>22 GB</td><td>About 50 tok/s for code, reads images</td></tr>
-        <tr><td>Inkling 2 Mini (GGUF)</td><td>llama.cpp + DSpark</td><td>18.8 GB</td><td>24 GB</td><td>Reads images</td></tr>
-        <tr><td>Gemma 4 12B</td><td>MLX + DFlash</td><td>14.2 GB</td><td>15 GB</td><td>Writing, reads images</td></tr>
-        <tr><td>Gemma 4 12B (GGUF)</td><td>llama.cpp</td><td>7.3 GB</td><td>9 GB</td><td>Smaller download, reads images</td></tr>
-        <tr><td>LFM2.5 24B-A2B</td><td>MLX</td><td>13.6 GB</td><td>15 GB</td><td>Agents and tools</td></tr>
-        <tr><td>Qwen3 8B</td><td>MLX + DFlash</td><td>10.8 GB</td><td>11 GB</td><td>Light everyday model</td></tr>
-        <tr><td>Qwen3 Coder 30B-A3B</td><td>llama.cpp</td><td>18.6 GB</td><td>20 GB</td><td>Coding</td></tr>
-        <tr><td>Qwen3.5 9B (GGUF)</td><td>llama.cpp</td><td>6.6 GB</td><td>8 GB</td><td>Small, reads images</td></tr>
-        <tr><td>LFM3 1.7B</td><td>mlx-vlm or llama.cpp</td><td>1.9 GB / 1.1 GB</td><td>4 GB / 3 GB</td><td>Tiny agent model</td></tr>
-        <tr><td>LFM3-VL 2B</td><td>mlx-vlm or llama.cpp</td><td>2.2 GB / 1.4 GB</td><td>5 GB / 3 GB</td><td>Small vision model</td></tr>
-        <tr><td>LFM2.5 1.2B</td><td>MLX + DSpark</td><td>2.9 GB</td><td>4 GB</td><td>Tiny and fast</td></tr>
-      </table>
-      <p>The context window is 128k tokens by default, and 100k to 256k in <b>Settings → Models and engine</b>, capped by the model. Qwen4, Inkling and Muse Glimmer list a 1M native window; the app still caps the setting at 256k. Idle models unload after 30 minutes unless a clock schedule is keeping one loaded.</p>
-      <p>Each model has its own license on Hugging Face. Some image models, such as Qwen-Image 2.1, are described as research or non-commercial. Check the model card before commercial use.</p>
+      <p>Use the filter pills in <b>Model library</b> (<b>All</b>, <b>Fits my Mac</b>, <b>Downloaded</b>, <b>Vision</b>, <b>Accelerated</b>, <b>GGUF</b>) or search any MLX/GGUF repository on Hugging Face directly.</p>
     </section>
 
     <section id="chat">
-      <h2>Chat</h2>
-      <p>Every chat is an agent. Ask in ordinary words. The model can take up to 50 tool rounds per turn by default, and 10 to 200 in <b>Settings → Chat</b>. At the limit it writes what it did and what is left.</p>
+      <h2>Chat &amp; Agent Harness</h2>
+      <p>Every conversation is powered by a multi-round local Agent Harness with 24+ native tools and live step-by-step transparency:</p>
       <ul>
-        <li><b>Tools.</b> Web search and page reading, your indexed files, the open folder, a live checklist, memory, file edits with a diff and Undo, Python and shell (these ask first), clarifying questions, connectors, and computer use.</li>
-        <li><b>Attachments.</b> Images, PDFs, Word, Excel, text and code. Scanned PDFs are read with on-device OCR. Each document is capped at about 20k tokens.</li>
-        <li><b>My files.</b> Turn this on and the model answers from your own documents and names the ones it used. Personal papers such as a passport or tax form are looked up in your files, not on the web.</li>
-        <li><b>Projects.</b> A project can hold its own instructions, pinned files and a preferred model.</li>
-        <li><b>Long chats.</b> A meter under the message box shows the context window. <code>/compact</code>, or a click on the meter, folds older turns. Auto-compact is on by default.</li>
-        <li><b>Follow-ups.</b> Press Enter while a reply is streaming to queue the next message. A reply keeps running if you open another chat.</li>
-        <li><b>Pictures and checking.</b> Two switches in Settings → Chat, both on by default: let a Vision model look at pictures it reads, and send it back once if it is about to finish without looking at a change. Spoken replies skip the check.</li>
-        <li><b>What the app knows about itself.</b> Ask where a setting lives. The model can call a read-only status tool and link you to the right pane.</li>
+        <li><b>Connected Tool Timeline:</b> Collapsible thinking per round, live per-step durations, dedicated <b>Terminal</b> cards (with exit badge &amp; Copy), horizontal <b>Web Search</b> source cards, and clickable <b>Grep</b> file-jump rows.</li>
+        <li><b>Inline Artifacts Preview:</b> Fenced <code>html</code>, <code>svg</code>, <code>mermaid</code>, <code>csv</code>, and <code>json</code> blocks render as compact artifact cards with 1-click sandboxed Preview, sortable/filterable tables, and offline Mermaid diagrams.</li>
+        <li><b>Attachments &amp; Native OCR:</b> Drop images, PDFs (including scanned PDFs read via macOS PDFKit + Vision OCR), Word (<code>.docx</code>), Excel (<code>.xlsx</code>), and code files right into the composer.</li>
+        <li><b>Projects / Spaces:</b> Bundle custom system instructions, pinned knowledge files, and a preferred model per project in the sidebar.</li>
+        <li><b>Mid-run Follow-up Queue &amp; Context Breakdown:</b> Press <kbd>Enter</kbd> while a reply is streaming to queue your next follow-up; click the context ring under the composer to inspect token usage and run <code>/compact</code>.</li>
+        <li><b>Built-in Self-Awareness:</b> Ask the assistant what Intellistead offers, which models or connectors are live, or where a setting lives. It calls its read-only <code>get_app_status</code> tool and gives you clickable pills straight to the right Settings pane or view.</li>
       </ul>
-      <p>Approvals: <kbd>1</kbd> allow once, <kbd>2</kbd> allow for this chat, <kbd>3</kbd> deny and say what to do instead. <kbd>Esc</kbd> stops a reply. <kbd>Shift</kbd>+<kbd>Tab</kbd> accepts file edits inside the workspace until you quit. Commands still ask.</p>
     </section>
 
-    <section id="team">
+    <section id="team" data-needs="harness.team">
       <h2>Team</h2>
-      <p>Team is on by default. Switch it off in <b>Settings → Chat</b> if you want plain chat only. Seven agents ship with the app. You can change them or make your own.</p>
-      <div class="cards">
-        <div class="card"><h4>Sage, manager</h4><p>Picks the right agent, hands over the job and reports back.</p></div>
-        <div class="card"><h4>Quill, meetings</h4><p>Turns a saved meeting note into a summary, decisions, tasks and a follow-up.</p></div>
-        <div class="card"><h4>Tempo, calendar</h4><p>Reads your week, finds a time, and adds an event when you say yes.</p></div>
-        <div class="card"><h4>Scout, research</h4><p>Reads the web and writes a short brief, with a link for what it says.</p></div>
-        <div class="card"><h4>Frame, slides</h4><p>Makes a deck from your notes, changes it slide by slide, and can export PowerPoint.</p></div>
-        <div class="card"><h4>Post, email</h4><p>Sorts your newest mail and saves drafts. The built-in mail tools cannot send.</p></div>
-        <div class="card"><h4>Forge, code</h4><p>Edits and runs code in a folder you choose, and checks the result.</p></div>
-        <div class="card"><h4>Your own agent</h4><p>A name, what it should do, and what it may use. It starts with its own folder and what the app remembers about you.</p></div>
-      </div>
+      <p>Team holds agents that each do one kind of work: Sage (manager), Quill (meetings), Tempo (calendar), Scout (research), Frame (slides), Post (email) and Forge (code). Open one and chat, type <kbd>@</kbd> in Chat to bring one in, or ask Sage, which hands the job to the right one. They work one after another on the model you have loaded. 32 GB of memory or more is better for agents, because smaller models make more mistakes.</p>
       <ul>
-        <li>Talk to one directly, type <kbd>@</kbd> in Chat to bring one in, or ask Sage. An agent stays in the chat until you remove it.</li>
-        <li>They work one after another on the loaded model. 32 GB or more is better, because smaller models make more mistakes.</li>
-        <li>Reading and acting are set separately for each kind of thing, to <b>Always</b>, <b>Ask</b> or <b>Never</b>. That covers the web, files, folders, commands, calendar, reminders, notes, mail, meetings, slides, pictures, memory and each connector.</li>
-        <li>File tools stay in the agent's folder and the ones you add, or in Code the folder you open. Commands can reach further, so they ask first unless you change that. The sandbox still applies.</li>
-        <li>Built-in mail and calendar tools cannot send mail, invite people, or change or delete an event. A connector or command you allow can do more.</li>
-        <li>After an agent has read mail, calendar, reminders, notes, meetings, My files, an added folder or a connector, that chat is private. Web, connectors, memory writes and most commands then ask every time, and show the exact words. Before private text goes to a cloud model, a card names the provider.</li>
-        <li>If an agent edits a file or runs a command and has not looked at the result, it is sent back once. A new calendar event is read back. Reminders, notes and drafts are not. Look yourself when it matters.</li>
-        <li>macOS asks for Calendar, Reminders, Notes and Mail the first time an agent uses them.</li>
+        <li><b>Make your own:</b> click <b>New agent</b>, give it a name and say what it should do. It starts with its own folder and what the app remembers about you. Everything else is off until you allow it.</li>
+        <li><b>Permissions:</b> reading and acting are set separately for each kind of thing, to <b>Always</b>, <b>Ask</b> or <b>Never</b>. With <b>Ask</b> a card shows what would happen, and you decide.</li>
+        <li><b>Folders:</b> file tools stay in the agent's own folder and the ones you add, or in Code the folder you open. Commands can open files outside them and use the internet, so they ask first unless you change that.</li>
+        <li><b>Mail and calendar:</b> the built-in tools read, add events and save drafts. They cannot send mail, invite people, or change or delete an event. A connector or command you allow can do more.</li>
+        <li><b>Private text:</b> after an agent has read something private, it asks before it uses the web in that chat. Before private text goes to a cloud model, a card names the provider and asks you.</li>
+        <li><b>Checking:</b> when an agent edits a file or runs a command and has not looked at the result, it is sent back once to look. An event is read back from your calendar after it is saved; reminders, notes and mail drafts are not. Look yourself when it matters.</li>
       </ul>
     </section>
 
-    <section id="schedules">
+    <section id="schedules" data-needs="harness.team harness.team_schedules">
       <h2>Schedules</h2>
-      <p>Ask an agent, for example "Every weekday at 8, tell me what needs an answer." A card shows what, who, when and what it may use. Nothing is scheduled until you click <b>Create</b>. You can also add a schedule in <b>Team → Schedules</b>.</p>
+      <p>Say it to an agent, such as "Every weekday at 8, tell me what needs an answer." A card shows what, who, when and what it may use. Nothing is scheduled until you click <b>Create</b>. A schedule can also start when a file lands in a folder or a meeting note is saved.</p>
       <ul>
-        <li>A schedule can run on weekdays and a time, on an interval from 15 minutes to 7 days, when a file lands in a folder, or when a meeting note is saved.</li>
-        <li><b>Intellistead must be open, the Mac awake, and a local model loaded.</b> A missed timed job can run once when the app is ready again, up to 12 hours late, or be skipped.</li>
-        <li>A clock schedule keeps your model loaded so it can start on time. This uses memory while the app is open. Switch it off in the form or in Team → Schedules. A schedule never loads a model by itself. On a 16 GB Mac the kept model can leave too little free memory; then turn that switch off or use a smaller model.</li>
-        <li>Access while you are away is one of three kinds, and it holds for jobs the agent hands on:
+        <li><b>Intellistead must be open with a model loaded.</b> A timed job that was missed can run once when the app is ready again, up to 12 hours late, or be skipped.</li>
+        <li><b>A schedule by the clock keeps your model loaded</b> so it can start on time. This uses memory while Intellistead is open. Switch it off in the form or in Team &rarr; Schedules, and the model is unloaded after 30 unused minutes, as usual. A schedule never loads a model by itself.</li>
+        <li><b>What it may use while you are away</b> is chosen for each schedule and holds for the jobs it hands over. Schedules use a model on your Mac, never a cloud model.
           <ul>
-            <li><b>Its folder only:</b> no web, no private apps, no memory, no connectors.</li>
-            <li><b>The web, nothing private:</b> a fresh empty folder. No private apps, files, memory or connectors. Not used for new-file or meeting schedules.</li>
-            <li><b>Your private things, no web:</b> calendar, reminders, notes, mail, meetings, My files, added folders, and memory (read only).</li>
-          </ul>
-        </li>
-        <li>A new-file schedule starts with up to 20 files. Files already in the folder do not count.</li>
-        <li>Commands, pictures, and anything set to Ask wait in <b>Team → Inbox</b>. What is set to Always can run without you, such as saving a draft in a private run.</li>
-        <li>A scheduled run is limited to 40 rounds, 30 minutes and 3 handoffs. It uses a model on this Mac, never a cloud model. Your own chat goes first.</li>
-        <li>Scheduled conversations are kept for 90 days, at most the newest 200.</li>
+            <li><b>Its folder only:</b> no web, no private things, no memory and no connectors.</li>
+            <li><b>The web, nothing private:</b> it works in a new, empty folder. No private things, memory or connectors.</li>
+            <li><b>Your private things, no web:</b> files, mail, calendar, reminders, notes and meetings, as far as the agent's own permissions go. It can read memory but not add to it.</li>
+          </ul></li>
+        <li><b>A schedule for new files</b> starts the agent with up to 20 of them. With <b>Its folder only</b> it can read those files and nothing else in the folder you watch. It never gets the web.</li>
+        <li><b>What waits for you in Team &rarr; Inbox:</b> commands, pictures it wants to make, connector actions in a private run, and anything set to <b>Ask</b>. What is set to <b>Always</b> runs without you, such as adding a reminder or saving a draft in a private run.</li>
       </ul>
     </section>
 
     <section id="code">
-      <h2>Code</h2>
-      <p>Open a folder. You get an explorer, an editor, a real terminal in your login shell, and the agent beside them.</p>
+      <h2>Code Workbench</h2>
+      <p>Switch to <b>Code</b> in the sidebar for a full local IDE paired with an agentic coding assistant:</p>
       <div class="cards">
-        <div class="card"><h4>Editor</h4><p>Tabs, Code and Diff, a syntax check on Save, Markdown preview, image preview, search and replace across the folder, and a split editor.</p></div>
-        <div class="card"><h4>Agent</h4><p>Edits show as diffs with Undo. Commands such as <code>/review</code>, <code>/test</code>, <code>/commit</code>, <code>/simplify</code> and <code>/init</code>. Type <kbd>@</kbd> to mention a file.</p></div>
-        <div class="card"><h4>Git</h4><p>Stage, unstage, discard, commit and blame from the Changes tab. Git hooks never run. A discard can be undone.</p></div>
-        <div class="card"><h4>Language servers</h4><p>Off until you turn them on in Settings → Code. Each one installs only when you ask, at a pinned version. Python, TypeScript, Rust, Go, Swift, C, Java, Kotlin, Ruby, Shell, YAML, Markdown and more.</p></div>
+        <div class="card"><h4>Monaco Editor + Word Wrap</h4><p>Tabs, split editor (<kbd>&#8984;\</kbd>), side-by-side Git diff with hunk navigation, Markdown live preview, image preview, auto word-wrap on Markdown/prose, and <kbd>&#8997;Z</kbd> wrap toggle.</p></div>
+        <div class="card"><h4>Floating Selection Bar &amp; &#8984;K Edit</h4><p>Highlight code to reveal <b>&#8984;K Edit</b>, <b>&#8984;L Ask Agent</b>, and <b>Copy ref</b>. Toggle <b>FIM</b> in the top bar for Tab ghost-text autocomplete.</p></div>
+        <div class="card"><h4>Real Terminal, Problems &amp; Worktrees</h4><p>Built-in login <code>zsh</code> terminal with <b>Fix with Agent</b> error detection, live LSP Problems panel, and parallel Git worktree tasks.</p></div>
+        <div class="card"><h4>Language Servers (LSP)</h4><p>Install pinned language servers on demand in <b>Settings &rarr; Code</b> (Python <code>ty</code>/<code>Ruff</code>, TypeScript, Swift, C/C++, Rust, HTML, CSS, Go, Ruby, Java).</p></div>
       </div>
+      <h3>Workflow Modes, Pro Mode &amp; Checkpoints</h3>
       <ul>
-        <li><b>Workbench</b> is on by default. You can turn it off in Settings → Code.</li>
-        <li><b>Plan / Act / Auto</b> sits above the message box. Plan is read-only.</li>
-        <li>Project files <code>AGENTS.md</code>, <code>CLAUDE.md</code>, <code>.localstudio.md</code> and <code>.cursorrules</code> are loaded for that folder.</li>
-        <li>Optional, and off by default: parallel git worktrees, and a cloud model that plans while a local model writes, runs and tests. Set the cloud provider in <b>Settings → Cloud APIs</b>.</li>
-        <li>The editor refreshes after the agent changes a file, but not over unsaved edits. Unsaved edits come back when you reopen the folder.</li>
+        <li><b>Plan / Act / Auto bar (above composer):</b> Switch between read-only <b>Plan</b> mode, interactive <b>Act</b> mode, or scoped <b>Auto</b> tasks without cluttering your message box.</li>
+        <li><b>Pro Coding Mode (<code>Pro</code> pill in top bar):</b> Enables durable restart recovery, workspace <code>AGENTS.md</code> / <code>CLAUDE.md</code> instructions (up to 32,000 chars per file), language servers, and auto-detected test/lint verifiers.</li>
+        <li><b>Session Checkpoints &amp; Rewind:</b> Every turn that edits files creates a restore point. Review edits in the Changeset Review Bar or rewind any turn from the history checkpoint popover.</li>
+        <li><b>Cloud Lead + Local Builder:</b> Configure an optional cloud orchestrator in <b>Settings &rarr; Cloud APIs</b> to plan and review while your private Apple Silicon local model executes edits and checks via <code>delegate_build</code>.</li>
       </ul>
     </section>
 
     <section id="connectors">
-      <h2>Connectors and skills</h2>
-      <h3>Connectors</h3>
-      <p>Open <b>Settings → Connectors</b>. The browse list has 23 pinned servers, including Git, GitHub, Context7, Linear, Stripe, SQLite, Postgres, Supabase, DeepWiki, Cloudflare Docs, Notion, Exa, Brave Search, Home Assistant and SmartRent. You can also paste a Claude Desktop or Cursor <code>mcpServers</code> config, or connect a server at a web address.</p>
-      <div class="callout ok"><b>Git and GitHub are different.</b> The local Git connector works on a folder on this Mac. The GitHub connector talks to GitHub's API and needs a token. A connector tool asks first unless you set that agent to Always.</div>
-      <p>SmartRent is unofficial, can unlock a front door, and has not been tried here with a real account. Keep Ask first on. Home Assistant needs its MCP integration and a token.</p>
-      <h3>Skills</h3>
-      <p>36 skills ship with the app: 19 engineering playbooks and 17 from Anthropic. They are off until you switch them on in <b>Settings → Skills</b>, or call one with <code>/skill-name</code> when skills are enabled. Skills follow the Agent Skills format. A local model may follow a skill written for Claude less well. Some need Python, Node or LibreOffice that you install yourself.</p>
+      <h2>MCP Connectors &amp; Skills</h2>
+      <h3>21 Verified MCP Connectors</h3>
+      <p>Open <b>Settings &rarr; Connectors</b> to add official and pinned Model Context Protocol servers in one click, including <b>Git</b>, <b>GitHub</b>, <b>Context7</b>, <b>Linear</b>, <b>Stripe</b>, <b>SQLite</b>, <b>Postgres</b>, <b>Supabase</b>, <b>DeepWiki</b>, <b>Cloudflare Docs</b>, <b>Notion</b>, <b>Exa</b>, <b>Brave Search</b>, <b>Home Assistant</b>, and <b>SmartRent</b>, or paste standard Claude Desktop / Cursor <code>mcpServers</code> JSON.</p>
+      <div class="callout ok"><b>Git vs. GitHub MCP:</b> The local <b>Git</b> connector (<code>mcp-server-git</code>) runs local repo operations (<code>status</code>, <code>diff</code>, <code>add</code>, <code>commit</code>, <code>branch</code>, <code>remote</code>). To create GitHub repositories, open PRs, or manage issues via API, add the remote <b>GitHub</b> connector (<code>https://api.githubcopilot.com/mcp/</code>) with a fine-grained Personal Access Token. Every connected or failing connector is automatically surfaced to the agent.</div>
+      <h3>Engineering Playbook Skills</h3>
+      <p>Open <b>Settings &rarr; Skills</b> to enable bundled engineering playbooks (<code>architect</code>, <code>blast-radius</code>, <code>tdd</code>, <code>interrogate</code>, <code>unslop</code>, <code>engineering-principles</code>, <code>benchmark-checklist</code>, <code>figure-it-out</code>, <code>show-me-your-work</code>, and more) in one click via <b>Recommended</b>, or invoke any installed skill on demand in chat by typing <code>/&lt;skill-name&gt;</code>.</p>
     </section>
 
-    <section id="voice">
-      <h2>Voice</h2>
-      <p>Voice is off until you turn it on in <b>Settings → Voice</b>. The first start downloads the speech models and asks for the microphone. Speech is recognized with Parakeet and spoken with Phonon, both on this Mac. Audio is never written to disk. Voice speaks English.</p>
+    <section id="voice-meetings">
+      <h2>Voice, Meetings &amp; Images</h2>
       <ul>
-        <li>Hands-free, and you can interrupt. The microphone is echo-cancelled. Push-to-Talk is there if you want it. 13 voices.</li>
-        <li>The Voice view shows the conversation as a thread. Words light up as they are spoken. The call bar has mute, type, Focus and End.</li>
-        <li><b>Talk where you are</b> is off by default. The mic in Chat and Code then talks to the conversation on screen.</li>
-        <li><b>Live-facts check</b> is off by default. Liquid's d1-2B decides in about 0.1 s whether a spoken question needs a search. First use downloads 1.35 GB.</li>
-        <li>Silero VAD is optional. Install Silero VAD in Settings → Voice if you want it. After 1.15.0, the next Voice start may need the internet once to update those parts.</li>
-        <li>With Qwen4, Voice speaks only the answer. It does not read the model's reasoning aloud.</li>
-        <li>Uncommon names can be misheard. If memory is tight, a turn can be slower while the model reloads.</li>
-      </ul>
-      <p>Meetings need Voice turned on, because they use the same speech recognition.</p>
-    </section>
-
-    <section id="minicpm">
-      <h2>MiniCPM-o 5.5 (Beta)</h2>
-      <p>An optional second engine for Live Voice in 1.15.0. It is off by default. Today's engine, your chat model with Parakeet and Phonon, stays the default. Chat and Code are unchanged.</p>
-      <ul>
-        <li>Offered only on a Mac with <b>48 GB of memory or more</b>. A Mac with less is told it is not offered.</li>
-        <li>Turn it on in <b>Settings → Voice</b>. The engine is included with the app. The model is a separate <b>24.7 GB</b> download from Hugging Face. The voice check is a 26.5 MB download. Nothing downloads until you press the button.</li>
-        <li>When both parts are installed, choose MiniCPM-o 5.5 under <b>Engine for Voice</b>, then open Voice and start a call.</li>
-        <li>A call needs about <b>34 GB free</b>. The chat model is unloaded for the call and comes back five minutes after it ends. If free memory stays under 3 GB, the call ends and the model unloads.</li>
-        <li>One model hears you, answers, and uses the tools. You can interrupt it.</li>
-        <li>Before the first call, the app says it learns your voice from the first words it answers, keeps that in memory for the call only, and never saves or sends it. <b>Answer only me</b> is on after that. You can turn it off. It can mistake you for somebody else, especially with echo or noise.</li>
-        <li><b>Delete</b> removes the model and the voice-check file. Voice goes back to your chat model.</li>
-        <li>Web search still uses the internet.</li>
-      </ul>
-      <div class="callout warn"><b>What was tested.</b> A recorded comparison against the previous Live Voice, with computer-made voices, passed the bar on every line. A real microphone trial was not done before this release.</div>
-      <p><a href="https://x.com/Vinolingam/status/2138685093816271246">Watch the voice demo</a>.</p>
-    </section>
-
-    <section id="meetings">
-      <h2>Meetings</h2>
-      <p>Open <b>Tools → Meetings</b>. Record, or drop in <code>.m4a</code>, <code>.mp3</code>, <code>.wav</code> or <code>.mp4</code>. You get a timestamped transcript with speakers, a summary, decisions, and action items with owners and dates when the recording gives them. Action-item checkboxes stay put. <b>Copy Brief</b> and <b>Ask Chat</b> are on the note. You can send tasks to Reminders.</p>
-      <p>If you quit during a live recording, the audio is kept as <code>interrupted_….wav</code> in the app's meetings folder. Summarizing again keeps the old summary if no model is loaded.</p>
-    </section>
-
-    <section id="images">
-      <h2>Images</h2>
-      <p>Open <b>Images</b>. Three models: Qwen-Image 2.1 (default, 9.6 GB), Z-Image Turbo (5.9 GB) and FLUX.2 Klein 4B (4.6 GB). You can set aspect, steps, seed and guidance. Jobs run one at a time. The library has a full-size view, reuse settings, download and delete.</p>
-      <p>The Images view also has Img2Img, an inpaint brush, variations and a prompt helper. Chat can make a picture when the image tool is on; that asks first. Image editing that needs the full Qwen-Image 2.1 checkpoint is not part of the default install. The 4-bit weights installed by default are for text-to-image.</p>
-    </section>
-
-    <section id="search">
-      <h2>File search</h2>
-      <p>Turn on Search in <b>Settings → File search</b>, or from the Search view. It downloads EmbeddingGemma 2 (1.3 GB) and its components (about 1 GB) once, then indexes in the background.</p>
-      <ul>
-        <li>Folders: Documents, Desktop, Downloads, Pictures, Movies, Music and iCloud Drive. You can change the list.</li>
-        <li>Find a file by describing it. Text, scans, photos, recordings and video are searchable. Video is matched for the first 10 minutes.</li>
-        <li>A result opens where it matched: a PDF page with the passage marked, the picture, or the recording from that moment.</li>
-        <li><b>Ask Chat about these files</b> opens Chat with My files on.</li>
-        <li>Hidden files, Library, the Photos library, <code>node_modules</code>, <code>.git</code> and private keys are not indexed. iCloud files that are not on this Mac are found by name only.</li>
-        <li>Indexing pauses while you chat or make images, and on battery unless you allow it.</li>
+        <li><b>Voice (Settings &rarr; Voice):</b> Echo-cancelled hands-free local conversation using Parakeet STT, Phonon 31M TTS, 13+ voices &amp; custom personas, optional Silero Neural VAD, Push-to-Talk, and media auto-ducking.</li>
+        <li><b>MiniCPM-o 5.5 in Voice (Beta, Macs with 48 GB):</b> One model that hears you and answers in its own voice. Download it in the Model library and choose <b>Use in Voice</b>. In Settings &rarr; Voice you can let it see your screen or camera while you share it in a call, and let it work your Mac step by step, with your okay. Both are off at first.</li>
+        <li><b>Meetings &amp; Audio Notes (Tools &rarr; Meetings):</b> Record live audio or drop <code>.m4a</code>, <code>.mp3</code>, <code>.wav</code>, or <code>.mp4</code> files for offline timestamped transcription, structured summary, decisions, persistent action-item checkboxes, <b>Copy Brief</b>, and <b>Ask Chat</b>.</li>
+        <li><b>Images (Images view):</b> Text-to-Image, <b>Img2Img</b>, <b>Inpaint</b> mask brush, visual aspect-ratio presets, <b>Refine prompt</b> with Undo, and masonry Lightbox gallery.</li>
       </ul>
     </section>
 
-    <section id="computer">
-      <h2>Computer use</h2>
-      <p>Experimental, and off until you turn it on. Ask in chat to open an app, look something up, or fill a form and stop before submit.</p>
+    <section id="arena-search">
+      <h2>Model Arena &amp; File Search</h2>
       <ul>
-        <li>Web pages open in a pane inside Intellistead by default. You can switch to Chrome through CuaDriver in Settings → Computer access.</li>
-        <li>Mac apps need CuaDriver 0.28.2 or newer, plus Accessibility and Screen Recording. Google Chrome is needed if you choose the Chrome path.</li>
-        <li>Risky steps ask. Password, card and one-time-code fields are blocked. Take over brings the app forward; Resume continues.</li>
-        <li>Apps sit in three tiers: read-only, ask first, or allowed. Banking apps, Keychain, System Settings, Terminal and password managers start as read-only.</li>
-        <li>One task at a time. Default limits are 40 steps and 15 minutes. Small models misread pages sometimes.</li>
-        <li>CuaDriver's own telemetry is on by default. Settings → Computer access turns it off.</li>
-      </ul>
-    </section>
-
-    <section id="more">
-      <h2>Arena, memory and Mac tools</h2>
-      <ul>
-        <li><b>Model arena</b> (Tools → Model arena) runs the same prompt on two downloaded local models, one after another. Blind mode hides the names until you vote. Cloud models are not compared.</li>
-        <li><b>Memory</b> is on by default. The app can remember facts about you, show a Remembered pill with Undo, and let you browse or delete memories in Settings → Memory.</li>
-        <li><b>Always on</b> is a separate, older runner, off by default. Team schedules are the usual way to give an agent a regular job.</li>
-        <li><b>Quick Ask</b> (<kbd>⌘⇧Space</kbd>), <b>Ask About Screen</b> (<kbd>⌘⇧S</kbd>) and <b>Dictate Everywhere</b> (<kbd>⌥Space</kbd>) work across the Mac. Turn the global shortcuts off in Settings → General if they clash.</li>
-        <li><b>Cloud models</b> are optional. Add a provider in Settings → Cloud APIs. That company then sees the conversation you send it, after the private-text check if an agent has read private things.</li>
-        <li><b>Two chats at once</b> is off by default, in Settings → Models and engine. Each reply is slower.</li>
-        <li><b>Command palette</b> is <kbd>⌘K</kbd>. The shortcut sheet is <kbd>⌘/</kbd>.</li>
-        <li>The app can check GitHub for a newer release, download the DMG, check its SHA-256 and Apple signature, and open the installer.</li>
+        <li><b>Side-by-Side Model Arena (Tools &rarr; Model arena):</b> Benchmark two downloaded local models sequentially on the same prompt (single-engine safe, zero memory swap). Toggle <b>Blind mode</b> to hide model names until you vote, compare live horizontal <b>tok/s &amp; TTFT speed race bars</b>, and track win rates on your Mac's local leaderboard.</li>
+        <li><b>Semantic File Search (Search view):</b> Enable in <b>Settings &rarr; File search</b> to index documents, scanned PDFs, images, audio, and videos locally with EmbeddingGemma 2. Click <b>Ask Chat about these files</b> on any search result to open Chat with <b>My files</b> pre-enabled.</li>
       </ul>
     </section>
 
     <section id="local-api">
-      <h2>Local API</h2>
-      <p>Intellistead serves a localhost API at <code>http://127.0.0.1:7860</code>. Tools → Server shows live requests and logs. It routes to whichever chat model is loaded.</p>
+      <h2>Local API Hub</h2>
+      <p>Intellistead runs a unified, localhost-only API gateway on <code>http://127.0.0.1:7860</code> (inspect live requests, endpoints, and logs in <b>Tools &rarr; Server</b>). It auto-routes to whichever MLX, oMLX, or GGUF model is active and auto-loads models on demand.</p>
       <table>
-        <tr><th>Protocol</th><th>Address</th><th>Works with</th></tr>
-        <tr><td><b>OpenAI API</b></td><td><code>http://127.0.0.1:7860/v1</code></td><td>Cursor, Cline, Zed, Continue, OpenAI SDKs</td></tr>
+        <tr><th>Protocol</th><th>Base URL / Endpoint</th><th>Works with</th></tr>
+        <tr><td><b>OpenAI API</b></td><td><code>http://127.0.0.1:7860/v1</code> (<code>/chat/completions</code>, <code>/models</code>, <code>/embeddings</code>, <code>/audio/*</code>)</td><td>Cursor, Cline, Zed, Continue, OpenAI Python/JS SDKs</td></tr>
         <tr><td><b>Anthropic Messages</b></td><td><code>http://127.0.0.1:7860/v1/messages</code></td><td>Claude Code, Anthropic SDKs</td></tr>
-        <tr><td><b>Ollama shim</b></td><td><code>http://127.0.0.1:7860/ollama</code></td><td>Raycast, Obsidian, Open WebUI</td></tr>
+        <tr><td><b>Ollama API Shim</b></td><td><code>http://127.0.0.1:7860/ollama</code> (<code>/api/tags</code>, <code>/api/chat</code>, <code>/api/generate</code>)</td><td>Raycast, Obsidian, Open WebUI</td></tr>
       </table>
       <div class="codebox">
-        <div class="codebox-hdr"><span>Claude Code</span><button type="button" data-copy>Copy</button></div>
+        <div class="codebox-hdr"><span>Claude Code (Anthropic Messages API)</span><button type="button" data-copy>Copy</button></div>
         <pre><code>ANTHROPIC_BASE_URL=http://127.0.0.1:7860 ANTHROPIC_API_KEY=local claude</code></pre>
       </div>
       <div class="codebox">
-        <div class="codebox-hdr"><span>OpenAI-compatible curl</span><button type="button" data-copy>Copy</button></div>
+        <div class="codebox-hdr"><span>OpenAI-compatible cURL</span><button type="button" data-copy>Copy</button></div>
         <pre><code>curl http://127.0.0.1:7860/v1/chat/completions \
   -H "Content-Type: application/json" \
   -d '{
@@ -384,73 +257,49 @@ footer{margin-top:52px;padding-top:20px;border-top:1px solid var(--line);color:v
     "stream": false
   }'</code></pre>
       </div>
-      <p>A program that calls <code>/api/chat</code> itself has to send a <code>workspace</code> or a <code>chat_id</code> when the command sandbox is on, or its commands are refused.</p>
     </section>
 
     <section id="shortcuts">
-      <h2>Keyboard shortcuts</h2>
-      <p>Press <kbd>⌘/</kbd> in the app for the full sheet.</p>
+      <h2>Keyboard Shortcuts</h2>
+      <p>Press <kbd>&#8984;/</kbd> anywhere inside Intellistead to open the built-in shortcut reference sheet.</p>
       <table>
-        <tr><th>Shortcut</th><th>Where</th><th>Does</th></tr>
-        <tr><td><kbd>⌘K</kbd></td><td>In the app</td><td>Command palette</td></tr>
-        <tr><td><kbd>⌘/</kbd></td><td>In the app</td><td>Shortcut sheet</td></tr>
-        <tr><td><kbd>⌘,</kbd></td><td>In the app</td><td>Settings</td></tr>
-        <tr><td><kbd>⇧⌘O</kbd></td><td>Chat / Code</td><td>New chat, or go to symbol in Code</td></tr>
-        <tr><td><kbd>⇧Tab</kbd></td><td>Message box</td><td>Cycle permission mode</td></tr>
-        <tr><td><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> / <kbd>Esc</kbd></td><td>Approval card</td><td>Allow once, allow for this chat, deny, or stop</td></tr>
-        <tr><td><kbd>⌘P</kbd> / <kbd>⌘G</kbd></td><td>Code</td><td>Quick Open, go to line</td></tr>
-        <tr><td><kbd>⌘K</kbd> / <kbd>⌘L</kbd></td><td>Editor</td><td>Edit with AI, send the selection to the agent</td></tr>
-        <tr><td><kbd>⌘\</kbd> / <kbd>⌥Z</kbd> / <kbd>⌘S</kbd></td><td>Editor</td><td>Split editor, wrap, save</td></tr>
-        <tr><td><kbd>⌘⇧Space</kbd></td><td>Whole Mac</td><td>Quick Ask</td></tr>
-        <tr><td><kbd>⌘⇧S</kbd></td><td>Whole Mac</td><td>Ask About Screen</td></tr>
-        <tr><td><kbd>⌥Space</kbd></td><td>Whole Mac</td><td>Dictate Everywhere</td></tr>
+        <tr><th>Shortcut</th><th>Scope</th><th>Action</th></tr>
+        <tr><td><kbd>&#8984;K</kbd></td><td>Global (in app)</td><td>Open Command Palette (jumps to views, chats, projects, models, actions)</td></tr>
+        <tr><td><kbd>&#8984;/</kbd></td><td>Global (in app)</td><td>Open Keyboard Shortcuts overlay</td></tr>
+        <tr><td><kbd>&#8984;,</kbd></td><td>Global (in app)</td><td>Open Settings</td></tr>
+        <tr><td><kbd>&#8679;&#8984;O</kbd></td><td>Chat / Code</td><td>New Chat (in Chat) &middot; Go to Symbol (in Code)</td></tr>
+        <tr><td><kbd>&#8679;Tab</kbd></td><td>Composer</td><td>Cycle permission mode: Ask before edits &rarr; Accept edits &rarr; Plan (read-only)</td></tr>
+        <tr><td><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> / <kbd>Esc</kbd></td><td>Approval card</td><td>Allow once / Allow for this chat / Deny with feedback / Stop reply</td></tr>
+        <tr><td><kbd>&#8984;P</kbd> / <kbd>&#8984;G</kbd></td><td>Code Workbench</td><td>Quick Open file / Go to Line</td></tr>
+        <tr><td><kbd>&#8984;K</kbd> / <kbd>&#8984;L</kbd></td><td>Monaco Editor</td><td>Inline AI Edit / Ask Code Agent about selection</td></tr>
+        <tr><td><kbd>&#8984;\</kbd> / <kbd>&#8997;Z</kbd> / <kbd>&#8984;S</kbd></td><td>Monaco Editor</td><td>Split editor / Toggle word wrap / Save file with syntax check</td></tr>
+        <tr><td><kbd>&#8984;&#8679;Space</kbd></td><td>System-wide macOS</td><td>Quick Ask Spotlight launcher (toggleable in Settings &rarr; General)</td></tr>
+        <tr><td><kbd>&#8984;&#8679;S</kbd></td><td>System-wide macOS</td><td>Ask About Screen (captures screen into vision Quick Ask)</td></tr>
+        <tr><td><kbd>&#8997;Space</kbd></td><td>System-wide macOS</td><td>Dictate Everywhere (offline Parakeet dictation into any Mac app)</td></tr>
       </table>
     </section>
 
     <section id="guardrails">
-      <h2>Privacy, guardrails and fixes</h2>
-      <h3>What stays, and what leaves</h3>
-      <p>There is no account, and Intellistead collects no usage data. Models, chats, attachments, pictures, agents, the file index and voice audio stay on this Mac. Voice audio is never saved.</p>
-      <p>These leave only when you use them:</p>
+      <h2>Privacy, Guardrails &amp; Troubleshooting</h2>
+      <h3>3-Tier Agent Safety Model</h3>
       <ul>
-        <li>Engine and model downloads from GitHub, PyPI, astral.sh and Hugging Face.</li>
-        <li>Web searches to DuckDuckGo, and the pages the model opens. Some sites are read through Stack Exchange, Apple's documentation or npm.</li>
-        <li>A check for a newer version, to GitHub.</li>
-        <li>A cloud model or connector, only if you set one up.</li>
-        <li>Private text to that cloud model, only after you say yes in that conversation.</li>
+        <li><span class="pill ok">Auto-allowed</span> Read-only tools (<code>read_file</code>, <code>grep_files</code>, <code>git status</code>, <code>git remote -v</code>, <code>git diff</code>, <code>git log</code>, <code>test_webpage</code>) run with zero friction.</li>
+        <li><span class="pill warn">Approval Card</span> File edits, shell commands (<code>git init</code>, <code>git commit</code>, <code>git push</code>, <code>npm</code>), Python execution, and MCP tools ask for your approval (<kbd>1</kbd> once, <kbd>2</kbd> for this chat, <kbd>3</kbd> deny).</li>
+        <li><span class="pill">Hard Fences</span> Destructive shell commands (<code>sudo</code>, <code>rm -rf /</code>), credentials (<code>~/.ssh</code>, <code>~/.aws</code>, <code>.env</code>, Keychains), protected test files while <b>Test lock</b> is on, and system folders are blocked for the file tools.</li>
+        <li><span class="pill warn">While you are away</span> Background tasks can run while the app is open. Shell commands, Python, web tools, computer use and connector actions then wait for your approval.</li>
       </ul>
-      <p>Firecrawl Local is off by default. When it is on, it reads pages on this Mac and does not contact Firecrawl's cloud.</p>
-      <h3>Commands in a sandbox</h3>
-      <p>On by default, including after an update. A command can change files only in its project, reach only allowed sites, and not read keys, passwords or sign-ins. You still approve commands as before. Switch it off in <b>Settings → Computer access → Run commands in a sandbox</b>.</p>
-      <ul>
-        <li>The sandbox was tested on macOS 27 only. If it cannot run on your macOS, commands do not run, and the app says how to switch the sandbox off. They never run unprotected instead.</li>
-        <li>A new site, another folder, git settings, <code>.env</code> files or editor settings ask on a card.</li>
-        <li><code>git push</code> and <code>ssh</code> can run once without the sandbox, after you have seen the whole command. That is never remembered.</li>
-        <li><code>ps</code>, <code>top</code>, <code>sudo</code>, the clipboard and <code>git config --global</code> do not work inside the sandbox.</li>
-        <li>The sandbox is meant for accidents and for a model that was tricked. It is not a defence against code that attacks macOS itself.</li>
-      </ul>
-      <h3>Other fences</h3>
-      <ul>
-        <li><span class="pill ok">Read-only</span> File reads, grep, and everyday git commands such as status, diff and log can run without a card when that setting is on.</li>
-        <li><span class="pill warn">Ask first</span> File edits, most commands, Python and connector tools wait for you.</li>
-        <li><span class="pill">Blocked</span> Destructive commands, credential files, and system folders are blocked for the file tools. A password saved in an ordinary file can still be read.</li>
-      </ul>
-      <h3>Common fixes</h3>
+      <h3>Common Fixes</h3>
       <table>
-        <tr><th>What you see</th><th>What to do</th></tr>
-        <tr><td>Commands do not run, and Settings mentions the sandbox</td><td>The sandbox could not start on this macOS. Switch it off in Settings → Computer access if you accept that commands can then do what you can.</td></tr>
-        <tr><td>A connector shows an error</td><td>Settings → Connectors, Edit, check the folder or token, Save and test.</td></tr>
-        <tr><td>Memory is tight</td><td>Eject the loaded model from Tools → Server, or set the KV cache to 4-bit in Settings → Performance.</td></tr>
-        <tr><td>A model says the engine is too old</td><td>Settings → About and updates → Update engines.</td></tr>
-        <tr><td>MiniCPM-o 5.5 is not offered</td><td>This Mac has less than 48 GB. Voice stays with your chat model.</td></tr>
-        <tr><td>A global shortcut clashes</td><td>Turn Global macOS shortcuts off in Settings → General.</td></tr>
-        <tr><td>Meetings will not transcribe</td><td>Turn on Settings → Voice first.</td></tr>
+        <tr><th>Symptom</th><th>Quick Fix</th></tr>
+        <tr><td>Amber <b>Test lock</b> pill shown above Code composer</td><td>Test protection is active. Approve shell/MCP commands directly on the Approval Card, or click <b>Test lock</b> to turn it off in 1 click.</td></tr>
+        <tr><td>MCP connector shows an error or isn't listed</td><td>Open <b>Settings &rarr; Connectors</b>, click <b>Edit</b> on the connector, verify the folder or token, and click <b>Save and test</b>.</td></tr>
+        <tr><td>Unified memory / RAM getting tight</td><td>Click <b>Eject</b> in <b>Tools &rarr; Server</b> (or <kbd>&#8984;K</kbd> &rarr; <i>Eject Loaded Model</i>), or switch KV cache to <b>4-bit</b> in <b>Settings &rarr; Chat</b>.</td></tr>
+        <tr><td>Global hotkeys clash with another Mac app</td><td>Toggle <b>Global macOS shortcuts</b> off in <b>Settings &rarr; General</b>.</td></tr>
       </table>
-      <p>Uninstall from <b>Settings → About and updates</b>. That stops the servers, removes the engines, the Mac app and every model downloaded through Intellistead. Your images and chats stay unless you also tick the box that deletes the Intellistead folder.</p>
     </section>
 
     <footer>
-      <div><a href="index.html">← Back to Home</a> · <a href="https://github.com/vinoth12940/intellistead-releases/releases">All Releases</a> · <a href="https://github.com/vinoth12940/intellistead-releases/issues">Report an Issue</a></div>
+      <div><a href="index.html">&larr; Back to Home</a> &middot; <a href="https://github.com/vinoth12940/intellistead-releases/releases">All Releases</a> &middot; <a href="https://github.com/vinoth12940/intellistead-releases/issues">Report an Issue</a></div>
       <div>Models run on your Mac. <a href="index.html#privacy">What stays, and what leaves</a></div>
     </footer>
   </main>
@@ -458,6 +307,7 @@ footer{margin-top:52px;padding-top:20px;border-top:1px solid var(--line);color:v
 
 <script>
 (function(){
+  // Copy buttons on code snippets
   document.addEventListener("click",function(e){
     var b=e.target.closest&&e.target.closest("[data-copy]");
     if(!b)return;
@@ -468,6 +318,7 @@ footer{margin-top:52px;padding-top:20px;border-top:1px solid var(--line);color:v
     }).catch(function(){});
   });
 
+  // Live section search filter
   var inp=document.getElementById("docSearch"),secs=[].slice.call(document.querySelectorAll("#docMain section")),noHits=document.getElementById("noHits");
   if(inp){
     inp.addEventListener("input",function(){
@@ -483,6 +334,7 @@ footer{margin-top:52px;padding-top:20px;border-top:1px solid var(--line);color:v
     });
   }
 
+  // Scrollspy for active TOC item
   var links=[].slice.call(document.querySelectorAll(".toc a[href^='#']"));
   function spy(){
     var y=window.scrollY+110,cur=secs[0]&&secs[0].id;
